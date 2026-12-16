@@ -1,13 +1,6 @@
 ---
 name: vpn-tunnel-forensics
-description: >-
-  Analyze VPN tunnel logs and traffic to investigate unauthorized access, credential abuse,
-  split-tunneling violations, and covert data exfiltration through encrypted tunnels.
-  Trigger phrases: "VPN forensics", "VPN tunnel analysis", "IPSec investigation",
-  "WireGuard forensics", "OpenVPN logs", "VPN credential abuse", "split tunnel violation",
-  "unauthorized VPN connection", "VPN session analysis".
-  Do NOT use for general PCAP analysis (use network-forensics-pcap) or firewall log
-  investigation (use firewall-log-investigation).
+description: 'Analyze VPN tunnel logs/traffic for unauthorized access, credential abuse, split-tunneling, covert exfiltration (IPSec, WireGuard, OpenVPN). Not general PCAP.'
 license: Apache-2.0
 metadata:
   version: "0.1.0"

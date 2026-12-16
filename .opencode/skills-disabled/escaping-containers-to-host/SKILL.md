@@ -1,6 +1,6 @@
 ---
 name: escaping-containers-to-host
-description: 'Exploits privileged pods, host mounts, runC CVEs, and exposed Docker sockets to break out of a container and reach the underlying host during an authorized container-security assessment.'
+description: 'Container escape to host: privileged pods, host mounts, runC CVEs, exposed Docker sockets.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/escaping-containers-to-host
 domain: cybersecurity
 subdomain: container-security

@@ -1,6 +1,6 @@
 ---
 name: social-engineering
-description: Social engineering attacks including phishing, pretexting, vishing, and physical security. Use when testing human security awareness, red team engagements, or physical penetration testing. Triggers on "social engineering", "phishing", "pretexting", "vishing", "physical", "tailgating", "impersonation".
+description: 'Social engineering: phishing, pretexting, vishing, physical security; red team human-awareness and tailgating/impersonation tests.'
 category: social-engineering
 tags: social-engineering,phishing,pretexting,vishing,physical,tailgating,impersonation,awareness
 ---

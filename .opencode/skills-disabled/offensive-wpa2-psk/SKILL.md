@@ -1,6 +1,6 @@
 ---
 name: offensive-wpa2-psk
-description: 'WPA/WPA2-PSK attack methodology — four-way handshake capture via targeted deauthentication, PMKID attacks (no client required), hcxdumptool / hcxpcapngtool conversion to hashcat hc22000 format, GPU-accelerated cracking with dictionary, mask, and rule-based attacks, vendor default-PSK generators (...'
+description: 'WPA/WPA2-PSK: handshake capture, PMKID, hcxdumptool/hcxpcapngtool to hc22000, hashcat cracking (dictionary/mask/rules), vendor default-PSK.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-wpa2-psk/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

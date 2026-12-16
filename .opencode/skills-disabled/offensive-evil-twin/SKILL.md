@@ -1,6 +1,6 @@
 ---
 name: offensive-evil-twin
-description: 'Evil Twin / KARMA / Mana access point methodology — rogue AP construction with hostapd-mana / wifiphisher / airgeddon, KARMA universal probe response, Mana selective probe response, captive portal phishing, deauth-driven client coercion to attacker AP, MAC randomization defeat via PNL leak analys...'
+description: 'Evil Twin/KARMA/Mana rogue AP: hostapd-mana, wifiphisher, airgeddon, KARMA/Mana probe responses, captive portal phishing, deauth coercion, PNL leak.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-evil-twin/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

@@ -1,6 +1,6 @@
 ---
 name: termux
-description: Termux/Android execution environment for this repo. Use when a tool is missing, a command behaves differently than Windows/Linux docs claim, raw-socket nmap scans are denied, installs or upgrades are needed, or an environment health check is requested. Triggers on "termux", "android", "command not found", "pkg install", "nmap -sS", "doctor".
+description: 'Termux/Android environment for this repo: missing tools, command differences, denied nmap raw sockets, pkg install, doctor/health check. Triggers: termux, android, command not found.'
 category: infra
 tags: termux,android,environment,tooling,nmap
 ---

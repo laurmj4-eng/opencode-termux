@@ -1,6 +1,6 @@
 ---
 name: 3x-ui-setup
-description: Complete VPN server setup from scratch — takes a fresh VPS (IP + root password from the hosting provider) through full server hardening and a 3x-ui (Xray) install with two VLESS+Reality inbounds (XHTTP for best DPI resistance, TCP+Vision for iOS), delivered as one subscription link and connected via the Happ client. Tuned for Russian users facing 2026 DPI. Use when the user mentions v2ray, xray, vless, reality, 3x-ui, proxy server, vpn server, or wants encrypted proxy access on a VPS. Hand-holds beginners through every step.
+description: 'From-scratch VPN server: harden a fresh VPS, install 3x-ui/Xray with VLESS+Reality (XHTTP, TCP+Vision), subscription link, Happ client.'
 allowed-tools: Bash,Read,Write,Edit
 ---
 

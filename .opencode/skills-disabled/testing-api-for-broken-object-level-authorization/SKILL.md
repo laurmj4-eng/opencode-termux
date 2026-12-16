@@ -1,6 +1,6 @@
 ---
 name: testing-api-for-broken-object-level-authorization
-description: 'Tests REST and GraphQL APIs for Broken Object Level Authorization (BOLA/IDOR, OWASP API1:2023) by intercepting API calls, identifying object ID parameters (numeric IDs, UUIDs, slugs), and systematically substituting IDs belonging to other users to check whether the server enforces per-object auth...'
+description: 'Test REST/GraphQL APIs for BOLA/IDOR (OWASP API1): find object IDs (numeric, UUID, slug), substitute other users IDs, check per-object authorization.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/testing-api-for-broken-object-level-authorization
 
   '

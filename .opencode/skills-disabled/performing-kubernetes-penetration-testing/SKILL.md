@@ -1,6 +1,6 @@
 ---
 name: performing-kubernetes-penetration-testing
-description: 'Evaluates Kubernetes cluster security by actively simulating attacker techniques against the API server, kubelet, etcd, pods, RBAC, network policy, and secrets, using kube-hunter, Kubescape, peirates, and manual kubectl exploitation to find paths to cluster compromise.'
+description: 'Kubernetes pentest: attack API server, kubelet, etcd, pods, RBAC, network policy, secrets; kube-hunter, Kubescape, peirates, kubectl paths to cluster compromise.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/performing-kubernetes-penetration-testing
 domain: cybersecurity
 subdomain: container-security

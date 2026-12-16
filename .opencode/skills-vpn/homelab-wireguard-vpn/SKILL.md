@@ -1,6 +1,6 @@
 ---
 name: homelab-wireguard-vpn
-description: WireGuard VPN server setup, peer configuration, key generation, split tunneling vs full tunnel routing, and remote access to a home network from mobile and laptop clients.
+description: 'WireGuard home VPN: server setup, peer configs, keys, split vs full tunnel routing, remote access to home network from mobile/laptop.'
 origin: community
 ---
 

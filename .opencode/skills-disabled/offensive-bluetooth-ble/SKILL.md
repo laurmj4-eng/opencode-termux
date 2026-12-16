@@ -1,6 +1,6 @@
 ---
 name: offensive-bluetooth-ble
-description: 'Bluetooth Low Energy (BLE) attack methodology — GATT enumeration, characteristic read/write without auth, pairing downgrade (Just Works forced), LE Secure Connections bypass, MITM via active relay, sniffing with Sniffle (TI CC1352) / Ubertooth / Frontline, encryption key extraction (LE Legacy Pai...'
+description: 'BLE attacks: GATT enumeration, unauthenticated read/write, Just Works pairing downgrade, LE Secure Connections bypass, active MITM relay, Sniffle/Ubertooth sniffing.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-bluetooth-ble/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

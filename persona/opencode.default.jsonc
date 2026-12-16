@@ -1,18 +1,9 @@
 // Default persona overlay - SINGLE SOURCE OF TRUTH.
-//
-// opencode.ps1 copies this over ~/.config/opencode/opencode.jsonc when the
-// default persona is chosen. This is the full-spectrum operations workflow:
-// the web-lead boss runs recon itself, saturates the Ops fleet in the
-// background on distinct models, audits every proof, and auto-continues
-// through the step cap.
-//
-// Skills live under ~/.config/opencode/default-persona-skills (skills.paths);
-// worker prompts live under C:/xampp/htdocs/opencode-cli/persona/default-agents and are
-// declared here as subagents. The other persona overlay includes none of these surfaces.
-//
-// The default orchestrator's V2 port (plugin/v2/default-orchestrator) is
-// auto-loaded by the launcher and gated on CYBERSTRIKE_PERSONA=default, so the
-// hacker persona never receives it.
+// Copied over ~/.config/opencode/opencode.jsonc by opencode.sh / opencode.ps1.
+// Boss: `web-lead` agent; full-spectrum ops workflow (recon, fleet dispatch,
+// proof audit, auto-continue). Worker prompts: persona/default-agents/*.md.
+// Skills root: ~/.config/opencode/default-persona-skills.
+// V2 orchestrator: plugin/v2/default-orchestrator (gated on CYBERSTRIKE_PERSONA=default).
 {
   "$schema": "https://opencode.ai/config.json",
   "username": "default",
@@ -69,10 +60,8 @@
       "options": {
         "baseURL": "http://127.0.0.1:8099/v1"
       },
-      // Jev 1.13 Free is a System One decision model, not a chat model.
-      // models.dev production does not publish it yet, so declare it here.
-      // Input: state + typed questions. Output: values/probabilities over
-      // https://opencode.ai/inference/systemone/v1/systemone.
+      // Jev 1.13 Free is a System One decision model (not chat); models.dev
+      // does not publish it yet, so declare it here.
       "models": {
         "jev-1.13-free": {
           "name": "Jev 1.13 Free",
@@ -105,7 +94,6 @@
       "temperature": 0.3,
       "max_tokens": 4096
     },
-
 
     "big-pickle-ops": {
       "description": "Fast ops subagent (Big Pickle). Hot-path execution, first probes, rapid slices.",
@@ -249,7 +237,7 @@
     // COLD-START COST: this server exposes 50 tools (40,315 B of tool JSON, ~8.3-10.1K
     // tokens) that opencode injects into every session before the first message. It is
     // unrelated to the default persona's operations work, so it is opt-in.
-    // Enable anytime: set "enabled": false below and relaunch, or launch with
+    // Enable anytime: set "enabled": true below and relaunch, or launch with
     // OPENCODE_CONFIG=C:\xampp\htdocs\opencode-cli\persona\opencode.video.jsonc
     // (that overlay carries the same block with enabled=true).
     "video-editor": {
@@ -310,5 +298,4 @@
     }
   }
 }
-
 

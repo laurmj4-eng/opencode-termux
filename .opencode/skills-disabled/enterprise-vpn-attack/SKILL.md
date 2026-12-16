@@ -1,6 +1,6 @@
 ---
 name: enterprise-vpn-attack
-description: 'External SSL VPN / remote-access appliance attack matrix — Cisco ASA/AnyConnect, Fortinet FortiGate/FortiOS, Citrix NetScaler/ADC, Palo Alto GlobalProtect, Pulse Secure / Ivanti Connect Secure, SonicWall, F5 Big-IP.'
+description: 'External SSL VPN/remote-access appliance attack matrix: Cisco ASA/AnyConnect, FortiGate, Citrix NetScaler/ADC, Palo Alto GlobalProtect, Ivanti, SonicWall, F5.'
 source: elementalsouls/Claude-BugHunter@5b9820231003654d05ea353e8781660a72a7a478/skills/enterprise-vpn-attack/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

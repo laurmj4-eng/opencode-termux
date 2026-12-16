@@ -1,6 +1,6 @@
 ---
 name: okta-attack
-description: 'Okta-as-IdP red-team attack chain — tenant discovery, user enumeration (multiple vectors), authentication flow analysis (factors enumeration, push-notification fatigue, SMS bypass), password spray with lockout discipline, Okta-specific phishing primitives (kits, FastPass abuse, OIDC redirect_uri...'
+description: 'Okta IdP red-team chain: tenant discovery, user enumeration, factor analysis, push fatigue, SMS bypass, password spray with lockout discipline, phishing primitives.'
 source: elementalsouls/Claude-BugHunter@5b9820231003654d05ea353e8781660a72a7a478/skills/okta-attack/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

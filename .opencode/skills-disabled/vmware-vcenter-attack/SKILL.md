@@ -1,6 +1,6 @@
 ---
 name: vmware-vcenter-attack
-description: 'VMware vSphere / vCenter Server external attack matrix — version fingerprinting, the high-impact CVE chain (CVE-2021-21972 vRealize unauth file upload, CVE-2021-21985 vSAN plugin RCE, CVE-2022-22954 Workspace ONE SSTI, CVE-2023-20887 Aria RCE, CVE-2024-37085 ESXi AD bypass, CVE-2023-34048 vCenter...'
+description: 'VMware vSphere/vCenter attack matrix: fingerprinting and high-impact CVE chain (CVE-2021-21972, 21985, 2022-22954, 2023-20887, 2024-37085, 2023-34048).'
 source: elementalsouls/Claude-BugHunter@5b9820231003654d05ea353e8781660a72a7a478/skills/vmware-vcenter-attack/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

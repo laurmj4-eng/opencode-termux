@@ -1,6 +1,6 @@
 ---
 name: security-reporting
-description: Security assessment reporting including CVSS scoring, structured findings, executive summaries, and remediation roadmaps. Use when generating pentest reports, vulnerability assessments, or security audit reports. Triggers on "report", "cvss", "finding", "remediation", "executive summary", "assessment".
+description: 'Security assessment reporting: CVSS scoring, structured findings, executive summaries, remediation roadmaps; pentest/vulnerability/audit reports.'
 category: reporting
 tags: report,cvss,finding,remediation,executive-summary,assessment,pentest-report
 ---

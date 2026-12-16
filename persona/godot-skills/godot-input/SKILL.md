@@ -1,6 +1,6 @@
 ---
 name: godot-input
-description: "Input handling patterns for Godot 4.x: Input map configuration, action polling vs events, gamepad/virtual joystick support, input remapping UI, dead zones, and touch/multi-touch. Use when implementing player controls, controller support, or input customization in Godot."
+description: 'Godot 4.x input: Input map, action polling vs events, gamepad/joystick, remapping UI, dead zones, touch/multi-touch.'
 license: MIT
 compatibility:
   - godot-4.0

@@ -1,6 +1,6 @@
 ---
 name: offensive-wpa3-sae
-description: 'WPA3 / SAE (Simultaneous Authentication of Equals) attack methodology — transition-mode (mixed WPA2/WPA3) downgrade, Dragonblood side-channel attacks (CVE-2019-9494, 9495, 13377, 13456), SAE auth flooding for AP CPU exhaustion, Hash-to-Element (H2E) timing analysis, group downgrade, and 6 GHz / W...'
+description: 'WPA3/SAE attacks: WPA2/WPA3 transition downgrade, Dragonblood side-channels (CVE-2019-9494/9495/13377/13456), SAE flooding, H2E timing, group downgrade, 6GHz.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-wpa3-sae/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

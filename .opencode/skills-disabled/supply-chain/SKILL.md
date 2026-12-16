@@ -1,6 +1,6 @@
 ---
 name: supply-chain
-description: Supply chain attacks including dependency confusion, typosquatting, malicious packages, and CI/CD pipeline attacks. Use when testing package managers, CI/CD pipelines, or third-party integrations. Triggers on "supply chain", "dependency confusion", "typosquatting", "npm", "pip", "maven", "ci/cd", "pipeline".
+description: 'Supply chain attacks: dependency confusion, typosquatting, malicious packages, CI/CD pipelines; testing npm/pip/maven and package managers.'
 category: supply-chain
 tags: supply-chain,dependency-confusion,typosquatting,npm,pip,maven,ci-cd,pipeline,package,malicious
 ---

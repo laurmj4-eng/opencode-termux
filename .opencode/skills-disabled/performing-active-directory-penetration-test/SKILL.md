@@ -1,6 +1,6 @@
 ---
 name: performing-active-directory-penetration-test
-description: 'Conduct a focused Active Directory penetration test using BloodHound, Impacket, Certipy, Rubeus, and NetExec to enumerate domain objects, discover attack paths, exploit Kerberos weaknesses, escalate privileges via ADCS/DCSync, and demonstrate domain compromise.'
+description: 'Active Directory pentest with BloodHound, Impacket, Certipy, Rubeus, NetExec: domain enumeration, attack paths, Kerberos, ADCS/DCSync, domain compromise.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/performing-active-directory-penetration-test
 domain: cybersecurity
 subdomain: penetration-testing

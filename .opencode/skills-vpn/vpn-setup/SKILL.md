@@ -1,7 +1,6 @@
 ---
 name: vpn-setup
-description: Configure WireGuard, OpenVPN, and cloud VPNs. Implement secure remote
-  access and site-to-site connectivity. Use when setting up secure network tunnels.
+description: 'Configure WireGuard, OpenVPN, and cloud VPNs; secure remote access and site-to-site tunnels.'
 category: security
 risk: critical
 source: https://github.com/BagelHole/DevOps-Security-Agent-Skills

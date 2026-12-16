@@ -1,17 +1,8 @@
 // Hacker persona overlay - SINGLE SOURCE OF TRUTH.
-//
-// opencode.ps1 copies this over ~/.config/opencode/opencode.jsonc when the
-// hacker persona is chosen. The boss here is the `hacker` agent; the default
-// persona's `web-lead` boss is NOT registered in this overlay. Same
-// instructions, fleet, skills, compaction, and plugin isolation.
-//
-// Worker prompts live under C:/xampp/htdocs/opencode-cli/persona/hacker-agents
-// and are declared here as subagents. The default persona has its own neutral
-// copies.
-//
-// default-orchestrator.js is gated on CYBERSTRIKE_PERSONA=default, so the
-// hacker persona never receives it. The hacker persona loads
-// hacker-orchestrator.js instead; it is gated on CYBERSTRIKE_PERSONA=hacker.
+// Copied over ~/.config/opencode/opencode.jsonc by opencode.sh / opencode.ps1.
+// Boss: `hacker` agent. Worker prompts: persona/hacker-agents/*.md.
+// Orchestrators are gated on CYBERSTRIKE_PERSONA; the V2 port of
+// plugin/hacker-orchestrator.js lives in plugin/v2/hacker-orchestrator.
 {
   "$schema": "https://opencode.ai/config.json",
   "username": "hacker",
@@ -33,10 +24,8 @@
   ],
   "provider": {
     "opencode": {
-      // Jev 1.13 Free is a System One decision model, not a chat model.
-      // models.dev production does not publish it yet, so declare it here.
-      // Input: state + typed questions. Output: values/probabilities over
-      // https://opencode.ai/inference/systemone/v1/systemone.
+      // Jev 1.13 Free is a System One decision model (not chat); models.dev
+      // does not publish it yet, so declare it here.
       "models": {
         "jev-1.13-free": {
           "name": "Jev 1.13 Free",
@@ -97,7 +86,6 @@
       "temperature": 0.3,
       "max_tokens": 4096
     },
-
 
     "big-pickle-ops": {
       "description": "Fast ops subagent (Big Pickle). Hot-path execution, first probes, rapid slices.",
@@ -269,7 +257,7 @@
   },
   // Skill discovery is cwd-based: project .opencode/skills only loads when the
   // working directory is inside the opencode-cli tree. Register the folder
-  // explicitly so the hacker persona sees all 65 skills from ANY project.
+  // explicitly so the hacker persona sees the shared skill shelf from ANY project.
   "skills": {
     "paths": [
       "C:/xampp/htdocs/opencode-cli/.opencode/skills"

@@ -1,6 +1,6 @@
 ---
 name: offensive-wpa-enterprise
-description: 'WPA/WPA2/WPA3-Enterprise (802.1X / EAP) attack methodology — EAP method identification (PEAP-MSCHAPv2, EAP-TTLS, EAP-TLS, EAP-GTC, EAP-PWD, EAP-FAST), evil-twin RADIUS attacks with eaphammer for credential capture, MSCHAPv2 challenge-response cracking, EAP-TLS client certificate theft paths (DPAP...'
+description: 'WPA/WPA2/WPA3-Enterprise (802.1X/EAP): EAP method ID (PEAP-MSCHAPv2, EAP-TTLS/TLS/GTC/PWD/FAST), eaphammer evil-twin RADIUS, cert theft.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-wpa-enterprise/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

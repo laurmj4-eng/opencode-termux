@@ -1,6 +1,6 @@
 ---
 name: offensive-cicd-pipeline
-description: 'Comprehensive CI/CD pipeline exploitation methodology covering GitHub Actions injection vectors (expression injection via PR titles and issue bodies, workflow_run event abuse, GITHUB_TOKEN over-scoping, composite action supply chain compromise), Jenkins attack paths (Groovy sandbox escapes, scrip...'
+description: 'CI/CD pipeline exploitation: GitHub Actions injection (PR/issue title, workflow_run), GITHUB_TOKEN over-scope, action supply chain, Jenkins Groovy sandbox escape.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/cicd/offensive-cicd-pipeline/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

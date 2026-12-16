@@ -23,6 +23,7 @@ opencode -Persona default         # web-lead boss + Ops fleet
 opencode -Persona vpn             # vpn-lead boss
 opencode -MCP                     # enable all 7 hacker MCPs for this launch
 opencode -MCPOnly cve,osint       # enable a subset
+opencode -Persona vpn -MCPOnly dns,fetch  # opt-in VPN MCPs (paused by default)
 opencode -DryRun                  # print resolved state, do not launch
 opencode run "..."                # passthrough args go to the real binary
 ```
@@ -54,7 +55,7 @@ loads nothing.
 
 | Persona | Skills | Source |
 | ------- | ------ | ------ |
-| hacker  | 65     | `.opencode/skills-disabled` |
+| hacker  | 66     | `.opencode/skills-disabled` |
 | vpn     | 22     | `.opencode/skills-vpn` (12) + `~/.config/opencode/vpn-persona-skills` (10 shared) |
 | default | 24     | `~/.config/opencode/default-persona-skills` (12 dev skills + 12 aliases) |
 
@@ -313,14 +314,16 @@ filter with `g > 150` reported zero pixels for it.
   wait on fleet quorum.
 - The Windows key dashboard, router restart, and DB maintenance hooks are not
   ported.
-- OpenCode 2.3.2 does not run V1 plugins. The three persona hooks ship as V2
-  adapters under `plugin/v2/` (`hacker-orchestrator`, `role-stamp`,
-  `fleet-telemetry`). `opencode.sh` deploys them to
+- OpenCode 2.3.2 does not run V1 plugins. The persona hooks ship as V2 adapters
+  under `plugin/v2/` (`default-orchestrator`, `hacker-orchestrator`,
+  `vpn-orchestrator`, `role-stamp`, `fleet-telemetry`). `opencode.sh` deploys them to
   `~/.config/opencode/plugins/<id>/` together with the unchanged V1 engine as
   `core.js`, and writes `~/.config/opencode/cyberstrike-runtime.json` so a
   long-lived OpenCode service picks up the current persona and repo root. The
   legacy `plugin` array is stripped from the Termux live config; the persona
   overlays keep it for the Windows/V1 launcher.
+  - OpenCode 2.3.2 drops the `signal` option in `ctx.event.subscribe`; the V2
+    adapters stop consumption locally (abort race + `iterator.return()`).
   - Verified: under the hacker persona, `nmap -sT 127.0.0.1` is blocked before
     execution with `[HACKER-DISPATCH-GATE] Blocked bash: Jev not attempted;
     quorum 0/4 distinct models`. The gate log records the classification

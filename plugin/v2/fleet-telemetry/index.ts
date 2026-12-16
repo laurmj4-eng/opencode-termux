@@ -92,11 +92,31 @@ export default Plugin.define({
     const controller = new AbortController()
     const seen = new Set<string>()
     void (async () => {
+      // OpenCode 2.3.2 drops the `signal` option in event.subscribe, so the
+      // stream must be stopped locally. Race each next() against the abort
+      // signal and close the iterator on cleanup.
+      const iterator = (ctx.event.subscribe({
+        types: TERMINAL_EVENTS as any,
+        signal: controller.signal,
+      }) as AsyncIterable<any>)[Symbol.asyncIterator]()
       try {
-        for await (const event of ctx.event.subscribe({
-          types: TERMINAL_EVENTS as any,
-          signal: controller.signal,
-        })) {
+        while (!controller.signal.aborted) {
+          const result = await new Promise<IteratorResult<any>>((resolve, reject) => {
+            const onAbort = () => resolve({ done: true, value: undefined })
+            controller.signal.addEventListener("abort", onAbort, { once: true })
+            iterator.next().then(
+              (value) => {
+                controller.signal.removeEventListener("abort", onAbort)
+                resolve(value)
+              },
+              (error) => {
+                controller.signal.removeEventListener("abort", onAbort)
+                reject(error)
+              },
+            )
+          })
+          if (result.done || controller.signal.aborted) break
+          const event = result.value
           const id = String((event as any)?.id ?? "")
           if (id) {
             if (seen.has(id)) continue
@@ -114,6 +134,10 @@ export default Plugin.define({
         if ((err as Error)?.name !== "AbortError") {
           console.warn(`[fleet-telemetry] event stream: ${(err as Error)?.message || err}`)
         }
+      } finally {
+        try {
+          void Promise.resolve(iterator.return?.()).catch(() => {})
+        } catch {}
       }
     })()
 

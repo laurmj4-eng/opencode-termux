@@ -1,6 +1,6 @@
 ---
 name: conducting-internal-network-penetration-test
-description: 'Execute an internal network penetration test simulating an insider threat or post-breach attacker to identify lateral movement paths, privilege escalation vectors, and sensitive data exposure within the corporate network.'
+description: 'Internal network pentest simulating insider/post-breach attacker: lateral movement paths, privesc vectors, sensitive data exposure in the corporate network.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/conducting-internal-network-penetration-test
 domain: cybersecurity
 subdomain: penetration-testing

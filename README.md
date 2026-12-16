@@ -64,6 +64,7 @@ Full categorized index of all 45+ top-level scripts: [tools\README.md](tools\REA
     opencode -Persona hacker          # anti-refusal wrapper + hacker agent
     opencode -Persona hacker -MCP     # enable all 7 hacker MCPs (heavy)
     opencode -Persona hacker -MCPOnly cve-mcp,operant-mcp
+    opencode -Persona vpn -MCPOnly dns,fetch   # enable the 2 vpn MCPs (heavy)
     opencode -Persona default         # web-lead boss + full Ops fleet
     opencode -DryRun                  # show the resolved persona state (swap still runs)
     opencode debug config             # resolved configuration
@@ -105,6 +106,14 @@ MCPs needed for the current target keeps tool selection and context overhead dow
 `hackbrowser` runs under Bun and requires Firefox. On this Windows host the installed
 package's `dist/src/browser/launcher.js` has a local win32 Firefox lookup patch; reinstall
 of that npm package removes the patch and it must be reapplied before the MCP can launch.
+
+## VPN MCPs
+
+Two MCP servers are registered in `persona\opencode.vpn.jsonc` and paused
+(`enabled: false`) by default: `dns-security-mcp` (104 tools, ~16K tokens of
+tool schema) and `fetch` (1 tool, needs `uvx`). `-MCP` enables both for one
+session; `-MCPOnly dns,fetch` enables a subset. The next plain launch recopies
+the overlay and pauses them again.
 
 ## Default persona
 

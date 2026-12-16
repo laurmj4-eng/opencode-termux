@@ -1,6 +1,6 @@
 ---
 name: bug-bounty
-description: Bug bounty hunting workflow with deterministic scope safety, hunt memory, finding validation, and submission-ready reports. Use when hunting bugs on HackerOne, Bugcrowd, Intigriti, or Immunefi. Triggers on "bug bounty", "hackerone", "bugcrowd", "intigriti", "immunefi", "hunt", "vulnerability research".
+description: 'Bug bounty workflow: deterministic scope safety, hunt memory, finding validation, submission-ready reports; HackerOne, Bugcrowd, Intigriti, Immunefi.'
 category: bugbounty
 tags: bug-bounty,hackerone,bugcrowd,intigriti,immunefi,hunt,vulnerability-research,scope-safety
 ---

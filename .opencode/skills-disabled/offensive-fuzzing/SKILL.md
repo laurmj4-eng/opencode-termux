@@ -1,6 +1,6 @@
 ---
 name: offensive-fuzzing
-description: 'Practical offensive fuzzing methodology covering target identification, fuzzer selection (AFL++, libFuzzer, Honggfuzz, Boofuzz, syzkaller), harness writing, corpus curation, mutation strategies, coverage measurement, and crash triage.'
+description: 'Offensive fuzzing: target selection, AFL++/libFuzzer/Honggfuzz/Boofuzz/syzkaller, harness writing, corpora, mutation, coverage, crash triage.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/fuzzing/offensive-fuzzing/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

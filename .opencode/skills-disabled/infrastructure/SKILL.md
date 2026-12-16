@@ -1,6 +1,6 @@
 ---
 name: infrastructure
-description: Infrastructure security including IoT, routers, SCADA, and network devices. Use when testing embedded systems, industrial control systems, or network infrastructure. Triggers on "iot", "router", "scada", "ics", "embedded", "network device", "firewall", "switch".
+description: 'Infrastructure security: IoT, routers, SCADA/ICS, embedded and network devices. Triggers: iot, router, scada, ics, embedded, firewall, switch.'
 category: infrastructure
 tags: iot,router,scada,ics,embedded,network-device,firewall,switch,modbus,snmp
 ---

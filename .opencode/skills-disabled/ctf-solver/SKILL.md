@@ -1,6 +1,6 @@
 ---
 name: ctf-solver
-description: CTF challenge solving across Web, Pwn, Rev, Crypto, Forensics, Misc, and AI security. Use when solving CTF challenges, hackthebox, tryhackme, or picoCTF. Triggers on "ctf", "hackthebox", "tryhackme", "picoctf", "challenge", "flag", "pwn", "rev", "crypto", "forensics".
+description: 'CTF challenge solver across Web, Pwn, Rev, Crypto, Forensics, Misc, AI; hackthebox, tryhackme, picoCTF. Triggers: ctf, challenge, flag.'
 category: ctf
 tags: ctf,hackthebox,tryhackme,picoctf,challenge,flag,pwn,rev,crypto,forensics,web
 ---

@@ -95,10 +95,12 @@ hacker persona. The hacker orchestrator is gated on `CYBERSTRIKE_PERSONA=hacker`
 hooks for the default persona.
 
 ### Phase 5.1: MCP Activation
-The hacker overlay registers seven MCP servers, all paused by default. `-MCP` enables all seven
-for the current generated config; `-MCPOnly <name[,name]>` enables only the selected servers.
-Supported names/aliases are resolved by `opencode.ps1` and validated before launch. The next plain
-launch recopies the overlay, returning every server to paused.
+The hacker overlay registers seven MCP servers, all paused by default; the VPN overlay registers
+two (`dns-security-mcp`, `fetch`), also paused by default. `-MCP` enables the persona's full set
+(7 hacker / 2 VPN) for the current generated config; `-MCPOnly <name[,name]>` enables only the
+selected servers (`-MCPOnly dns,fetch` for VPN). Supported names/aliases are resolved by
+`opencode.ps1` and validated before launch. The next plain launch recopies the overlay, returning
+every server to paused.
 
 ### Phase 6: Execution Hand-off
 Invokes the compiled binary at `%APPDATA%\npm\node_modules\opencode-ai\bin\opencode.exe` with forwarded arguments.

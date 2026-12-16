@@ -1,6 +1,6 @@
 ---
 name: forensics
-description: Digital forensics including memory analysis, disk forensics, network capture analysis, and malware triage. Use when analyzing artifacts, CTF forensics challenges, or incident response. Triggers on "forensics", "memory", "disk", "pcap", "artifact", "malware", "triage", "incident response".
+description: 'Digital forensics: memory analysis, disk forensics, network captures, malware triage; CTF forensics and incident response. Triggers: forensics, memory, disk, pcap, malware.'
 category: forensics
 tags: forensics,memory,disk,pcap,artifact,malware,triage,incident-response,volatility,autopsy
 ---

@@ -1,6 +1,6 @@
 ---
 name: recon
-description: Reconnaissance and information gathering techniques. Use when scanning targets, enumerating subdomains, port scanning, OSINT, or fingerprinting. Triggers on "recon", "scan", "enumerate", "subdomain", "port", "nmap", "osint".
+description: 'Reconnaissance: scanning, subdomain enumeration, port scanning, OSINT, fingerprinting. Triggers: recon, scan, enumerate, subdomain, nmap, osint.'
 category: recon
 tags: osint,reconnaissance,enumeration,nmap,subfinder,httpx
 ---

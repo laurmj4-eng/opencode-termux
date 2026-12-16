@@ -1,12 +1,6 @@
 ---
 name: wireguard
-description: >-
-  Deploy and manage WireGuard VPN tunnels. Use when a user asks to set up a
-  WireGuard server, create peer configurations, build mesh networks, configure
-  split tunneling, set up site-to-site links, automate peer provisioning,
-  integrate with DNS (Pi-hole/AdGuard), manage keys, monitor connections, or
-  build WireGuard-based overlay networks. Covers server setup, peer management,
-  routing, DNS integration, and production deployment patterns.
+description: 'Deploy/manage WireGuard VPN tunnels: servers, peer configs, mesh, split tunneling, site-to-site, keys, DNS integration (Pi-hole/AdGuard), monitoring.'
 license: Apache-2.0
 compatibility: 'Linux kernel 5.6+ (built-in), or wireguard-tools on older kernels'
 metadata:

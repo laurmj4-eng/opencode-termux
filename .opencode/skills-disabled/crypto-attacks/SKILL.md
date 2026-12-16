@@ -1,6 +1,6 @@
 ---
 name: crypto-attacks
-description: Cryptographic attacks including RSA, AES, PRNG, padding oracle, and side-channel attacks. Use when attacking weak crypto, CTF crypto challenges, or analyzing encryption implementations. Triggers on "crypto", "rsa", "aes", "prng", "padding oracle", "side-channel", "encrypt", "decrypt", "cipher".
+description: 'Cryptographic attacks: RSA, AES, PRNG, padding oracle, side-channel; weak crypto and CTF challenges. Triggers: crypto, rsa, aes, prng, encrypt, decrypt.'
 category: crypto
 tags: crypto,rsa,aes,prng,padding-oracle,side-channel,encrypt,decrypt,cipher,attack
 ---

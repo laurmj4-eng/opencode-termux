@@ -1,6 +1,6 @@
 ---
 name: credential-harvester
-description: Credential harvesting, password cracking, and token abuse. Use when extracting credentials from files, memory, databases, cracking hashes, or replaying tokens. Triggers on "credential", "crack", "hash", "password", "token", "jwt", "api key", "secret".
+description: 'Credential harvesting, password cracking, token abuse: secrets from files/memory/databases, hash cracking, token replay. Triggers: credential, crack, hash, jwt.'
 category: credential
 tags: credential,cracking,hashcat,john,token,jwt,api-key,secret,lsass,sam
 ---

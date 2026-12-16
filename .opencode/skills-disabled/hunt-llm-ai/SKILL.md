@@ -1,6 +1,6 @@
 ---
 name: hunt-llm-ai
-description: 'Hunt LLM/AI feature bugs — prompt injection, indirect injection, exfiltration via tool-use/markdown, ASCII smuggling, agentic AI security (OWASP Agentic Apps 2026, ASI01-ASI10).'
+description: 'LLM/AI feature bugs: prompt injection, indirect injection, tool/markdown exfiltration, ASCII smuggling, agentic AI security (OWASP ASI01-ASI10).'
 source: elementalsouls/Claude-BugHunter@5b9820231003654d05ea353e8781660a72a7a478/skills/hunt-llm-ai/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

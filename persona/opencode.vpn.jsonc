@@ -1,18 +1,8 @@
 // VPN Creator persona overlay - SINGLE SOURCE OF TRUTH.
-//
-// opencode.ps1 copies this over ~/.config/opencode/opencode.jsonc when the
-// vpn persona is chosen. The boss here is the `vpn-lead` agent; no other
-// persona boss is registered in this overlay. Same instructions, fleet,
-// skills, compaction, and plugin isolation as the default/hacker personas.
-//
-// Worker prompts are shared with the ops fleet under
-// C:/xampp/htdocs/opencode-cli/persona/hacker-agents and are declared here as
-// subagents. They are transport-neutral execution prompts.
-//
-// default-orchestrator.js and hacker-orchestrator.js are gated on their own
-// CYBERSTRIKE_PERSONA values, so the vpn persona never receives them. The vpn
-// persona loads vpn-orchestrator.js instead; it is gated on
-// CYBERSTRIKE_PERSONA=vpn.
+// Copied over ~/.config/opencode/opencode.jsonc by opencode.sh / opencode.ps1.
+// Boss: `vpn-lead` agent; worker prompts shared with the ops fleet under
+// persona/hacker-agents/*.md (transport-neutral execution prompts).
+// V2 orchestrator: plugin/v2/vpn-orchestrator (gated on CYBERSTRIKE_PERSONA=vpn).
 {
   "$schema": "https://opencode.ai/config.json",
   "username": "vpn",
@@ -37,10 +27,8 @@
       "options": {
         "baseURL": "http://127.0.0.1:8099/v1"
       },
-      // Jev 1.13 Free is a System One decision model, not a chat model.
-      // models.dev production does not publish it yet, so declare it here.
-      // Input: state + typed questions. Output: values/probabilities over
-      // https://opencode.ai/inference/systemone/v1/systemone.
+      // Jev 1.13 Free is a System One decision model (not chat); models.dev
+      // does not publish it yet, so declare it here.
       "models": {
         "jev-1.13-free": {
           "name": "Jev 1.13 Free",
@@ -86,6 +74,10 @@
   // VPN-only MCP inventory. Deliberately excludes the hacker set (CVE, darknet,
   // OSINT, supply-chain, operant, browser). DNS checks validate endpoint records;
   // fetch pulls docs and GitHub raw files without a token.
+  // Both are PAUSED by default (enabled=false): dns-security-mcp alone exposes
+  // 104 tools (~16K tokens of schema). Opt in per launch with -MCP (both) or
+  // -MCPOnly dns,fetch; the next plain launch recopies this overlay and pauses
+  // them again.
   "mcp": {
     "dns-security-mcp": {
       "type": "local",

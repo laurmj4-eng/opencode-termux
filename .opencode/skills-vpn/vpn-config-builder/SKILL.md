@@ -1,6 +1,6 @@
 ---
 name: vpn-config-builder
-description: Use when creating, validating, or packaging VPN server configs, client profiles, split-tunnel routes, or TNT/carrier no-load packs. Triggers: wireguard, wg0.conf, openvpn, .ovpn, xray, vless, reality, sing-box, trojan, shadowsocks, ssh tunnel, tnt, no-load, carrier pack.
+description: 'Create/validate/package VPN configs, client profiles, split-tunnel routes, TNT no-load packs: wireguard, openvpn, ovpn, xray, vless, reality, sing-box, trojan, ssh tunnel.'
 ---
 
 # VPN Config Builder

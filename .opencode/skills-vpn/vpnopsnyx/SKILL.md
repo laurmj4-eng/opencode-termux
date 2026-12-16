@@ -1,11 +1,6 @@
 ---
 name: vpnopsnyx
-description: >
-  Operate, install, verify, and troubleshoot VPN/proxy panels, nodes, tunnels, relays,
-  cores, subscriptions, SSL, DNS, and network paths for production VPN infrastructure.
-  Use when an operator asks about 3x-ui/Sanaei, PasarGuard, VPanel, Marzban, Marzneshin,
-  Hiddify, Xray, sing-box, WireGuard, Reality, Backhaul, GRE/6TO4/SIT/IPIP/Geneve,
-  Cloudflare DNS, relay fleets, server optimization, or related VPN operations.
+description: 'Operate/troubleshoot production VPN/proxy panels, nodes, tunnels, relays, cores, subscriptions, SSL, DNS: 3x-ui, PasarGuard, VPanel, Marzban, Hiddify, Xray, sing-box, Reality.'
 license: MIT
 metadata:
   short-description: AI skill for VPN and network operations

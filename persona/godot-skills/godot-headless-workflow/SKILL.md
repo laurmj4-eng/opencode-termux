@@ -1,6 +1,6 @@
 ---
 name: godot-headless-workflow
-description: "AI-agent development loop for Godot 4.x without opening the editor: headless validation (--check-only), project import, gdUnit4 testing, safe hand-editing of text scenes (.tscn), CLI export pipeline for Android/iOS, mobile checklist, and RevenueCat plugin integration. Use when building or modifying a Godot game as a coding agent, running Godot in CI, validating GDScript changes, exporting mobile builds, or integrating in-app purchases."
+description: 'Agent loop for Godot 4.x without the editor: --check-only validation, import, gdUnit4 tests, .tscn edits, CLI exports (Android/iOS), RevenueCat IAP.'
 license: MIT
 compatibility:
   - godot-4.2

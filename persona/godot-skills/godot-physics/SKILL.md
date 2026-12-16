@@ -1,11 +1,6 @@
 ---
 name: godot-physics
-description: >
-  Godot 4.7 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area
-  signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when
-  objects pass through each other, body_entered never fires or a raycast hits itself. Not for
-  engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement
-  (`godot-2d-movement`).
+description: 'Godot 4.7 2D/3D physics: body/Area types, collision layers/masks, hurtbox signals, RayCast, Jolt; objects passing through, body_entered not firing.'
 ---
 
 # Godot Physics (4.x, 2D + 3D)

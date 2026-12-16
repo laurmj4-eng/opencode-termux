@@ -1,6 +1,6 @@
 ---
 name: tailscale-vpn-coexist
-description: Make Tailscale reach peers while a global-tunnel VPN client (Shadowrocket, Hiddify, sing-box, Clash/Mihomo, NekoBox) is ON, on macOS or Ubuntu/Linux. Use when a tailnet peer (server, machine, MagicDNS `*.ts.net` name) is unreachable only while the VPN is enabled — ping/ssh/curl time out, a `.ts.net` URL gives 503 in the browser but works with VPN off, or the user says "tailscale conflicts with my VPN", "can't reach my server with VPN on", "не работает tailscale с впн/shadowrocket/hiddify", "100.64 недоступен", "MagicDNS не резолвит при VPN". Diagnoses the two independent failure layers (routing + system proxy) and applies persistent fixes. Also covers exposing a service as clean HTTPS via `tailscale serve`.
+description: 'Fix Tailscale peer/MagicDNS unreachable while a global-tunnel VPN client (Shadowrocket, Hiddify, sing-box, Clash, NekoBox) is on; tailscale serve HTTPS.'
 ---
 
 # Tailscale ⇄ global-VPN coexistence

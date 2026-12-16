@@ -1,6 +1,6 @@
 ---
 name: identity-provider-recon
-description: 'Organization-grade identity-fabric mapping: tenant/federation fingerprinting and the pre-auth user-ENUMERATION oracle methodology — enumeration and fingerprint only, never credential submission.'
+description: 'Identity-fabric mapping: tenant/federation fingerprinting and pre-auth user-enumeration oracle methodology; enumeration and fingerprint only.'
 source: elementalsouls/Claude-OSINT@c359ec1b44d01d324ba98698277e96ccbcd3e890/skills/identity-provider-recon/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

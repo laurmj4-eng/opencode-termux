@@ -1,6 +1,6 @@
 ---
 name: evasion-expert
-description: WAF/IDS/IPS evasion, anti-virus evasion, stealth scanning, and anti-forensics. Use when bypassing filters, evading detection, or covering tracks. Triggers on "evade", "bypass", "waf", "amsi", "defender", "stealth", "obfuscate", "encode".
+description: 'WAF/IDS/IPS and AV evasion, stealth scanning, anti-forensics. Triggers: evade, bypass, waf, amsi, defender, stealth, obfuscate, encode.'
 category: evasion
 tags: evasion,waf,amsi,defender,stealth,obfuscate,encode,etw,ids,ips
 ---

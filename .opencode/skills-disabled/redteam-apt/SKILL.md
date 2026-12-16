@@ -1,6 +1,6 @@
 ---
 name: redteam-apt
-description: APT-level red team operations, post-exploitation, lateral movement, credential harvesting, Active Directory attacks, C2 framework tradecraft, Living off the Land binaries, defense evasion, persistence, cloud APT, data exfiltration, OPSEC. Use when running red team engagements, APT simulations, AD attacks, or post-exploitation. Triggers on "red team", "APT", "post-exploitation", "lateral movement", "AD attacks", "C2", "LotL", "BloodHound", "Kerberoast", "DCSync", "ADCS", "defense evasion".
+description: 'APT-level red team ops: post-exploitation, lateral movement, AD attacks, C2, LotL, defense evasion, persistence, cloud APT, exfiltration, OPSEC.'
 category: redteam
 tags: redteam,apt,post-exploitation,lateral-movement,ad,kerberos,c2,lotl,bloodhound,dcsync,adcs,defense-evasion
 ---

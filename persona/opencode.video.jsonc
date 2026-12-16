@@ -16,7 +16,7 @@
     "video-editor": {
       "type": "local",
       "command": ["node", "C:\\Users\\emili\\mcp-video-editor\\dist\\index.js"],
-      "enabled": false,
+      "enabled": true,
       "timeout": 60000,
       "environment": {
         "MCP_VIDEO_BACKUP_DIR": "C:\\Users\\emili\\.mcp-video-editor\\backups",

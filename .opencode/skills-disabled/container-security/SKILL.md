@@ -1,6 +1,6 @@
 ---
 name: container-security
-description: Docker and Kubernetes security including container escape, misconfigurations, and orchestration attacks. Use when testing containerized environments, Kubernetes clusters, or Docker deployments. Triggers on "container", "docker", "kubernetes", "k8s", "escape", "orchestration", "pod", "namespace".
+description: 'Docker/Kubernetes security: container escape, misconfigurations, orchestration attacks. Triggers: container, docker, kubernetes, k8s, escape, pod, namespace.'
 category: container-security
 tags: container,docker,kubernetes,k8s,escape,orchestration,pod,namespace,rbac,etcd
 ---

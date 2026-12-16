@@ -1,6 +1,6 @@
 ---
 name: network-assassin
-description: Network attack specialist. Use when performing port scanning, service enumeration, MITM attacks, lateral movement, or network pivoting. Triggers on "network", "lateral", "mitm", "pivot", "smb", "rdp", "ssh", "relay", "roast".
+description: 'Network attack specialist: port scanning, service enumeration, MITM, lateral movement, pivoting. Triggers: network, lateral, mitm, pivot, smb, rdp, ssh, relay, roast.'
 category: network
 tags: network,lateral,mitm,pivot,smb,rdp,ssh,relay,roast,kerberos,ntlm
 ---

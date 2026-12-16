@@ -6,8 +6,8 @@
 #   opencode -Persona hacker     # hacker overlay
 #   opencode -Persona default    # web-lead boss + Ops fleet
 #   opencode -Persona vpn        # vpn-lead boss
-#   opencode -MCP                # enable all 7 hacker MCPs for this launch
-#   opencode -MCPOnly cve,osint  # enable a subset
+#   opencode -MCP                # enable all hacker MCPs (7) or vpn MCPs (2)
+#   opencode -MCPOnly cve,osint  # enable a subset (-MCPOnly dns,fetch for vpn)
 #   opencode -DryRun             # show resolved state, do not launch
 #   opencode run "..."           # passthrough args go to the real binary
 #
@@ -276,7 +276,7 @@ cp -f "$REPO_ROOT/plugin/websearch-free/index.ts" \
 # V2 ports of the persona plugins. OpenCode 2 auto-loads <config>/plugins/<id>/
 # and refuses V1 implementations, so the orchestrators, role stamp, and fleet
 # telemetry are shipped as V2 adapters around the unchanged V1 cores.
-for name in default-orchestrator hacker-orchestrator role-stamp fleet-telemetry; do
+for name in default-orchestrator hacker-orchestrator vpn-orchestrator role-stamp fleet-telemetry; do
     mkdir -p "$CONFIG_DIR/plugins/$name"
     cp -f "$REPO_ROOT/plugin/v2/$name/index.ts" "$CONFIG_DIR/plugins/$name/" 2>/dev/null || true
 done
@@ -284,6 +284,8 @@ cp -f "$REPO_ROOT/plugin/default-orchestrator.js" \
       "$CONFIG_DIR/plugins/default-orchestrator/core.js" 2>/dev/null || true
 cp -f "$REPO_ROOT/plugin/hacker-orchestrator.js" \
       "$CONFIG_DIR/plugins/hacker-orchestrator/core.js" 2>/dev/null || true
+cp -f "$REPO_ROOT/plugin/vpn-orchestrator.js" \
+      "$CONFIG_DIR/plugins/vpn-orchestrator/core.js" 2>/dev/null || true
 cp -f "$REPO_ROOT/plugin/fleet-telemetry.js" \
       "$CONFIG_DIR/plugins/fleet-telemetry/core.js" 2>/dev/null || true
 
@@ -397,14 +399,14 @@ if [ "$PERSONA" = "vpn" ]; then
 fi
 
 TMP="$LIVE_CONFIG.tmp.$$"
-trap 'rm -f "$TMP" "$TMP.awk"' EXIT INT TERM
+trap 'rm -f "$TMP" "$TMP.awk" "$TMP.dedupe"' EXIT INT TERM
 
 # Build the sed program. JSONC escapes Windows separators as \\; flatten them
 # to / first, then rewrite every machine-specific root to this Termux home.
 SED_ARGS=(
     -e 's#\\\\#/#g'
     -e "s#C:/xampp/htdocs/opencode-cli#$REPO_ROOT#g"
-    -e "s#C:/Users/emili/AppData/Roaming/npm/node_modules#/usr/lib/node_modules#g"
+    -e "s#C:/Users/emili/AppData/Roaming/npm/node_modules#${PREFIX:-/usr}/lib/node_modules#g"
     -e "s#C:/Users/emili/.local/bin/uvx.exe#uvx#g"
     -e "s#C:/Users/emili#$HOME#g"
 )
@@ -419,6 +421,38 @@ if [ ! -d "$REPO_ROOT/.opencode/skills" ] && [ -d "$REPO_ROOT/.opencode/skills-d
     SED_ARGS+=(-e "s#$REPO_ROOT/\\.opencode/skills\\([/\"]\\)#$REPO_ROOT/.opencode/skills-disabled\\1#g")
 fi
 sed "${SED_ARGS[@]}" "$PERSONA_CONFIG" > "$TMP"
+
+# The overlays list both / and \ variants of the Windows paths; the sed
+# normalization above collapses them into identical JSON keys inside
+# external_directory blocks. Keep the first occurrence of each entry so the
+# emitted config has no duplicate object keys.
+awk '
+function trim(s) { sub(/^[[:space:]]+/, "", s); sub(/[[:space:]]+$/, "", s); return s }
+/"external_directory"[[:space:]]*:[[:space:]]*\{/ {
+    if ($0 ~ /\}/) { print; next }
+    print
+    in_ext = 1; n = 0; delete seen
+    next
+}
+in_ext {
+    item = trim($0)
+    if (item ~ /^\}/) {
+        for (i = 1; i <= n; i++) {
+            entry = lines[i]
+            sub(/,[[:space:]]*$/, "", entry)
+            if (i < n) print entry ","; else print entry
+        }
+        print $0
+        in_ext = 0
+        next
+    }
+    sub(/,[[:space:]]*$/, "", item)
+    if (item == "") next
+    if (!(item in seen)) { seen[item] = 1; lines[++n] = $0 }
+    next
+}
+{ print }
+' "$TMP" > "$TMP.dedupe" && mv "$TMP.dedupe" "$TMP"
 
 # OpenCode v2 processes the legacy V1 `plugin` array and logs a warning for
 # every file entry ("configured plugin path must be a directory"), then skips
@@ -460,8 +494,12 @@ if [ "$PERSONA" = "vpn" ]; then
     ' "$TMP" > "$TMP.awk" && mv "$TMP.awk" "$TMP"
 fi
 
-# --- MCP activation (hacker only) ------------------------------------------
-MCP_NAMES=(cve-mcp darknet-mcp-server dns-security-mcp osint-mcp-server supply-chain-mcp-server operant-mcp hackbrowser)
+# --- MCP activation (hacker: 7, vpn: 2; both paused by default) ------------
+if [ "$PERSONA" = "vpn" ]; then
+    MCP_NAMES=(dns-security-mcp fetch)
+else
+    MCP_NAMES=(cve-mcp darknet-mcp-server dns-security-mcp osint-mcp-server supply-chain-mcp-server operant-mcp hackbrowser)
+fi
 resolve_mcp() {
     case "$1" in
         cve|cve-mcp) echo cve-mcp ;;
@@ -471,8 +509,16 @@ resolve_mcp() {
         supply|supply-chain|supply-chain-mcp-server) echo supply-chain-mcp-server ;;
         operant|operant-mcp) echo operant-mcp ;;
         browser|hackbrowser) echo hackbrowser ;;
+        fetch|mcp-server-fetch) echo fetch ;;
         *) return 1 ;;
     esac
+}
+mcp_allowed() {
+    local canon="$1" name
+    for name in "${MCP_NAMES[@]}"; do
+        [ "$name" = "$canon" ] && return 0
+    done
+    return 1
 }
 set_mcp_enabled() {
     local name="$1" value="$2"
@@ -494,13 +540,13 @@ set_mcp_enabled() {
 }
 
 SELECTED_MCPS=()
-if [ "$PERSONA" = "hacker" ] && [ -n "$MCPONLY" ]; then
+if { [ "$PERSONA" = "hacker" ] || [ "$PERSONA" = "vpn" ]; } && [ -n "$MCPONLY" ]; then
     IFS=',' read -r -a raw_mcps <<< "$MCPONLY"
     for raw in "${raw_mcps[@]}"; do
         token="$(printf '%s' "$raw" | tr -d '[:space:]')"
         [ -z "$token" ] && continue
         canonical="$(resolve_mcp "$token" || true)"
-        if [ -z "$canonical" ]; then
+        if [ -z "$canonical" ] || ! mcp_allowed "$canonical"; then
             echo "opencode.sh: unknown MCP selection: $token" >&2
             echo "valid: ${MCP_NAMES[*]}" >&2
             exit 2
@@ -511,10 +557,10 @@ if [ "$PERSONA" = "hacker" ] && [ -n "$MCPONLY" ]; then
         echo "opencode.sh: -MCPOnly was empty" >&2
         exit 2
     fi
-elif [ "$PERSONA" = "hacker" ] && [ "$MCP" = 1 ]; then
+elif { [ "$PERSONA" = "hacker" ] || [ "$PERSONA" = "vpn" ]; } && [ "$MCP" = 1 ]; then
     SELECTED_MCPS=("${MCP_NAMES[@]}")
 elif [ "$MCP" = 1 ] || [ -n "$MCPONLY" ]; then
-    echo "opencode.sh: MCP flags apply to the hacker persona only; ignored" >&2
+    echo "opencode.sh: MCP flags apply to the hacker and vpn personas only; ignored" >&2
 fi
 
 for name in "${SELECTED_MCPS[@]:-}"; do
@@ -550,6 +596,22 @@ if [ "$DRYRUN" = 1 ]; then
             echo "hacker MCPs    : paused (use -MCP or -MCPOnly)"
         else
             echo "hacker MCPs    : enabled -> ${SELECTED_MCPS[*]}"
+        fi
+    elif [ "$PERSONA" = "vpn" ]; then
+        if [ ${#SELECTED_MCPS[@]} -eq 0 ]; then
+            echo "vpn MCPs       : paused (use -MCP or -MCPOnly dns,fetch)"
+        else
+            eff=()
+            for m in "${SELECTED_MCPS[@]}"; do
+                if [ "$m" = "fetch" ] && ! command -v uvx >/dev/null 2>&1; then continue; fi
+                if [ "$m" = "dns-security-mcp" ] && ! command -v node >/dev/null 2>&1; then continue; fi
+                eff+=("$m")
+            done
+            if [ ${#eff[@]} -eq 0 ]; then
+                echo "vpn MCPs       : enabled -> none runnable (missing node/uvx)"
+            else
+                echo "vpn MCPs       : enabled -> ${eff[*]}"
+            fi
         fi
     else
         echo "MCPs           : persona defaults"

@@ -1,6 +1,6 @@
 ---
 name: web-sec
-description: Web application security testing. Use when testing web apps for OWASP Top 10, injection, XSS, SSRF, XXE, SSTI, auth bypass, IDOR, file upload, deserialization, or business logic flaws. Triggers on "web", "owasp", "injection", "xss", "sqli", "ssrf", "ssti", "idor", "upload".
+description: 'Web app security testing: OWASP Top 10, injection, XSS, SSRF, XXE, SSTI, auth bypass, IDOR, file upload, deserialization. Triggers: web, owasp, sqli, xss.'
 category: web
 tags: web,owasp,injection,xss,sqli,ssrf,ssti,idor,xxe,deserialization
 ---

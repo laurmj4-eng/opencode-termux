@@ -1,6 +1,6 @@
 ---
 name: persistence-engine
-description: Persistence and backdoor specialist. Use when establishing persistence, creating backdoors, or maintaining access. Triggers on "persist", "backdoor", "rootkit", "c2", "covert", "survive", "reboot".
+description: 'Persistence and backdoor specialist: establishing persistence, backdoors, maintaining access. Triggers: persist, backdoor, rootkit, c2, covert, survive, reboot.'
 category: persistence
 tags: persistence,backdoor,rootkit,c2,covert,cron,registry,ssh,service
 ---

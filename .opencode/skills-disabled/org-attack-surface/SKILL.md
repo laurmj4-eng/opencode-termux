@@ -1,6 +1,6 @@
 ---
 name: org-attack-surface
-description: 'Org-grade attack-surface mapping: given a company''s legal identity, discover its ENTIRE owned internet footprint — corporate family -> owned domains -> owned netblocks/ASN -> live assets — with attribution discipline, not just DNS breadth.'
+description: 'Org-level attack-surface mapping from legal identity: corporate family, owned domains, netblocks/ASN, live assets, with attribution discipline.'
 source: elementalsouls/Claude-OSINT@c359ec1b44d01d324ba98698277e96ccbcd3e890/skills/org-attack-surface/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

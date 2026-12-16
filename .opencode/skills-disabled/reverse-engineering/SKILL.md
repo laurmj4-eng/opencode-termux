@@ -1,6 +1,6 @@
 ---
 name: reverse-engineering
-description: Reverse engineering of ELF, PE, .NET, and packed binaries. Use when analyzing malware, CTF rev challenges, or understanding unknown binaries. Triggers on "reverse", "reversing", "elf", "pe", "dotnet", "unpack", "decompile", "ghidra", "ida", "radare2".
+description: 'Reverse engineering ELF, PE, .NET and packed binaries; malware, CTF rev, unknown binaries. Triggers: reverse, elf, pe, dotnet, decompile, ghidra, ida, radare2.'
 category: reverse-engineering
 tags: reverse-engineering,elf,pe,dotnet,unpack,decompile,ghidra,ida,radare2,malware,analysis
 ---

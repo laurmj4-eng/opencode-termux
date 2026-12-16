@@ -211,17 +211,20 @@ assert.deepEqual(
 );
 const mcp = config.mcp || {};
 assert.equal(mcp["dns-security-mcp"]?.type, "local", "dns mcp is local");
-assert.equal(mcp["dns-security-mcp"]?.enabled, true, "dns mcp is enabled");
+assert.equal(mcp["dns-security-mcp"]?.enabled, false, "dns mcp is paused by default");
 assert.ok(
   (mcp["dns-security-mcp"]?.command || []).some((entry) => String(entry).includes("dns-security-mcp")),
   "dns mcp command is wired",
 );
 assert.equal(mcp.fetch?.type, "local", "fetch mcp is local");
-assert.equal(mcp.fetch?.enabled, true, "fetch mcp is enabled");
+assert.equal(mcp.fetch?.enabled, false, "fetch mcp is paused by default");
 assert.ok(
   (mcp.fetch?.command || []).some((entry) => String(entry).includes("mcp-server-fetch")),
   "fetch mcp command is wired",
 );
+const launcher = fs.readFileSync(path.join(ROOT, "opencode.sh"), "utf8");
+assert.match(launcher, /MCP_NAMES=\(dns-security-mcp fetch\)/, "launcher supports vpn MCP opt-in");
+assert.match(launcher, /-MCPOnly dns,fetch/, "launcher documents vpn MCP opt-in");
 for (const banned of [
   "cve-mcp",
   "darknet-mcp-server",

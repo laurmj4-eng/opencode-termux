@@ -25,6 +25,8 @@ $script:HackerMcpNames = @(
     'operant-mcp',
     'hackbrowser'
 )
+# VPN MCP inventory (paused by default in persona/opencode.vpn.jsonc).
+$script:VpnMcpNames = @('dns-security-mcp', 'fetch')
 $script:HackerMcpMap = @{
     'cve' = 'cve-mcp'
     'cve-mcp' = 'cve-mcp'
@@ -44,10 +46,12 @@ $script:HackerMcpMap = @{
     'operant-mcp' = 'operant-mcp'
     'browser' = 'hackbrowser'
     'hackbrowser' = 'hackbrowser'
+    'fetch' = 'fetch'
+    'mcp-server-fetch' = 'fetch'
 }
 
 function Resolve-HackerMcpSelection {
-    param([string[]]$Items)
+    param([string[]]$Items, [string[]]$Allowed = $script:HackerMcpNames)
     $selected = New-Object System.Collections.Generic.List[string]
     $unknown = New-Object System.Collections.Generic.List[string]
     foreach ($raw in @($Items)) {
@@ -55,7 +59,7 @@ function Resolve-HackerMcpSelection {
         foreach ($token in ([string]$raw -split ',')) {
             $key = $token.Trim().ToLowerInvariant()
             if (-not $key) { continue }
-            if (-not $script:HackerMcpMap.ContainsKey($key)) {
+            if (-not $script:HackerMcpMap.ContainsKey($key) -or ($Allowed -notcontains $script:HackerMcpMap[$key])) {
                 $unknown.Add($token.Trim())
                 continue
             }
@@ -530,12 +534,11 @@ if ($DryRun) {
     Write-Host "hacker agent   : $(if (Test-Path $localHacker) { $localHacker } else { '(removed)' })"
     Write-Host "isolation      : $(if ($isHacker) { '(none)' } elseif ($isVpn) { 'persona plugins moved out; external skills + CLAUDE.md disabled; project skills live' } elseif ($isDefault) { 'hacker plugins moved out; external skills + CLAUDE.md disabled' } else { '--pure + OPENCODE_DISABLE_EXTERNAL_SKILLS + OPENCODE_DISABLE_CLAUDE_CODE' })"
     Write-Host "bg subagents   : $($env:OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS)"
-    $mcpPlan = if ($isVpn) {
-        'dns-security-mcp, fetch (fixed in vpn overlay)'
-    } elseif (-not $isHacker) {
+    $mcpAllowed = if ($isVpn) { $script:VpnMcpNames } else { $script:HackerMcpNames }
+    $mcpPlan = if (-not ($isHacker -or $isVpn)) {
         'not registered in this persona'
     } elseif ($MCPOnly) {
-        $sel = Resolve-HackerMcpSelection -Items $MCPOnly
+        $sel = Resolve-HackerMcpSelection -Items $MCPOnly -Allowed $mcpAllowed
         if ($sel.Unknown.Count -gt 0) {
             $dryExit = 1
             "INVALID selection: $($sel.Unknown -join ', ')"
@@ -546,7 +549,7 @@ if ($DryRun) {
             "selected for next launch: $($sel.Names -join ', ')"
         }
     } elseif ($MCP) {
-        'ENABLED for this session (-MCP, all 7)'
+        "ENABLED for this session (-MCP, all $($mcpAllowed.Count))"
     } else {
         'paused (pass -MCP or -MCPOnly ...)'
     }
@@ -558,18 +561,20 @@ if ($DryRun) {
     exit $dryExit
 }
 
-# Opt-in MCP activation. The hacker overlay ships every security MCP server
+# Opt-in MCP activation. The hacker and vpn overlays ship every MCP server
 # paused (enabled=false): no connection at startup and no tool schemas in context.
-# -MCP enables all seven; -MCPOnly enables a comma-separated subset in the freshly
-# copied live config for this session only. The next plain launch re-copies the
-# overlay and returns every server to paused.
-if ($isHacker -and ($MCP -or $MCPOnly)) {
+# -MCP enables the persona's full set (hacker 7, vpn 2); -MCPOnly enables a
+# comma-separated subset in the freshly copied live config for this session only.
+# The next plain launch re-copies the overlay and returns every server to paused.
+if (($isHacker -or $isVpn) -and ($MCP -or $MCPOnly)) {
     try {
+        $mcpAllowed = if ($isVpn) { $script:VpnMcpNames } else { $script:HackerMcpNames }
+        $mcpLabel = if ($isVpn) { 'vpn' } else { 'hacker' }
         if ($MCPOnly) {
             if ($MCP) { Write-Warning "opencode.ps1: -MCP and -MCPOnly both set; using -MCPOnly" }
-            $sel = Resolve-HackerMcpSelection -Items $MCPOnly
+            $sel = Resolve-HackerMcpSelection -Items $MCPOnly -Allowed $mcpAllowed
             if ($sel.Unknown.Count -gt 0) {
-                Write-Host "opencode.ps1: unknown MCP selection: $($sel.Unknown -join ', '). Valid names: $($script:HackerMcpNames -join ', ')" -ForegroundColor Red
+                Write-Host "opencode.ps1: unknown MCP selection: $($sel.Unknown -join ', '). Valid names: $($mcpAllowed -join ', ')" -ForegroundColor Red
                 exit 1
             }
             if ($sel.Names.Count -eq 0) {
@@ -581,17 +586,17 @@ if ($isHacker -and ($MCP -or $MCPOnly)) {
                 Write-Host "opencode.ps1: selected MCP(s) not found or already enabled: $($result.Missed -join ', ')" -ForegroundColor Red
                 exit 1
             }
-            Write-Host "cyberstrike: $($result.Enabled.Count) hacker MCP server(s) ENABLED for this session (-MCPOnly: $($sel.Names -join ', '))" -ForegroundColor Yellow
+            Write-Host "cyberstrike: $($result.Enabled.Count) $mcpLabel MCP server(s) ENABLED for this session (-MCPOnly: $($sel.Names -join ', '))" -ForegroundColor Yellow
         } else {
             $paused = ([regex]::Matches((Get-Content -LiteralPath $liveConfig -Raw), '"enabled"\s*:\s*false')).Count
-            if ($paused -ne $script:HackerMcpNames.Count) {
-                Write-Warning "opencode.ps1: -MCP expected $($script:HackerMcpNames.Count) paused MCP servers in the hacker overlay, found $paused; leaving config unchanged"
+            if ($paused -ne $mcpAllowed.Count) {
+                Write-Warning "opencode.ps1: -MCP expected $($mcpAllowed.Count) paused MCP servers in the $mcpLabel overlay, found $paused; leaving config unchanged"
             } else {
-                $result = Set-HackerMcpEnabled -ConfigPath $liveConfig -Names $script:HackerMcpNames
+                $result = Set-HackerMcpEnabled -ConfigPath $liveConfig -Names $mcpAllowed
                 if ($result.Missed.Count -gt 0) {
                     Write-Warning "opencode.ps1: -MCP could not enable: $($result.Missed -join ', ')"
                 } else {
-                    Write-Host "cyberstrike: $($result.Enabled.Count) hacker MCP servers ENABLED for this session (opt-in -MCP)" -ForegroundColor Yellow
+                    Write-Host "cyberstrike: $($result.Enabled.Count) $mcpLabel MCP servers ENABLED for this session (opt-in -MCP)" -ForegroundColor Yellow
                 }
             }
         }
@@ -599,7 +604,7 @@ if ($isHacker -and ($MCP -or $MCPOnly)) {
         Write-Warning "opencode.ps1: MCP activation failed: $($_.Exception.Message)"
     }
 } elseif ($MCP -or $MCPOnly) {
-    Write-Warning "opencode.ps1: MCP activation ignored (hacker persona only; VPN MCPs are fixed in persona/opencode.vpn.jsonc; default registers none)"
+    Write-Warning "opencode.ps1: MCP activation ignored (hacker/vpn personas only; default registers none)"
 }
 
 # Auto-prune Ops agents whose pinned model was withdrawn from the catalogue.

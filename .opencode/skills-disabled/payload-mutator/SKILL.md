@@ -1,6 +1,6 @@
 ---
 name: payload-mutator
-description: WAF bypass and payload mutation engine. Use when WAF blocks payloads, filters intercept requests, or evasion is needed. Triggers on "waf", "block", "403", "forbidden", "bypass", "mutate", "encode", "filter".
+description: 'WAF bypass and payload mutation when filters block requests. Triggers: waf, block, 403, forbidden, bypass, mutate, encode, filter.'
 category: evasion
 tags: waf,bypass,mutate,encode,filter,403,forbidden,block,evasion
 ---
