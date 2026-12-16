@@ -1,0 +1,28 @@
+// Opt-in video-editor MCP overlay for the DEFAULT persona.
+//
+// The server exposes 50 tools (~40 KB of JSON schema, ~8.3-10.1K cold-start tokens).
+// persona/opencode.default.jsonc keeps it disabled so every default session starts
+// lean. Load this overlay only for a session that needs video editing:
+//
+//   $env:OPENCODE_CONFIG = "C:\xampp\htdocs\opencode-cli\persona\opencode.video.jsonc"
+//   opencode            # or your usual launcher
+//
+// Alternative: flip "enabled": true on mcp.video-editor in opencode.default.jsonc
+// and relaunch. Setting this file's enabled:true wins because OPENCODE_CONFIG is
+// merged after the global config.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "video-editor": {
+      "type": "local",
+      "command": ["node", "C:\\Users\\emili\\mcp-video-editor\\dist\\index.js"],
+      "enabled": false,
+      "timeout": 60000,
+      "environment": {
+        "MCP_VIDEO_BACKUP_DIR": "C:\\Users\\emili\\.mcp-video-editor\\backups",
+        "MCP_VIDEO_EXPORT_DIR": "C:\\Users\\emili\\Videos\\mcp-video-editor",
+        "OPENCUT_PROJECTS_DIR": "C:\\Users\\emili\\Documents\\OpenCut\\projects"
+      }
+    }
+  }
+}

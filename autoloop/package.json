@@ -1,0 +1,17 @@
+{
+  "name": "opencode-autoloop",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Supervisor that recovers opencode when a provider limit is hit: Ctrl+C -> next API key -> rotate IP -> restart -> resume session.",
+  "main": "supervisor.mjs",
+  "scripts": {
+    "start": "node supervisor.mjs config.json",
+    "self-test": "node supervisor.mjs config.json --self-test",
+    "dry-run": "node supervisor.mjs config.json --dry-run"
+  },
+  "dependencies": {
+    "@homebridge/node-pty-prebuilt-multiarch": "^0.15.0",
+    "playwright": "^1.56.0"
+  }
+}

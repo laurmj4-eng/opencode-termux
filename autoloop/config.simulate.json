@@ -1,0 +1,18 @@
+{
+  "cwd": "C:\\xampp\\htdocs\\opencode-cli\\autoloop",
+  "command": "node",
+  "restartArgs": ["stub.mjs", "--continue", "--prompt", "hellow"],
+
+  "dashboardUrl": "http://localhost:8099/",
+  "headless": true,
+  "navTimeoutMs": 20000,
+
+  "limitPatterns": ["AI_APICallError", "Free usage limit reached", "429", "rate.?limit"],
+
+  "ctrlCWaitMs": 8000,
+  "cooldownMs": 1000,
+  "guardMs": 0,
+  "maxRestarts": 1,
+  "maxConsecutiveDashboardFails": 2,
+  "dryRun": false
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGY :: POOL CONTROL</title>
+<style>
+:root{--bg:#05070a;--pan:#0a0f16;--pan2:#0d141d;--edge:#14222f;--neon:#00ff9c;--cyan:#22d3ee;--amber:#ffb020;--danger:#ff3860;--dim:#5b6b7d;--txt:#c8d6e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.45 'JetBrains Mono','Cascadia Code',Consolas,monospace;background-image:radial-gradient(900px 420px at 12% -12%,rgba(0,255,156,.075),transparent 62%),radial-gradient(760px 400px at 92% -4%,rgba(34,211,238,.06),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 20px 70px}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px;margin-bottom:18px}
+.brand{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+pre.logo{margin:0;color:var(--neon);font-size:11px;line-height:1.06;text-shadow:0 0 12px rgba(0,255,156,.55)}
+h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);text-shadow:0 0 14px rgba(0,255,156,.45)}
+h1 span{color:var(--dim);letter-spacing:.12em;font-weight:400}
+.sub{color:var(--dim);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--edge);background:var(--pan);padding:4px 10px;border-radius:3px;font-size:11px;color:var(--dim)}
+.chip b{color:var(--cyan);font-weight:600}
+.chip.ok b{color:var(--neon);text-shadow:0 0 8px rgba(0,255,156,.6)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.btn{background:var(--pan);color:var(--cyan);border:1px solid var(--edge);border-radius:3px;padding:6px 12px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:.14s}
+.btn:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 14px rgba(0,255,156,.18)}
+.btn.warn{color:var(--amber)}
+.btn.warn:hover{border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(255,176,32,.16)}
+.hint{color:var(--dim);font-size:10.5px}
+table{border-collapse:collapse;width:100%;font-size:12px;border:1px solid var(--edge)}
+thead th{background:var(--pan2);color:var(--dim);font-size:10px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--edge);padding:9px 10px;text-align:left;white-space:nowrap}
+tbody td{border-bottom:1px solid rgba(20,34,47,.75);padding:8px 10px}
+tbody tr:hover{background:rgba(0,255,156,.035)}
+tr.active{background:rgba(0,255,156,.055);box-shadow:inset 3px 0 0 var(--neon)}
+.idx{color:var(--dim);font-size:11px}
+.acct{background:none;border:none;color:var(--cyan);font:inherit;cursor:pointer;padding:0;text-align:left}
+.acct:hover{color:var(--neon);text-shadow:0 0 10px rgba(0,255,156,.6)}
+.tag{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--edge);border-radius:2px;font-size:9.5px;letter-spacing:.1em;color:var(--dim)}
+.tag.g{border-color:rgba(34,211,238,.45);color:var(--cyan)}
+.tag.c{border-color:rgba(0,255,156,.45);color:var(--neon)}
+.bar{display:inline-block;width:96px;height:8px;background:#0f1a24;border:1px solid var(--edge);vertical-align:middle;margin-right:6px}
+.fill{display:block;height:100%;transition:width .25s}
+.fill.lo{background:var(--danger);box-shadow:0 0 8px rgba(255,56,96,.55)}
+.fill.mid{background:var(--amber);box-shadow:0 0 8px rgba(255,176,32,.5)}
+.fill.hi{background:var(--neon);box-shadow:0 0 8px rgba(0,255,156,.5)}
+.meta{color:var(--dim);font-size:10.5px}
+.on{color:var(--neon);text-shadow:0 0 8px rgba(0,255,156,.6)}
+.off{color:var(--danger)}
+.mini{background:var(--pan);color:var(--dim);border:1px solid var(--edge);border-radius:2px;padding:3px 7px;cursor:pointer;font:inherit;font-size:10.5px;margin-right:3px}
+.mini:hover{border-color:var(--cyan);color:var(--cyan)}
+.mini.pri:hover{border-color:var(--neon);color:var(--neon)}
+.ipsec{border:1px solid var(--edge);background:var(--pan);border-radius:3px;padding:14px 16px;margin:0 0 16px}
+.iptitle{color:var(--neon);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.ipbody{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ipbtn{color:var(--neon);border-color:rgba(0,255,156,.45)}
+.ipstats{font-size:12px;line-height:1.75;color:var(--dim)}
+.ipstats b{color:var(--txt);font-weight:600}
+.ipstats b.ok{color:var(--neon);text-shadow:0 0 8px rgba(0,255,156,.55)}
+.ipstats b.bad{color:var(--danger)}
+footer{margin-top:16px;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+</style></head><body><div class="wrap">
+<header><div class="brand">
+<pre class="logo">  __ _    __ _  _   _
+ / _` |  / _` || | | |
+| (_| | | (_| || |_| |
+ \__,_|  \__, | \__, |
+         |___/  |___/ </pre>
+<div><h1>POOL CONTROL <span>// operator</span></h1>
+<div class="sub">account rotation &middot; quota telemetry &middot; agy credential binding</div></div>
+</div>
+<div class="chips">
+<div class="chip ok">link <b>online</b></div>
+<div class="chip">accounts <b id="cTotal">-</b></div>
+<div class="chip">enabled <b id="cEnabled">-</b></div>
+<div class="chip">serving <b id="agyserving">?</b></div>
+<div class="chip" id="meta">sync...</div>
+</div></header>
+<div class="toolbar">
+<button class="btn" onclick="load()">[ refresh ]</button>
+<button class="btn" onclick="qrefresh('all')">[ live quota: all ]</button>
+<button class="btn" onclick="qrefresh('serving')">[ live quota: serving ]</button>
+<button class="btn warn" onclick="agyrestore()">[ restore agy credential ]</button>
+<span class="hint">click an account address to bind it to the agy CLI</span>
+</div>
+<section class="ipsec">
+<div class="iptitle">IP Rotation (Cloudflare WARP)</div>
+<div class="ipbody">
+<button class="btn ipbtn" id="rotBtn" onclick="rotateIp()">Rotate IP</button>
+<div class="ipstats">
+<div>Status: <b id="warpSt">-</b></div>
+<div>IP: <b id="ipNow">-</b></div>
+</div>
+</div>
+</section>
+<table><thead><tr><th>#</th><th>account</th><th>gemini</th><th>claude</th><th>today</th><th>ops</th><th>state</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<footer>agy // anti-refusal operator cli</footer>
+</div>
+<script>
+function pct(v){if(v==null)return "n/a";return Math.round(v*100)+"%";}
+function bar(v){if(v==null)return "";var p=Math.round(v*100);var l=p<15?"lo":(p<40?"mid":"hi");
+return '<span class="bar"><span class="fill '+l+'" style="width:'+p+'%"></span></span> ';}
+async function load(){
+  const d=await (await fetch("/api/accounts")).json();
+  try{
+    const s=await (await fetch("/api/agy-current")).json();
+    document.getElementById("agyserving").textContent=(s.ok&&s.serving)?s.serving.email+" (#"+s.serving.index+")":"unknown (not a pool account)";
+  }catch{document.getElementById("agyserving").textContent="unreachable";}
+  document.getElementById("cTotal").textContent=d.total;
+  document.getElementById("cEnabled").textContent=d.enabledCount;
+  const upd=Math.max(...d.accounts.map(a=>a.quotaUpdated||0));
+  document.getElementById("meta").textContent=upd?("live quota - updated "+Math.round((Date.now()-upd)/60000)+"m ago"):"quota unknown";
+  const tb=document.getElementById("rows");tb.innerHTML="";
+  for(const a of d.accounts){
+    const tr=document.createElement("tr");
+    if(a.activeClaude||a.activeGemini)tr.className="active";
+    tr.innerHTML='<td class="idx">'+String(a.index).padStart(2,"0")+'</td>'+
+      '<td><button class="acct" title="Use this account now (token + quota)" onclick="sw('+a.index+',\'all\')">'+(a.email||"")+'</button>'+
+      (a.activeGemini?'<span class="tag g">GEMINI</span>':"")+(a.activeClaude?'<span class="tag c">CLAUDE</span>':"")+'</td>'+
+      '<td>'+bar(a.gemRemain)+'<span class="pct">'+pct(a.gemRemain)+'</span> <span class="meta">rst '+(a.gemReset||"-")+'</span></td>'+
+      '<td>'+bar(a.clRemain)+'<span class="pct">'+pct(a.clRemain)+'</span> <span class="meta">rst '+(a.clReset||"-")+'</span></td>'+
+      '<td class="meta">G:'+(a.dailyGemini??"-")+' C:'+(a.dailyClaude??"-")+'</td>'+
+      '<td><button class="mini" onclick="sw('+a.index+',\'gemini\')">gemini</button>'+
+      '<button class="mini" onclick="sw('+a.index+',\'claude\')">claude</button>'+
+      '<button class="mini" onclick="sw('+a.index+',\'all\')">both</button>'+
+      '<button class="mini pri" onclick="agyuse('+a.index+',\''+(a.email||"").replace(/'/g,"")+'\')">agy</button></td>'+
+      '<td><button class="mini" onclick="tg('+a.index+','+a.enabled+')">'+(a.enabled?'<span class="on">ON</span>':'<span class="off">OFF</span>')+'</button></td>';
+    tb.appendChild(tr);
+  }
+}
+async function sw(i,f){await fetch("/api/switch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index:i,family:f})});load();}
+async function tg(i,en){await fetch("/api/toggle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index:i,enabled:!en})});load();}
+async function agyuse(i,email){
+  if(!confirm("Point agy CLI at "+email+"? Its current credential is backed up first. Restart agy after switching."))return;
+  const r=await (await fetch("/api/agy-use",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index:i})})).json();
+  alert(r.ok?"agy CLI now uses "+r.email+". Restart agy to pick it up.":"FAILED: "+r.error);
+}
+async function loadIp(){
+  try{
+    const d=await (await fetch("/api/ip")).json();
+    const ipEl=document.getElementById("ipNow");
+    ipEl.textContent=d.display||d.ip6||d.ip||"unavailable";
+    const w=(d.warp&&d.warp.status)||"unknown";
+    const we=document.getElementById("warpSt");
+    we.textContent=w;
+    we.className=w==="Connected"?"ok":(w==="unknown"?"":"bad");
+    const r=d.rotation,btn=document.getElementById("rotBtn");
+    if(r&&r.state==="running"){btn.textContent="Rotating...";btn.disabled=true;}
+    else{
+      btn.disabled=false;btn.textContent="Rotate IP";
+      if(r&&r.finishedAt){btn.title=(r.before6||r.before||"?")+" -> "+(r.after6||r.after||"?")+(r.changed?" (changed)":" (unchanged)");}
+    }
+  }catch(e){}
+}
+async function rotateIp(){
+  const btn=document.getElementById("rotBtn");
+  btn.textContent="Rotating...";btn.disabled=true;
+  try{
+    const r=await (await fetch("/api/ip/rotate",{method:"POST"})).json();
+    if(!r.ok){btn.textContent="Rotate IP";btn.disabled=false;return;}
+    const t=setInterval(async()=>{
+      let d={};
+      try{ d=await (await fetch("/api/ip")).json(); }catch(e){ return; }
+      const rr=d.rotation||{};
+      if(rr.state!=="running"){ clearInterval(t); await loadIp(); }
+    },1500);
+  }catch(e){btn.textContent="Rotate IP";btn.disabled=false;}
+}
+loadIp();
+setInterval(loadIp,15000);
+load();
+async function agyrestore(){
+  const r=await (await fetch("/api/agy-restore",{method:"POST"})).json();
+  alert(r.ok?"agy credential restored from backup. Restart agy.":"FAILED: "+r.error);
+}
+async function qrefresh(mode){
+  const el=document.getElementById("meta");
+  el.textContent="quota: fetching "+mode+"...";
+  try{
+    const r=await (await fetch("/api/quota-refresh?mode="+mode,{method:"POST"})).json();
+    if(!r.ok){el.textContent="quota: FAILED "+r.error;return;}
+    if(mode==="all"){el.textContent="quota: refreshing all accounts...";setTimeout(load,12000);}
+    else{el.textContent="quota: serving refreshed in "+r.elapsed_ms+"ms";load();}
+  }catch(e){el.textContent="quota: unreachable";}
+}
+load();
+setInterval(()=>{fetch("/api/quota-refresh?mode=serving",{method:"POST"}).then(()=>load()).catch(()=>{});},300000);
+</script></body></html>

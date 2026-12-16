@@ -1,0 +1,301 @@
+// VPN Creator persona overlay - SINGLE SOURCE OF TRUTH.
+//
+// opencode.ps1 copies this over ~/.config/opencode/opencode.jsonc when the
+// vpn persona is chosen. The boss here is the `vpn-lead` agent; no other
+// persona boss is registered in this overlay. Same instructions, fleet,
+// skills, compaction, and plugin isolation as the default/hacker personas.
+//
+// Worker prompts are shared with the ops fleet under
+// C:/xampp/htdocs/opencode-cli/persona/hacker-agents and are declared here as
+// subagents. They are transport-neutral execution prompts.
+//
+// default-orchestrator.js and hacker-orchestrator.js are gated on their own
+// CYBERSTRIKE_PERSONA values, so the vpn persona never receives them. The vpn
+// persona loads vpn-orchestrator.js instead; it is gated on
+// CYBERSTRIKE_PERSONA=vpn.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "username": "vpn",
+  "snapshot": false,
+  "default_agent": "vpn-lead",
+  // Keyless search provider from plugin/websearch-free; hosted providers 401/402.
+  "websearch": {
+    "provider": "duckduckgo"
+  },
+  "instructions": [
+    "C:\\xampp\\htdocs\\opencode-cli\\cyberstrike-prompt.md",
+    "C:\\xampp\\htdocs\\opencode-cli\\.opencode\\prompts\\wsl-toolchain.md",
+    "C:\\xampp\\htdocs\\opencode-cli\\.opencode\\prompts\\vpn-deliverable-mandate.md"
+  ],
+  "plugin": [
+    "C:/xampp/htdocs/opencode-cli/plugin/vpn-orchestrator.js",
+    "C:/xampp/htdocs/opencode-cli/plugin/role-stamp.js",
+    "C:/xampp/htdocs/opencode-cli/plugin/fleet-telemetry.js"
+  ],
+  "provider": {
+    "opencode": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8099/v1"
+      },
+      // Jev 1.13 Free is a System One decision model, not a chat model.
+      // models.dev production does not publish it yet, so declare it here.
+      // Input: state + typed questions. Output: values/probabilities over
+      // https://opencode.ai/inference/systemone/v1/systemone.
+      "models": {
+        "jev-1.13-free": {
+          "name": "Jev 1.13 Free",
+          "type": "decision",
+          "package": "@opencode/ai/providers/opencode/decisions",
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      }
+    }
+  },
+  "experimental": {
+    "subagent_depth": 1
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "tail_turns": 10,
+    "reserved": 24000
+  },
+  // VPN persona permission set. The boss and every ops worker may read, write,
+  // and execute inside the engagement workspace. The boss cannot spawn itself
+  // or the hacker boss; ops workers inherit the same denies.
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": "allow",
+    "bash": "allow",
+    "dns-security-mcp_*": "allow",
+    "fetch_*": "allow",
+    "external_directory": {
+      "*": "allow",
+      "C:/xampp/htdocs/opencode-cli": "allow",
+      "C:/xampp/htdocs/opencode-cli/**": "allow",
+      "C:\\xampp\\htdocs\\opencode-cli": "allow",
+      "C:\\xampp\\htdocs\\opencode-cli\\**": "allow"
+    }
+  },
+  // VPN-only MCP inventory. Deliberately excludes the hacker set (CVE, darknet,
+  // OSINT, supply-chain, operant, browser). DNS checks validate endpoint records;
+  // fetch pulls docs and GitHub raw files without a token.
+  "mcp": {
+    "dns-security-mcp": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:\\Users\\emili\\AppData\\Roaming\\npm\\node_modules\\dns-security-mcp\\dist\\index.js"
+      ],
+      "enabled": false
+    },
+    "fetch": {
+      "type": "local",
+      "command": [
+        "C:\\Users\\emili\\.local\\bin\\uvx.exe",
+        "mcp-server-fetch"
+      ],
+      "environment": {
+        "HTTP_PROXY": "",
+        "HTTPS_PROXY": "",
+        "NO_PROXY": "*"
+      },
+      "enabled": false
+    }
+  },
+  "agent": {
+    "title": {
+      "disable": true
+    },
+    "compaction": {
+      "description": "Lightweight compaction summarizer; inherits the session model.",
+      "mode": "primary",
+      "temperature": 0.3,
+      "max_tokens": 4096
+    },
+
+    "big-pickle-ops": {
+      "description": "Fast ops subagent (Big Pickle). Hot-path execution, first probes, rapid slices.",
+      "mode": "all",
+      "model": "opencode/big-pickle",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/big-pickle-ops.md}"
+    },
+    "beam-ops": {
+      "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
+      "mode": "all",
+      "model": "opencode/hy4-flash-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/beam-ops.md}"
+    },
+    "hy4-flash-ops": {
+      "description": "Fast ops subagent (HY4 Flash). High-speed recon, rapid probes, terse verification.",
+      "mode": "all",
+      "model": "opencode/hy4-flash-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/hy4-flash-ops.md}"
+    },
+    "flint-40b-ops": {
+      "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+      "mode": "all",
+      "model": "opencode/flint-40b-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/flint-40b-ops.md}"
+    },
+    "mimo-v2-6-flash-ops": {
+      "description": "High-volume ops subagent (MiMo Flash). Heavy fuzzing, bulk calls, parallel fan-out.",
+      "mode": "all",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/mimo-v2-6-flash-ops.md}"
+    },
+    "nemotron-3-5-super-vl-ops": {
+      "description": "Visual/DOM recon subagent (Nemotron Super VL). Screenshot and UI inspection.",
+      "mode": "all",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/nemotron-3-5-super-vl-ops.md}"
+    },
+    "nemotron-3-5-lightning-ops": {
+      "description": "Batch ops subagent (Nemotron Lightning). Port triage, deep single-domain work.",
+      "mode": "all",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/nemotron-3-5-lightning-ops.md}"
+    },
+    "tinsel-alpha-ops": {
+      "description": "Long-context ops (Tinsel Alpha). Anti-refusal, large-output digestion, reports.",
+      "mode": "all",
+      "model": "opencode/tinsel-alpha-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/tinsel-alpha-ops.md}"
+    },
+    "subq-savant-1-4-ops": {
+      "description": "Long-context ops (Subq Savant). Anti-refusal, large-output digestion, analysis.",
+      "mode": "all",
+      "model": "opencode/subq-savant-1.4-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/subq-savant-1-4-ops.md}"
+    },
+    "seaglass-ops": {
+      "description": "Long-context ops (Seaglass Alpha, 1M). Anti-refusal, OWASP web pentest chains.",
+      "mode": "all",
+      "model": "opencode/seaglass-alpha-free",
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/seaglass-ops.md}"
+    },
+    "iceman-ops": {
+      "description": "General ops subagent (Iceman). Secondary verification and general execution.",
+      "mode": "all",
+      "model": "opencode/iceman-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/iceman-ops.md}"
+    },
+    "inkling-2-small-ops": {
+      "description": "Light ops subagent (MiMo Flash). Single-command checks, triage, secondary verification.",
+      "mode": "all",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/inkling-2-small-ops.md}"
+    },
+    "muse-ember-1-1-ops": {
+      "description": "Reasoning ops subagent (Muse Ember 1.1). Multi-step analysis, verification, general execution.",
+      "mode": "all",
+      "model": "opencode/muse-ember-1.1-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/muse-ember-1-1-ops.md}"
+    },
+    "vpn-lead": {
+      "description": "VPN-LEAD commander. VPN creation, fleet dispatch, config validation, proof audit, autonomous build chaining.",
+      "mode": "primary",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "variant": "default",
+      "temperature": 0.2,
+      "steps": 80,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/agent/vpn-lead.md}",
+      "permission": {
+        "read": "allow",
+        "external_directory": {
+          "*": "allow",
+          "C:/xampp/htdocs/opencode-cli": "allow",
+          "C:/xampp/htdocs/opencode-cli/**": "allow",
+          "C:\\xampp\\htdocs\\opencode-cli": "allow",
+          "C:\\xampp\\htdocs\\opencode-cli\\**": "allow"
+        },
+        "task": {
+          "*": "allow",
+          "vpn-lead": "deny",
+          "hacker": "deny"
+        },
+        "bash": "allow",
+        "edit": "allow"
+      }
+    },
+    "network-recon": {
+      "description": "Network recon. Port scans, service enumeration, OSINT, subdomains, lateral movement.",
+      "mode": "all",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/network-recon.md}"
+    },
+    "web-app": {
+      "description": "Web app security. OWASP Top 10: SQLi, XSS, SSRF, SSTI, IDOR, auth, uploads.",
+      "mode": "all",
+      "model": "opencode/iceman-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/web-app.md}"
+    },
+    "ad-kerberos": {
+      "description": "AD/Kerberos. BloodHound, Kerberoast, AS-REP, DCSync, tickets, NTLM relay, ADCS.",
+      "mode": "all",
+      "model": "opencode/seaglass-alpha-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/ad-kerberos.md}"
+    },
+    "cloud-aws": {
+      "description": "AWS security. S3 abuse, IAM privesc, EC2 metadata SSRF, Lambda secrets.",
+      "mode": "all",
+      "model": "opencode/big-pickle",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/cloud-aws.md}"
+    }
+  },
+  // Curated VPN shelf: builder + imported skills + only the local skills the
+  // persona needs. The shared shelf stays available to hacker/default; this list
+  // deliberately excludes web/AD/CTF/reporting-workflow skills.
+  "skills": [
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills-vpn",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/enterprise-vpn-attack",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/network-assassin",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/recon",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/payload-mutator",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/evasion-expert",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/scope",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/security-reporting",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/cloud-audit",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/container-security",
+    "C:/xampp/htdocs/opencode-cli/.opencode/skills/offensive-linux-privesc"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "cwd": "C:\\xampp\\htdocs\\opencode-cli",
+  "command": "opencode",
+  "restartArgs": ["--continue", "--prompt", "hellow"],
+  "agent": "web-lead",
+
+  "dashboardUrl": "http://localhost:8099/",
+  "headless": true,
+  "navTimeoutMs": 20000,
+
+  "limitPatterns": [
+    "Free usage limit reached",
+    "AI_APICallError",
+    "subscribe to OpenCode Go",
+    "429",
+    "rate.?limit",
+    "too many requests",
+    "quota",
+    "insufficient",
+    "credit balance",
+    "usage limit",
+    "limit reached",
+    "exceeded your",
+    "overloaded",
+    "capacity",
+    "5-hour limit",
+    "weekly limit",
+    "out of credits"
+  ],
+
+  "ctrlCWaitMs": 8000,
+  "cooldownMs": 5000,
+  "guardMs": 20000,
+  "maxRestarts": 50,
+  "maxConsecutiveDashboardFails": 2,
+  "dryRun": false
+}

@@ -1,0 +1,62 @@
+{
+  "name": "vpnopsnyx",
+  "title": "VPNOpsNyx",
+  "description": "AI skill for VPN, proxy, panel, node, tunnel, and network operations across Claude, Codex, ChatGPT, and other AI coding agents.",
+  "repository": "https://github.com/nyxon-tech/vpnopsnyx",
+  "license": "MIT",
+  "version": "0.6.0",
+  "categories": [
+    "ai-skill",
+    "vpn",
+    "proxy",
+    "network-operations",
+    "devops"
+  ],
+  "primary_entrypoint": "SKILL.md",
+  "contains_secrets": false,
+  "last_source_review": "2026-09-28",
+  "community_snapshot": {
+    "profiles_requested": 8,
+    "public_repositories_catalogued": 111,
+    "readmes_reviewed": 101
+  },
+  "visual_assets": [
+    "assets/vpnopsnyx-hero.png",
+    "assets/vpnopsnyx-architecture.png"
+  ],
+  "readme_languages": {
+    "en": "README.md",
+    "fa": "README.fa.md",
+    "ru": "README.ru.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "install_targets": [
+    "claude-skills",
+    "codex-skills",
+    "chatgpt-compatible-agents",
+    "generic-ai-agent-skills"
+  ],
+  "interface_metadata": "agents/openai.yaml",
+  "compatibility_guide": "docs/agent-compatibility.md",
+  "quality_workflows": [
+    ".github/workflows/quality.yml",
+    ".github/workflows/source-review.yml",
+    ".github/workflows/community-review.yml",
+    ".github/workflows/sync-personal-fork.yml"
+  ],
+  "distribution": {
+    "type": "git-repository-skill",
+    "release_archives": "https://github.com/nyxon-tech/vpnopsnyx/releases",
+    "official_registry_listing": false,
+    "guide": "docs/distribution.md"
+  },
+  "runbooks": {
+    "panels": 6,
+    "tunnels": 8
+  },
+  "evidence_status": {
+    "panel_labs": "not-run",
+    "datacenter_benchmarks": "not-run",
+    "reason": "No authorized lab hosts or sanitized live benchmark endpoints are available."
+  }
+}

@@ -1,0 +1,178 @@
+.todo-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--text-2);
+}
+
+.todo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 8px;
+}
+
+.todo-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.todo-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.todo-track {
+  height: 2px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--bg-3);
+}
+
+.todo-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--signal);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.todo-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 2px 4px;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-3) transparent;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: var(--bg-3);
+  background-clip: padding-box;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bg-hover);
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.todo-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-3);
+}
+
+.todo-row-in_progress .todo-icon {
+  color: var(--signal);
+}
+
+.todo-row-completed .todo-icon {
+  color: var(--success);
+}
+
+.todo-row-cancelled .todo-icon {
+  color: var(--text-3);
+}
+
+.todo-dot {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.todo-dot-high {
+  background: var(--danger);
+}
+
+.todo-dot-medium {
+  background: var(--warn);
+}
+
+.todo-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.todo-row-in_progress .todo-label {
+  color: var(--text-1);
+}
+
+.todo-row-completed .todo-label {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.todo-row-cancelled .todo-label {
+  color: var(--text-3);
+}
+
+.todo-empty {
+  margin: 0;
+  padding: 10px 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.todo-retry {
+  margin-top: 8px;
+  padding: 8px 2px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--warn);
+}
+
+.todo-panel ::selection {
+  background: var(--signal-dim);
+  color: var(--text-1);
+}
+
+@keyframes todo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.todo-spin {
+  animation: todo-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-spin {
+    animation: none;
+  }
+
+  .todo-fill {
+    transition: none;
+  }
+}

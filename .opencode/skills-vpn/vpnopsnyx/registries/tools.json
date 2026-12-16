@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-09-27",
+  "items": [
+    {
+      "name": "certbot",
+      "category": "acme-client",
+      "status": ["verified"],
+      "commands": [
+        "apt-get install certbot -y",
+        "certbot certonly --standalone --agree-tos --register-unsafely-without-email -d yourdomain.com",
+        "certbot renew --dry-run"
+      ],
+      "outputs": [
+        "/etc/letsencrypt/live/YOURDOMAIN.COM/fullchain.pem",
+        "/etc/letsencrypt/live/YOURDOMAIN.COM/privkey.pem"
+      ],
+      "notes": ["Standalone mode needs port 80 reachable for the requested domain."]
+    },
+    {
+      "name": "Cloudflare DNS",
+      "category": "dns",
+      "status": ["known"],
+      "notes": [
+        "Use DNS-only A records for raw TCP/UDP VPN ports unless the architecture is CDN-fronted HTTP/WebSocket/gRPC.",
+        "Never expose API tokens. Prefer zone-scoped DNS edit tokens."
+      ]
+    },
+    {
+      "name": "VESSL",
+      "category": "ssl-helper",
+      "status": ["community"],
+      "repository": "https://github.com/azavaxhuman/VESSL",
+      "notes": ["Community SSL helper found in azavaxhuman public repos. Review before use."]
+    },
+    {
+      "name": "cf2dns",
+      "category": "cloudflare-ip-tool",
+      "status": ["community"],
+      "repository": "https://github.com/ircfspace/cf2dns",
+      "notes": ["Community project for clean IP discovery. Validate output before using in production DNS."]
+    },
+    {
+      "name": "XrayRefiner",
+      "category": "subscription-normalizer",
+      "status": ["community"],
+      "repository": "https://github.com/ircfspace/XrayRefiner",
+      "notes": ["Community utility found in ircfspace public repos."]
+    },
+    {
+      "name": "Remnawave-AutoSetup",
+      "category": "panel-setup",
+      "status": ["community"],
+      "repository": "https://github.com/AsanFillter/Remnawave-AutoSetup",
+      "notes": ["Community setup script. Review before use."]
+    },
+    {
+      "name": "Backuper",
+      "category": "backup",
+      "status": ["community"],
+      "repository": "https://github.com/ppouria/Backuper",
+      "notes": ["Community backup script. Confirm paths and retention before use."]
+    },
+    {
+      "name": "Abuse-Defender",
+      "category": "firewall-helper",
+      "status": ["community"],
+      "repository": "https://github.com/rezazoom/Abuse-Defender",
+      "notes": ["Community shell script. Firewall changes require explicit approval and rollback."]
+    },
+    {
+      "name": "OPIran VPS Optimizer",
+      "category": "server-optimizer",
+      "status": ["verified-source", "third-party", "community", "high-impact"],
+      "repository": "https://github.com/opiran-club/VPS-Optimizer",
+      "notes": [
+        "Can modify sysctl/BBR, DNS, APT mirrors, kernel packages, hosts entries, swap, and reboot.",
+        "Use selected changes only after reading docs/networking-recipes.md."
+      ]
+    },
+    {
+      "name": "dev-ir Ubuntu mirror selector",
+      "category": "apt-mirror-selector",
+      "status": ["verified-source", "third-party", "community"],
+      "repository": "https://gist.github.com/dev-ir/16e2be52370f21fb8dd1baad87818883",
+      "notes": [
+        "Benchmarks mirrors and rewrites Ubuntu APT source URLs.",
+        "Pin the gist revision and back up sources before use."
+      ]
+    },
+    {
+      "name": "WhatIsMyIPAddress lookup",
+      "category": "manual-ip-information",
+      "status": ["third-party", "manual-only"],
+      "url": "https://whatismyipaddress.com/ip/",
+      "notes": ["Automated review received HTTP 403; do not depend on it for machine verification."]
+    },
+    {
+      "name": "Mahsa Alert",
+      "category": "informational-site",
+      "status": ["verified-reachable", "third-party", "informational"],
+      "url": "https://mahsaalert.com",
+      "notes": ["No stable VPNOps API or installation contract was established during review."]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+# dependencies / bulk
+node_modules/
+.opencode/node_modules/
+
+# account tokens — never commit
+antigravity-accounts.json
+opencode-accounts.json
+gemini-accounts.json
+auth.json
+antigravity-signature-cache.json
+*.tmp
+
+# local backups
+*.bak
+*.bak-*
+
+# runtime data / logs
+data/*.db*
+data/log/
+cyberstrike/state/
+cyberstrike/memory/
+# written by the system-prompt-override plugin when a rule fails or a hook throws
+.opencode/system-prompt-override.log
+
+# windows artifact
+nul
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# REAL cyberstrike.json with live API keys — never commit.
+# Committed template lives at cyberstrike/cyberstrike.example.json
+cyberstrike/cyberstrike.json
+
+# Standalone opencode (opencode.ai/zen) key, referenced from cyberstrike.json as
+# {file:./opencode-key.txt}. Committed template: cyberstrike/opencode-key.example.txt
+cyberstrike/opencode-key.txt
+
+# Proxy multi-account keys — never commit real keys
+.env
+
+# engagement runtime data / captured evidence — never commit
+captured_credentials.txt
+cookies*.txt
+users.db
+htb_profile*.html
+piso-evidence/
+chmsu-evidence/
+consent-harvest/
+dancing-flag.txt
+ip-panel-verified.png
+.omop/
+.opencode/logs/
+.opencode/recon/
+.opencode/reports/
+.opencode/state/
+__pycache__/
+
+# local rollback snapshots (config/agent backups taken before edits)
+.backups/
+.opencode/backup/
+.opencode/plugin-backup*/
+.opencode/plugin-archive/
+
+# runtime caches and MCP scratch
+.opencode/cache/
+.playwright-mcp/
+.opencode/plugin-disabled/
+
+# vendored toolchain copied from C:\cyberstrike on 2026-10-28.
+# These are third-party upstream clones (Responder, routersploit, jwt_tool,
+# oh-my-open-pentest, ...) plus a 35 MB runtime dir. Cloning them into the repo
+# would add nested .git gitlinks and ~74 MB of bloat, so they stay local only.
+cyberstrike/.cyberstrike/
+cyberstrike/mcp-servers/
+cyberstrike/cloud-audit-mcp/
+cyberstrike/tools/Responder/
+cyberstrike/tools/jwt_tool/
+cyberstrike/tools/mcp-security-hub/
+cyberstrike/tools/oh-my-open-pentest/
+cyberstrike/tools/opencode-pentester/
+cyberstrike/tools/routersploit/
+cyberstrike/tools/*.log
+
+# APK engagement work (decompiled smali + vendored apktool/jadx/platform-tools)
+apk-analysis/
+cyberstrike/tools/apk/
+
+# locally disabled config / agent archives
+.opencode/agent-disabled/
+opencode.json.disabled
+
+# generated engagement reports at repo root
+report.txt
+
+# engagement artifacts / captured loot at repo root — never commit.
+# tokens, forged JWT tooling, captured response bodies, recon output.
+admintok*.txt
+deantok.txt
+tok*.txt
+token*.txt
+*_body.txt
+crt.json
+crt_names.txt
+openapi.json
+result.json
+sms.json
+step*.png
+sweep*.py
+sabong_sweep.txt
+windump.txt
+winevent.txt
+w5d*.log
+forge*.py
+gen_jwt*.py
+make_*token*.py
+test_*token*.py
+test_jwt*.sh
+analyze_findings.*
+parse_crt*.py
+validate_findings.py
+scratchpad/
+.qc-session
+/query
+/queryex
+/-w
+advprop.txt
+qc
+inspect-admin.js
+
+# local secrets / account stores / vpn / runtime artifacts (added 2026-11-10)
+proxy/openrouter-accounts.json
+proxy/*.removed-*
+proxy/*.log
+vpngate.ovpn
+.opencode/*.log
+.opencode/compaction-trigger.log
+tools/*.log
+scratch/
+fbc-evidence/
+MP3_Collection/
+probe*.ps1
+probe_*.html
+nmap_*.txt
+nspoll.txt
+ping.txt
+baseline.html
+baseline.txt
+decode.ps1
+decode2.ps1
+findreg.ps1
+regtest.ps1
+analyze_payload.js
+dump_payload.js
+extract_context.js
+registerpage.js
+userecaptcha.js
+bundle.js
+captcha_ctx.txt
+cyberstrike/ffuf_out.json
+cyberstrike/fuzz_results.json
+cyberstrike/parse_ffuf.py
+cyberstrike/run_ffuf.sh
+cyberstrike/jailbreak/
+
+# OpenRouter key injected as {env:OPENROUTER_API_KEY} by opencode.ps1
+cyberstrike/openrouter-key.txt
+
+# 88 MB tool binary kept out of git; restore locally where needed.
+tools/bettercap.exe
+
+# OpenCode dashboard + autoloop runtime (added 2026-11-15)
+dashboard/*.log
+dashboard/*.pid
+autoloop/*.log
+autoloop/*.pid
+
+autoloop/stub.limit-once
+
+# ── runtime artifacts / local scratch (added 2026-11-15, secret-scan-4) ──
+# Ephemeral outputs of local runs/tests/reports. Never commit.
+scratchpad/
+dashboard/dist/
+dashboard/proxy/*.log
+dashboard/proxy/*.err.log
+dashboard/proxy/*.out.log
+tmpw5f/
+*.v8op
+raw5987*.bin
+server.log
+cj[0-9]*.txt
+epoch1818-evidence/
+# literal brackets must be escaped in gitignore globs
+\[REPORT\].md
+\[REPORT\].txt
+_temp_report.md
+w5f*.sh
+STREAM-CALLS-W5F.md
+# engagement/runtime outputs left untracked after the 2026-11-15 scan
+wifi5soft-continuev2/
+cyberstrike_report.md
+autoloop/*.err
+
+# router credentials (local only, never commit)
+router-credentials.json
+**/router-credentials.json
+
+# local WARP helper binary/log
+tools/warp-minimal/
+
+# generated engagement reports (live IP / masked keys)
+report.md
+cyberstrike/oc*-live-*-report.md

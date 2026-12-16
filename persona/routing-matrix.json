@@ -1,0 +1,33 @@
+{
+  "Web": [
+    "web-app",
+    "seaglass-ops",
+    "tinsel-alpha-ops",
+    "mimo-v2-6-flash-ops"
+  ],
+  "Net": [
+    "network-recon",
+    "big-pickle-ops",
+    "flint-40b-ops",
+    "iceman-ops"
+  ],
+  "AD": [
+    "ad-kerberos",
+    "flint-40b-ops",
+    "iceman-ops",
+    "beam-ops"
+  ],
+  "Cloud": [
+    "cloud-aws",
+    "flint-40b-ops",
+    "iceman-ops",
+    "inkling-2-small-ops"
+  ],
+  "DOM": [
+    "nemotron-3-5-super-vl-ops",
+    "nemotron-3-5-lightning-ops",
+    "seaglass-ops",
+
+    "inkling-2-small-ops"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "cwd":  "C:\\xampp\\htdocs\\opencode-cli\\autoloop\\sandbox",
+    "command":  "C:\\Users\\emili\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\bin\\opencode.exe",
+    "restartArgs":  [
+                        "-s",
+                        "ses_e2217ac8affeBhwla9H19gslWP",
+                        "--prompt",
+                        "continue"
+                    ],
+    "agent":  null,
+    "dashboardUrl":  "http://localhost:8099/",
+    "headless":  true,
+    "navTimeoutMs":  20000,
+    "limitPatterns":  [
+                          "Invalid credential",
+                          "credential",
+                          "Free usage limit reached",
+                          "AI_APICallError",
+                          "429",
+                          "rate.?limit"
+                      ],
+    "ctrlCWaitMs":  8000,
+    "cooldownMs":  5000,
+    "guardMs":  30000,
+    "maxRestarts":  3,
+    "maxConsecutiveDashboardFails":  2,
+    "dryRun":  false
+}

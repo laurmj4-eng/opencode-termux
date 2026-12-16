@@ -1,0 +1,58 @@
+.sev-critical {
+  --sev-fg: var(--danger);
+  --sev-bg: var(--danger-dim);
+}
+
+.sev-medium {
+  --sev-fg: var(--warn);
+  --sev-bg: var(--warn-dim);
+}
+
+.sev-low {
+  --sev-fg: var(--success);
+  --sev-bg: var(--success-dim);
+}
+
+.sev-token {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.045em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--sev-fg);
+  background: var(--sev-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sev-fg) 28%, transparent);
+  vertical-align: 0.02em;
+}
+
+.sev-line {
+  box-shadow: inset 1px 0 0 var(--sev-fg);
+  background: linear-gradient(90deg, var(--sev-bg), transparent 58%);
+  padding-left: 7px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.md .sev-block {
+  background: linear-gradient(90deg, var(--sev-bg), transparent 64%);
+}
+
+.md p.sev-block,
+.md li.sev-block,
+.md blockquote.sev-block,
+.md td.sev-block,
+.md th.sev-block {
+  border-left: 1px solid var(--sev-fg);
+  padding-left: 10px;
+}
+
+.md h1.sev-block,
+.md h2.sev-block,
+.md h3.sev-block,
+.md h4.sev-block {
+  border-bottom: 1px solid var(--sev-fg);
+  padding-bottom: 4px;
+}

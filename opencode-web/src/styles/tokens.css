@@ -1,0 +1,203 @@
+:root {
+  color-scheme: dark;
+
+  --bg-0: #08090a;
+  --bg-1: #0a0c0e;
+  --bg-2: #0f1215;
+  --bg-3: #15191d;
+  --bg-hover: #1a1f24;
+  --bg-active: #20262c;
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+
+  --text-1: #e9ece7;
+  --text-2: #a3aaa3;
+  --text-3: #6c736c;
+  --text-inverse: #0a0c08;
+
+  --signal: #d9ff5b;
+  --signal-strong: #e7ff92;
+  --signal-dim: rgba(217, 255, 91, 0.13);
+  --signal-line: rgba(217, 255, 91, 0.34);
+  --info: #8fb7ff;
+  --info-dim: rgba(143, 183, 255, 0.12);
+  --warn: #ffc46b;
+  --warn-dim: rgba(255, 196, 107, 0.12);
+  --danger: #ff7a7a;
+  --danger-dim: rgba(255, 122, 122, 0.12);
+  --success: #7be0a8;
+  --success-dim: rgba(123, 224, 168, 0.12);
+
+  --font-ui: ui-sans-serif, -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --radius-1: 6px;
+  --radius-2: 10px;
+  --radius-3: 14px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-linear: linear;
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+
+  --topbar-h: 52px;
+  --sidebar-w: 292px;
+  --rail-w: 324px;
+  --chat-max: 848px;
+
+  --z-menu: 40;
+  --z-toast: 60;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-0: #f4f5ef;
+  --bg-1: #eceee6;
+  --bg-2: #ffffff;
+  --bg-3: #f8f9f4;
+  --bg-hover: #e6e8df;
+  --bg-active: #dfe3d7;
+
+  --line: rgba(16, 20, 12, 0.09);
+  --line-strong: rgba(16, 20, 12, 0.17);
+
+  --text-1: #14170f;
+  --text-2: #4c5248;
+  --text-3: #787f74;
+  --text-inverse: #f7f9f1;
+
+  --signal: #3f6b00;
+  --signal-strong: #2f5200;
+  --signal-dim: rgba(63, 107, 0, 0.1);
+  --signal-line: rgba(63, 107, 0, 0.35);
+  --info: #1f5cb8;
+  --info-dim: rgba(31, 92, 184, 0.09);
+  --warn: #94600a;
+  --warn-dim: rgba(148, 96, 10, 0.1);
+  --danger: #b42323;
+  --danger-dim: rgba(180, 35, 35, 0.09);
+  --success: #1d7a4a;
+  --success-dim: rgba(29, 122, 74, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: var(--bg-0);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  caret-color: var(--signal);
+}
+
+::selection {
+  background: var(--signal-dim);
+  color: var(--text-1);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: var(--info);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--text-2);
+  background: var(--bg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "allowed_hosts": ["kccmanagement.azurewebsites.net"],
+  "allowed_cidrs": [],
+  "allowed_domains": ["kccmanagement.azurewebsites.net"],
+  "notes": "Engagement declared by operator: https://kccmanagement.azurewebsites.net (Azure Web App) - admin surface. Single host only, no out-of-scope Azure endpoints."
+}

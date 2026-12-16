@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 15:10:55 GMT
+Server: Apache
+Vary: accept,content-type,Accept-Encoding,User-Agent
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Set-Cookie: wordpress_test_cookie=WP%20Cookie%20check; path=/; secure; HttpOnly
+X-Frame-Options: SAMEORIGIN
+Content-Security-Policy: frame-ancestors 'self';
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: llar_login_flow=X9RD4dt3CPU7TAVe7KvZge6OlPQdiNdu; expires=Sun, 13 Dec 2026 03:10:56 GMT; Max-Age=43200; path=/; secure; HttpOnly
+Content-Length: 7251
+Content-Type: text/html; charset=UTF-8
+

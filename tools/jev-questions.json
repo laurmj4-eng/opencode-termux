@@ -1,0 +1,25 @@
+{
+  "is_real": {
+    "type": "noul",
+    "instructions": "Does the raw evidence prove a real, reproducible finding (not a guess, placeholder, or blocked probe)?"
+  },
+  "next_step": {
+    "type": "choice",
+    "instructions": "What is the highest-value next action?",
+    "criteria": {
+      "exploit": "The evidence is sufficient to attempt exploitation now",
+      "enumerate-more": "The surface needs more enumeration before exploitation",
+      "report-as-is": "The evidence is complete enough to report without further action"
+    }
+  },
+  "priority": {
+    "type": "score",
+    "instructions": "Rank the next candidate vector by expected impact.",
+    "criteria": [
+      "Low impact or informational",
+      "Moderate impact, limited access",
+      "High impact, privileged access or sensitive data",
+      "Critical impact, full compromise or domain takeover"
+    ]
+  }
+}

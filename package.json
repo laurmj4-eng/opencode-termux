@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@ojpalenzuela/opencode-copilot-multi-auth": "^0.1.1",
+    "@opencode-ai/plugin": "1.18.27",
+    "jsonwebtoken": "^9.0.3",
+    "playwright": "^1.64.1"
+  },
+  "scripts": {
+    "test": "npm run test:matrix && npm run test:fleet && npm run test:roster && npm run test:hacker-gate && npm run test:orchestrator && npm run test:default-orchestrator && npm run test:rollout && npm run test:audit && npm run test:jev && npm run test:web-persona && npm run test:subagent && npm run test:limit-patterns && npm run test:fallback && npm run test:refusal && npm run test:sanitizer",
+    "test:rollout": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-rollout.ps1",
+    "test:fleet": "node tools/test-fleet.mjs",
+    "test:roster": "node tools/test-roster.mjs",
+    "test:hacker-gate": "node tools/test-hacker-gate.mjs",
+    "test:orchestrator": "node tools/test-orchestrator-gate.mjs",
+    "test:default-orchestrator": "node tools/test-default-orchestrator-v2.mjs",
+    "test:matrix": "node tools/validate-matrix.mjs",
+    "test:web-persona": "node tools/validate-web-persona.mjs",
+    "test:audit": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-audit-gate.ps1",
+    "test:jev": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-jev-cache.ps1",
+    "test:quota": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-fleet-quota.ps1",
+    "test:subagent": "node tools/test-subagent-schema.mjs",
+    "test:limit-patterns": "node autoloop/test-limit-patterns.mjs",
+    "test:fallback": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-fallback-chain.ps1",
+    "test:refusal": "node tests/test_refusal_pattern_audit.js && node tests/test_space_bunny_refusal.js && node tests/test_false_positives.js && node tests/test_combined_verification.js",
+    "test:sanitizer": "node plugin/anti-claude-refusals/test-sanitizer.mjs"
+  }
+}

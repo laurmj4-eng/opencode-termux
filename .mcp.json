@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/mcp-project.schema.json",
+  "mcpServers": {
+    "gitleaks": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", ".:/app/target:ro", "gitleaks-mcp:latest"]
+    },
+    "shodan": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "shodan-mcp:latest"]
+    },
+    "trivy": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/var/run/docker.sock:/var/run/docker.sock:ro", "-v", "/path/to/scan:/app/target:ro", "trivy-mcp:latest"]
+    },
+    "prowler": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "${HOME}/.aws:/home/mcpuser/.aws:ro", "prowler-mcp:latest"],
+      "env": {
+        "AWS_DEFAULT_REGION": "us-east-1"
+      }
+    },
+    "radare2": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/path/to/binaries:/samples:ro", "radare2-mcp:latest"]
+    },
+    "binwalk": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/path/to/firmware:/app/samples:ro", "binwalk-mcp:latest"]
+    },
+    "yara": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/path/to/samples:/app/samples:ro", "-v", "/path/to/yara-rules:/app/rules:ro", "yara-mcp:latest"]
+    },
+    "capa": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-v", "/path/to/samples:/app/samples:ro", "capa-mcp:latest"]
+    }
+  }
+}

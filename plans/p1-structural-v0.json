@@ -1,0 +1,82 @@
+{
+  "plan_id": "p1-structural-v0",
+  "version": 1,
+  "quorum": 4,
+  "nodes": [
+    {
+      "id": "leases",
+      "worker": "big-pickle-ops",
+      "model": "opencode/big-pickle",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-state.ps1"
+      ],
+      "outputs": [
+        "tools/fleet-lease.ps1",
+        "tools/test-fleet-leases.ps1",
+        "piso-evidence/fleet/leases/"
+      ],
+      "acceptance": "lease acquire/held/renew/takeover/release and watchdog scope tests pass",
+      "budget": {
+        "max_attempts": 3,
+        "max_fallbacks": 2
+      }
+    },
+    {
+      "id": "plan-dag",
+      "worker": "beam-ops",
+      "model": "opencode/beam-free",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-events.ps1"
+      ],
+      "outputs": [
+        "tools/fleet-plan.ps1",
+        "tools/test-fleet-plan.ps1"
+      ],
+      "acceptance": "validator + ready/state/event tests pass",
+      "budget": {
+        "max_attempts": 3,
+        "max_fallbacks": 2
+      }
+    },
+    {
+      "id": "telemetry",
+      "worker": "hy4-flash-ops",
+      "model": "opencode/hy4-flash-free",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-events.ps1"
+      ],
+      "outputs": [
+        "plugin/fleet-telemetry.js",
+        "tools/fleet-telemetry-ingest.ps1",
+        "tools/test-fleet-telemetry-ingest.ps1"
+      ],
+      "acceptance": "plugin hooks + ingest tests pass",
+      "budget": {
+        "max_attempts": 3,
+        "max_fallbacks": 2
+      }
+    },
+    {
+      "id": "roster",
+      "worker": "flint-40b-ops",
+      "model": "opencode/flint-40b-free",
+      "depends_on": [],
+      "inputs": [
+        "persona/routing-matrix.json"
+      ],
+      "outputs": [
+        "persona/fleet.json",
+        "tools/generate-fleet-roster.ps1",
+        "tools/test-fleet-roster.ps1"
+      ],
+      "acceptance": "source/drift tests pass",
+      "budget": {
+        "max_attempts": 3,
+        "max_fallbacks": 2
+      }
+    }
+  ]
+}

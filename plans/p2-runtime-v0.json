@@ -1,0 +1,110 @@
+{
+  "plan_id": "p2-runtime-v0",
+  "version": 1,
+  "quorum": 4,
+  "nodes": [
+    {
+      "id": "telemetry-live",
+      "worker": "beam-ops",
+      "model": "opencode/beam-free",
+      "depends_on": [],
+      "inputs": [
+        "plugin/fleet-telemetry.js",
+        "tools/fleet-telemetry-ingest.ps1",
+        "tools/fleet-events.ps1",
+        "tools/test-fleet-telemetry-ingest.ps1"
+      ],
+      "outputs": [
+        "tools/fleet-telemetry-ingest.ps1",
+        "tools/test-fleet-telemetry-ingest.ps1",
+        "tools/start-fleet-telemetry-ingest.ps1",
+        "tools/test-fleet-telemetry-live.ps1",
+        "piso-evidence/fleet/.ingested"
+      ],
+      "acceptance": "live consumer drains telemetry.jsonl into events.jsonl with zero duplicates; .ingested marker is created and idempotent on rerun; malformed lines are reported and skipped; truncation resets state; retention caps the log; per-source errors are isolated; consumer tests pass",
+      "budget": { "max_attempts": 3, "max_fallbacks": 2 }
+    },
+    {
+      "id": "plan-state",
+      "worker": "nemotron-3-5-lightning-ops",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-plan.ps1",
+        "tools/test-fleet-plan.ps1",
+        "tools/fleet-state.ps1",
+        "plans/p1-structural-v0.json"
+      ],
+      "outputs": [
+        "tools/fleet-plan.ps1",
+        "tools/test-fleet-plan.ps1",
+        "piso-evidence/fleet/plan-state.json"
+      ],
+      "acceptance": "canonical plan-state.json is written atomically; -Ready resumes from it after a crash; stale running entries can be recovered without duplicate ready nodes; artifact and dependency transitions are tested; existing plan tests pass",
+      "budget": { "max_attempts": 3, "max_fallbacks": 2 }
+    },
+    {
+      "id": "model-cooldown",
+      "worker": "iceman-ops",
+      "model": "opencode/iceman-free",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-progress-watchdog.ps1",
+        "tools/fleet-models.ps1",
+        "tools/fleet-fallback.ps1",
+        "tools/fleet-job.ps1",
+        "piso-evidence/fleet/model-health.json",
+        "piso-evidence/fleet/models.json"
+      ],
+      "outputs": [
+        "tools/fleet-progress-watchdog.ps1",
+        "tools/fleet-fallback.ps1",
+        "tools/test-fleet-model-cooldown.ps1",
+        "piso-evidence/fleet/models.json"
+      ],
+      "acceptance": "repeated model failures crossing the threshold mark the model cooled in models.json with a TTL; watchdog next-hop selection, fleet-fallback, fleet-job, and preflight all exclude a cooled model; model.cooled, model.cleared, and model.status events remain valid; cooldown tests pass",
+      "budget": { "max_attempts": 3, "max_fallbacks": 2 }
+    },
+    {
+      "id": "lease-compat",
+      "worker": "hy4-flash-ops",
+      "model": "opencode/hy4-flash-free",
+      "depends_on": [],
+      "inputs": [
+        "tools/fleet-job.ps1",
+        "tools/fleet-lease.ps1",
+        "tools/fleet-heartbeat.ps1",
+        "piso-evidence/fleet/"
+      ],
+      "outputs": [
+        "tools/fleet-job.ps1",
+        "tools/test-fleet-lease-compat.ps1"
+      ],
+      "acceptance": "an existing meta without a lease is rebound or adopted without a false LEASE_EXPIRED; jobs with valid leases still enforce owner and epoch; no duplicate active ownership is created; compatibility tests pass",
+      "budget": { "max_attempts": 3, "max_fallbacks": 2 }
+    },
+    {
+      "id": "p2-acceptance",
+      "worker": "big-pickle-ops",
+      "model": "opencode/big-pickle",
+      "depends_on": [
+        "telemetry-live",
+        "plan-state",
+        "model-cooldown",
+        "lease-compat"
+      ],
+      "inputs": [
+        "tools/fleet-telemetry-ingest.ps1",
+        "tools/fleet-plan.ps1",
+        "tools/fleet-progress-watchdog.ps1",
+        "tools/fleet-job.ps1"
+      ],
+      "outputs": [
+        "tools/test-p2-acceptance.ps1",
+        "piso-evidence/fleet/p2-acceptance.json"
+      ],
+      "acceptance": "integration tests across telemetry-live, plan-state, model-cooldown, and lease-compat pass end to end; no duplicate events are emitted; all four node artifacts are present",
+      "budget": { "max_attempts": 3, "max_fallbacks": 2 }
+    }
+  ]
+}

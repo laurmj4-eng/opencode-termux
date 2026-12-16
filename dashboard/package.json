@@ -1,0 +1,21 @@
+{
+  "name": "@cyberstrike/opencode-dashboard",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "oc": "./src/wrapper.ts"
+  },
+  "scripts": {
+    "dev": "bun run --hot src/server.ts",
+    "build": "bun build src/server.ts --outdir dist --target bun",
+    "start": "bun run dist/server.js",
+    "oc": "bun run src/wrapper.ts",
+    "test": "bun run test/offline-hold-deadline.ts && bun run test/offline-hold-reconnect.ts && bun run test/connect-timeout-not-offline.ts && bun run test/recovery-resilience.ts && bun run test/recovery-router-e2e.ts && bun run test/recovery-freeusage-router.ts && bun run test/exhausted-key-failover.ts && bun run test/fleet-state.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

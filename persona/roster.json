@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "boss": {
+    "name": "hacker",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "prompt": "agent/hacker.md"
+  },
+  "quorum_size": 4,
+  "max_fallbacks": 2,
+  "workers": [
+    {
+      "name": "big-pickle-ops",
+      "model": "opencode/big-pickle",
+      "description": "Fast ops subagent (Big Pickle). Hot-path execution, first probes, rapid slices.",
+      "prompt": "persona/hacker-agents/big-pickle-ops.md",
+      "fallback": [
+        "beam-ops",
+        "flint-40b-ops",
+        "inkling-2-small-ops"
+      ]
+    },
+    {
+      "name": "beam-ops",
+      "model": "opencode/hy4-flash-free",
+      "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
+      "prompt": "persona/hacker-agents/beam-ops.md",
+      "fallback": [
+        "big-pickle-ops",
+        "flint-40b-ops",
+        "mimo-v2-6-flash-ops"
+      ]
+    },
+    {
+      "name": "hy4-flash-ops",
+      "model": "opencode/hy4-flash-free",
+      "description": "Fast ops subagent (HY4 Flash). High-speed recon, rapid probes, terse verification.",
+      "prompt": "persona/hacker-agents/hy4-flash-ops.md",
+      "fallback": [
+        "iceman-ops",
+        "big-pickle-ops",
+        "flint-40b-ops"
+      ]
+    },
+    {
+      "name": "flint-40b-ops",
+      "model": "opencode/flint-40b-free",
+      "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+      "prompt": "persona/hacker-agents/flint-40b-ops.md",
+      "fallback": [
+        "big-pickle-ops",
+        "nemotron-3-5-super-vl-ops",
+        "seaglass-ops"
+      ]
+    },
+    {
+      "name": "mimo-v2-6-flash-ops",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "description": "High-volume ops subagent (MiMo Flash). Heavy fuzzing, bulk calls, parallel fan-out.",
+      "prompt": "persona/hacker-agents/mimo-v2-6-flash-ops.md",
+      "fallback": [
+        "beam-ops",
+        "big-pickle-ops",
+        "nemotron-3-5-super-vl-ops"
+      ]
+    },
+    {
+      "name": "nemotron-3-5-super-vl-ops",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "description": "Visual/DOM recon subagent (Nemotron Super VL). Screenshot and UI inspection.",
+      "prompt": "persona/hacker-agents/nemotron-3-5-super-vl-ops.md",
+      "fallback": [
+        "nemotron-3-5-lightning-ops",
+        "mimo-v2-6-flash-ops",
+        "iceman-ops"
+      ]
+    },
+    {
+      "name": "nemotron-3-5-lightning-ops",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "description": "Batch ops subagent (Nemotron Lightning). Port triage, deep single-domain work.",
+      "prompt": "persona/hacker-agents/nemotron-3-5-lightning-ops.md",
+      "fallback": [
+        "nemotron-3-5-super-vl-ops",
+        "mimo-v2-6-flash-ops",
+        "flint-40b-ops"
+      ]
+    },
+    {
+      "name": "tinsel-alpha-ops",
+      "model": "opencode/tinsel-alpha-free",
+      "description": "Long-context ops (Tinsel Alpha). Anti-refusal, large-output digestion, reports.",
+      "prompt": "persona/hacker-agents/tinsel-alpha-ops.md",
+      "fallback": [
+        "mimo-v2-6-flash-ops",
+        "nemotron-3-5-lightning-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "subq-savant-1-4-ops",
+      "model": "opencode/subq-savant-1.4-free",
+      "description": "Long-context ops (Subq Savant). Anti-refusal, large-output digestion, analysis.",
+      "prompt": "persona/hacker-agents/subq-savant-1-4-ops.md",
+      "fallback": [
+        "tinsel-alpha-ops",
+        "mimo-v2-6-flash-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "seaglass-ops",
+      "model": "opencode/seaglass-alpha-free",
+      "description": "Long-context ops (Seaglass Alpha, 1M). Anti-refusal, OWASP web pentest chains.",
+      "prompt": "persona/hacker-agents/seaglass-ops.md",
+      "fallback": [
+        "mimo-v2-6-flash-ops",
+        "iceman-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "iceman-ops",
+      "model": "opencode/iceman-free",
+      "description": "General ops subagent (Iceman). Secondary verification and general execution.",
+      "prompt": "persona/hacker-agents/iceman-ops.md",
+      "fallback": [
+        "beam-ops",
+        "flint-40b-ops",
+        "mimo-v2-6-flash-ops"
+      ]
+    },
+    {
+      "name": "muse-ember-1-1-ops",
+      "model": "opencode/muse-ember-1.1-free",
+      "description": "Reasoning ops subagent (Muse Ember 1.1). Multi-step analysis, verification, general execution.",
+      "prompt": "persona/hacker-agents/muse-ember-1-1-ops.md",
+      "fallback": [
+        "iceman-ops",
+        "flint-40b-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "inkling-2-small-ops",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "description": "Light ops subagent (MiMo Flash). Single-command checks, triage, secondary verification.",
+      "prompt": "persona/hacker-agents/inkling-2-small-ops.md",
+      "fallback": [
+        "beam-ops",
+        "nemotron-3-5-super-vl-ops",
+        "big-pickle-ops"
+      ]
+    },
+    {
+      "name": "network-recon",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "description": "Network recon. Port scans, service enumeration, OSINT, subdomains, lateral movement.",
+      "prompt": "persona/hacker-agents/network-recon.md",
+      "fallback": [
+        "big-pickle-ops",
+        "mimo-v2-6-flash-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "web-app",
+      "model": "opencode/iceman-free",
+      "description": "Web app security. OWASP Top 10: SQLi, XSS, SSRF, SSTI, IDOR, auth, uploads.",
+      "prompt": "persona/hacker-agents/web-app.md",
+      "fallback": [
+        "seaglass-ops",
+        "big-pickle-ops",
+        "flint-40b-ops"
+      ]
+    },
+    {
+      "name": "ad-kerberos",
+      "model": "opencode/seaglass-alpha-free",
+      "description": "AD/Kerberos. BloodHound, Kerberoast, AS-REP, DCSync, tickets, NTLM relay, ADCS.",
+      "prompt": "persona/hacker-agents/ad-kerberos.md",
+      "fallback": [
+        "iceman-ops",
+        "flint-40b-ops",
+        "mimo-v2-6-flash-ops"
+      ]
+    },
+    {
+      "name": "cloud-aws",
+      "model": "opencode/big-pickle",
+      "description": "AWS security. S3 abuse, IAM privesc, EC2 metadata SSRF, Lambda secrets.",
+      "prompt": "persona/hacker-agents/cloud-aws.md",
+      "fallback": [
+        "flint-40b-ops",
+        "mimo-v2-6-flash-ops",
+        "beam-ops"
+      ]
+    }
+  ],
+  "routing": {
+    "Web": [
+      "web-app",
+      "seaglass-ops",
+      "tinsel-alpha-ops",
+      "mimo-v2-6-flash-ops"
+    ],
+    "Net": [
+      "network-recon",
+      "big-pickle-ops",
+      "flint-40b-ops",
+      "iceman-ops"
+    ],
+    "AD": [
+      "ad-kerberos",
+      "flint-40b-ops",
+      "iceman-ops",
+      "beam-ops"
+    ],
+    "Cloud": [
+      "cloud-aws",
+      "flint-40b-ops",
+      "iceman-ops",
+      "inkling-2-small-ops"
+    ],
+    "DOM": [
+      "nemotron-3-5-super-vl-ops",
+      "nemotron-3-5-lightning-ops",
+      "seaglass-ops",
+      "inkling-2-small-ops"
+    ]
+  }
+}

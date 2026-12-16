@@ -1,0 +1,7 @@
+[REPORT]
+STATUS: done
+PROOF: curl -sDI - https://talabahan-system-1.onrender.com/ 2>&1 | head -5; set-cookie: ci_session=a93b1d189246dc6e191234c8bf38f0aa; expires=Wed, 09 Dec 2026 05:37:20 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax, csrf_cookie_name=f7458cff31343245129adf4c2a8cb51a; expires=Wed, 09 Dec 2026 05:37:20 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax; no Secure flag. x-csrf-token: 8a63f65a21341730738b390f700c06097d267aa5100025756111e6435a80b313. curl -sDI - https://talabahan-system-1.onrender.com/login 2>&1 | head -5; set-cookie: ci_session=99258681c4d74758e10a8fbd0cc5f672; same no Secure flag; x-csrf-token: db97d307a365541f51b936cfba6af95500a1bb399e4fbc1f162b39654713db27.
+FINDINGS: 1) Cookies ci_session and csrf_cookie_name lack Secure flag; HttpOnly; SameSite=Lax over plain HTTP/2. 2) x-csrf-token present on / and /login responses confirming CSRF mechanism. 3) CORS allows https://tal-abahan-system.vercel.app with credentials; allow-headers includes X-API-KEY, Authorization. 4) /app-config.js reveals BASE_URL, CSRF_TOKEN_NAME=csrf_test_name, Firebase config keys. 5) JS bundle shows Axios with BASE_URL, withCredentials=!0, CSRF interceptors from meta tags. 6) localStorage stores "username" and "trustedDeviceToken". 7) /api/auth/login and /api/me return 404; actual API routes differ. 8) FCM endpoints: /api/fcm/register, /api/admin/fcm/toggle-trusted.
+NEXT: Document session posture; no further testing required per acceptance criteria.
+SKILL: web-sec
+JEV: is_real

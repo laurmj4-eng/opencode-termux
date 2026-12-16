@@ -1,0 +1,124 @@
+.reasoning-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.reasoning-trigger {
+  cursor: pointer;
+}
+
+.reasoning-trigger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* subtle accent when a non-default variant is active */
+.reasoning-trigger.set {
+  border-color: var(--signal-line);
+  color: var(--text-1);
+}
+
+.reasoning-trigger.set::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.reasoning-pop {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 168px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  z-index: var(--z-menu);
+  overflow: hidden;
+  transform-origin: bottom left;
+  animation: reasoning-pop-in var(--dur-1) var(--ease-out) both;
+}
+
+.reasoning-pop:focus {
+  outline: none;
+}
+
+.reasoning-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-1);
+  text-align: left;
+  color: var(--text-2);
+  font-size: 12px;
+  transition: background var(--dur-1) linear, color var(--dur-1) linear;
+}
+
+.reasoning-option:hover,
+.reasoning-option.active {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.reasoning-option.selected {
+  background: var(--bg-3);
+  color: var(--text-1);
+}
+
+.reasoning-option.accent {
+  box-shadow: inset 1px 0 0 0 var(--signal);
+}
+
+.reasoning-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.reasoning-option .check {
+  flex: 0 0 auto;
+  color: var(--signal);
+}
+
+@media (max-width: 520px) {
+  .reasoning-pop {
+    left: auto;
+    right: 0;
+  }
+}
+
+@keyframes reasoning-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reasoning-pop {
+    animation: none;
+  }
+
+  .reasoning-option {
+    transition: none;
+  }
+}

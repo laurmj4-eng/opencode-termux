@@ -1,0 +1,233 @@
+.start-screen {
+  container-type: inline-size;
+  font-family: var(--font-ui);
+  color: var(--text-2);
+}
+
+.ss-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ss-side {
+  display: none;
+}
+
+@container (min-width: 780px) {
+  .ss-layout {
+    grid-template-columns: minmax(0, 1fr) 236px;
+  }
+  .ss-side {
+    display: block;
+  }
+}
+
+.ss-main {
+  min-width: 0;
+}
+
+.ss-heading {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.ss-sub {
+  margin: 0 0 28px;
+  max-width: 52ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.ss-starters {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3);
+  background: var(--bg-1);
+}
+
+.ss-starter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-family: inherit;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.ss-starter:first-child {
+  border-top: 0;
+}
+
+.ss-starter:hover {
+  background: var(--bg-hover);
+}
+
+.ss-starter:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+}
+
+.ss-starter-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--text-3);
+}
+
+.ss-starter-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.ss-starter-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.ss-recent {
+  margin-top: 32px;
+}
+
+.ss-section-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ss-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-session {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-2);
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ss-session:hover {
+  background: var(--bg-hover);
+}
+
+.ss-session:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+}
+
+.ss-session-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.ss-session-meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-chip {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.ss-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.ss-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.ss-connected {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3);
+  background: var(--bg-1);
+}
+
+.ss-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.ss-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ss-fact dt {
+  color: var(--text-3);
+}
+
+.ss-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.start-screen ::selection {
+  background: var(--signal-dim);
+  color: var(--text-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-starter,
+  .ss-session {
+    background: none;
+  }
+  .ss-starter:hover,
+  .ss-session:hover {
+    background: none;
+  }
+}

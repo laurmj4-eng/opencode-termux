@@ -1,0 +1,128 @@
+[
+  {
+    "agent": "hacker",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 31239,
+    "stdout": "[READY] hacker ping-ack",
+    "stderr": "\u001b[0m\r\n> hacker · deepseek-v4.1-flash-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "web-app",
+    "model": "opencode/beam-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 23467,
+    "stdout": "[READY] web-app ping-ack",
+    "stderr": "\u001b[0m\r\n> web-app · beam-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "network-recon",
+    "model": "opencode/nemotron-3.5-lightning-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 32192,
+    "stdout": "[READY] network target? drop scope.",
+    "stderr": "\u001b[0m\r\n> network-recon · nemotron-3.5-lightning-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "ad-kerberos",
+    "model": "opencode/nemotron-3-ultra-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 27610,
+    "stdout": "[READY] ad-kerberos ping-ack",
+    "stderr": "\u001b[0m\r\n> ad-kerberos · nemotron-3-ultra-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "cloud-aws",
+    "model": "opencode/glm-5.3-flash-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 28729,
+    "stdout": "[READY] cloud-aws ping-ack",
+    "stderr": "\u001b[0m\r\n> cloud-aws · glm-5.3-flash-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "facebook-tracker",
+    "model": "opencode/nemotron-3-ultra-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 30938,
+    "stdout": "[READY] facebook-tracker ping-ack",
+    "stderr": "\u001b[0m\r\n> facebook-tracker · nemotron-3-ultra-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "beam-ops",
+    "model": "opencode/beam-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 24678,
+    "stdout": "[READY] beam-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> beam-ops · beam-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "nemotron-3-ultra-free-ops",
+    "model": "opencode/nemotron-3-ultra-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 27890,
+    "stdout": "[READY] nemotron-3-ultra-free-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> nemotron-3-ultra-free-ops · nemotron-3-ultra-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "mimo-ops",
+    "model": "opencode/mimo-v2.6-flash-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 32672,
+    "stdout": "[READY] mimo-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> mimo-ops · mimo-v2.6-flash-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "nemotron-3-5-super-vl-ops",
+    "model": "opencode/nemotron-3.5-super-vl-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 26134,
+    "stdout": "[READY] nemotron-3-5-super-vl-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> nemotron-3-5-super-vl-ops · nemotron-3.5-super-vl-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "glm-5-3-flash-ops",
+    "model": "opencode/glm-5.3-flash-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 22284,
+    "stdout": "[READY] glm-5-3-flash-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> glm-5-3-flash-ops · glm-5.3-flash-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "longcat-ops",
+    "model": "opencode/longcat-2.5-preview-free",
+    "status": "FAIL",
+    "code": 1,
+    "durationMs": 9113,
+    "stdout": "",
+    "stderr": "\u001b[91m\u001b[1mError: \u001b[0m{\n  \"name\": \"UnknownError\",\n  \"data\": {\n    \"message\": \"Unexpected server error. Check server logs for details.\",\n    \"ref\": \"err_b05b51f0\"\n  }\n}"
+  },
+  {
+    "agent": "ling-ops",
+    "model": "opencode/ling-3.1-fl-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 24559,
+    "stdout": "[READY] ling-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> ling-ops · nemotron-3.5-lightning-free\r\n\u001b[0m"
+  },
+  {
+    "agent": "nemotron-3-5-lightning-ops",
+    "model": "opencode/nemotron-3.5-lightning-free",
+    "status": "PASS",
+    "code": 0,
+    "durationMs": 35158,
+    "stdout": "[READY] nemotron-3-5-lightning-ops ping-ack",
+    "stderr": "\u001b[0m\r\n> nemotron-3-5-lightning-ops · nemotron-3.5-lightning-free\r\n\u001b[0m"
+  }
+]

@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+# Local repo hygiene allowlist (gitignore-secret-scan-4, 2026-11-15).
+[[allowlists]]
+paths = [
+  '''cyberstrike/.*\.example\.''',
+  '''tools/oh-my-open-pentest/.*test.*''',
+  '''node_modules/''',
+]
+
+[[allowlists]]
+regexes = [
+  '''<redacted>''',
+  '''example''',
+]

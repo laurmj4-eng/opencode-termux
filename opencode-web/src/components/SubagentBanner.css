@@ -1,0 +1,102 @@
+.subagent-banner {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  border-left: 1px solid var(--signal-line);
+  background-color: var(--bg-1);
+  background-image: linear-gradient(var(--signal-dim), var(--signal-dim));
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.sb-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sb-icon {
+  color: var(--signal);
+  flex: 0 0 auto;
+}
+
+.sb-label {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.sb-agent {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  padding: 1px 6px;
+  border: 1px solid var(--signal-line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subagent-banner-back {
+  flex: 0 0 auto;
+  max-width: 100%;
+  height: 25px;
+  padding: 0 9px;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subagent-banner-back:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .subagent-banner {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .sb-label {
+    font-size: 10.5px;
+  }
+
+  .sb-agent {
+    max-width: 34%;
+  }
+
+  .subagent-banner-back {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+}
