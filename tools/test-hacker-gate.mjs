@@ -86,6 +86,16 @@ const cases = [
   ["target: 10.0.0.5", "engagement", "10.0.0.5", false],
   ["verify this finding: SQLi on https://example.test/login", "verification", "https://example.test/login", false],
   ["explain SSRF to 169.254.169.254", "meta", "169.254.169.254", false],
+  [
+    "read the ledger about https://kccmanagement.azurewebsites.net/login?expired=1&from=%2F, read it first",
+    "meta",
+    "https://kccmanagement.azurewebsites.net/login?expired=1&from=%2F",
+    false,
+  ],
+  ["https://example.test", "meta", "https://example.test", false],
+  ["read the ledger about https://example.test then scan it", "engagement", "https://example.test", false],
+  ["no need to dispatch a workers , the ledger is in my download folder ", "meta", null, true],
+  ["don't need workers, just read the ledger", "meta", null, true],
   ["[SOLO] scan example.test", "meta", null, true],
   ["solo", "meta", null, true],
   ["scan solo.example.com", "engagement", "solo.example.com", false],
@@ -501,6 +511,25 @@ const s10 = "ses_idle_meta";
 await user(s10, "what did we do so far?", "hacker", hooksWithClient);
 await hooksWithClient.event({ event: { type: "session.idle", properties: { sessionID: s10 } } });
 assert.equal(idlePrompts.length, 1, "meta task must not auto-continue");
+
+const s11 = "ses_idle_meta_preserve";
+await user(s11, "scan https://example.test", "hacker", hooksWithClient);
+await before(s11, "jev_decide", { state: "scope: https://example.test" }, hooksWithClient);
+await user(s11, "what did we find so far?", "hacker", hooksWithClient);
+await hooksWithClient.event({ event: { type: "session.idle", properties: { sessionID: s11 } } });
+assert.equal(idlePrompts.length, 1, "meta-preserved question must not synthesize a quorum prompt");
+await user(s11, "continue", "hacker", hooksWithClient);
+await hooksWithClient.event({ event: { type: "session.idle", properties: { sessionID: s11 } } });
+assert.equal(idlePrompts.length, 2, "explicit continuation resumes the quorum nudge");
+
+const s12 = "ses_idle_no_dispatch";
+await user(s12, "scan https://example.test", "hacker", hooksWithClient);
+await before(s12, "jev_decide", { state: "scope: https://example.test" }, hooksWithClient);
+await user(s12, "no need to dispatch a workers , the ledger is in my download folder ", "hacker", hooksWithClient);
+await hooksWithClient.event({ event: { type: "session.idle", properties: { sessionID: s12 } } });
+assert.equal(idlePrompts.length, 2, "no-dispatch reply must stop quorum nudges");
+const noDispatchSys = await system(s12, "hacker", hooksWithClient);
+assert.ok(noDispatchSys.includes("solo=yes"), "no-dispatch reply marks the gate solo/stopped");
 
 // ---- a textual [JEV: SKIPPED] log satisfies the Jev attempt ----------------
 const jevLogPrompts = [];

@@ -55,6 +55,9 @@ const cases = [
   ["deploy wireguard on 203.0.113.10", "engagement"],
   ["validate the wireguard config", "verification"],
   ["create docs for openvpn", "meta"],
+  ["read the ledger about https://kccmanagement.azurewebsites.net/login?expired=1&from=%2F, read it first", "meta"],
+  ["https://example.test", "meta"],
+  ["no need to dispatch a workers , the ledger is in my download folder ", "meta"],
 ];
 for (const [text, expected] of cases) {
   assert.equal(classifyPrompt(text).class, expected, `class for: ${text}`);

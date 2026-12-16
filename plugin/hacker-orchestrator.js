@@ -272,7 +272,8 @@ async function continueNativeStep(client, sessionID, messages) {
 
 const GREETING_RE = /^\s*(hi|hello|hellow|hey|yo|test|ping|ready)\b[\s!.?]*$/i;
 const CONTINUATION_RE = /^\s*(continue|go|next|proceed|do it|ok|okay|yes|yep|run it|execute|carry on)\b[\s!.?]*$/i;
-const SOLO_RE = /\[(?:solo|no-dispatch)\]|\b(?:no dispatch|do not dispatch|don't dispatch|without workers|run solo|solo mode|solo run)\b|^\s*solo\s*$/i;
+const SOLO_RE =
+  /\[(?:solo|no-dispatch)\]|\b(?:no dispatch|do not dispatch|don't dispatch|dont dispatch|without workers|run solo|solo mode|solo run|skip (?:the )?(?:workers?|dispatch|fleet)|no need (?:to )?(?:dispatch|spawn|use workers?|workers?|subagents?|fleet)|no (?:workers?|subagents?|fleet) (?:needed|required))\b|\b(?:don'?t|doesn'?t|do not|does not)\s+need\s+(?:to\s+)?(?:dispatch|spawn|workers?|subagents?)\b|^\s*solo\s*$/i;
 const STOP_RE = /^\s*(stop|pause|halt|cancel|abort|stand down|cease)\b|\b(stop|pause|halt|cancel|abort)\s+(the\s+)?(current\s+)?(engagement|scan|scanning|task|work|working|everything)\b|\b(?:please\s+stop|stop\s+please)\b/i;
 const META_RE = /^\s*(plan|explain|what|how|why|status|commit|push|config|docs?|readme|review|fix|refactor|install|update|help|show|list|summari[sz]e|describe|tell)\b/i;
 const META_PHRASES = [
@@ -307,6 +308,13 @@ const FILE_REF_RE =
   /\b[\w.-]+\.(?:jsonl?|conf|config|sh|ps1|py|js|mjs|cjs|ts|tsx|jsx|html?|css|exe|dll|bin|txt|md|log|out|err|zip|tar|gz|tgz|7z|rar|pdf|png|jpe?g|gif|svg|ico|ya?ml|toml|ini|env|bak|tmp|db|sqlite|sqlite3|csv|xml|disasm|asm|class|jar|war|php|asp|aspx|jsp|go|rb|pl|lua|rs|c|h|cpp|hpp|lock|pem|key|crt|cer|der|p12|pfx)\b/i;
 const TARGET_CONTEXT_RE =
   /\b(?:scan|recon|reconnaissance|enumerate|enum|exploit|fuzz|pentest|penetration test|test|audit|probe|assess|attack|brute|spray|dump|exfil|privesc|privilege escalation|lateral|shell|vuln|vulnerability|nmap|masscan|ffuf|gobuster|feroxbuster|nuclei|sqlmap|nikto|whatweb|httpx|subfinder|amass|assetfinder|dnsx|naabu|katana|gau|waybackurls|curl|wget|verify|re-?check|recheck|confirm|validate|reproduce|re-test|retest)\b/i;
+// Local evidence reads (ledger, findings.jsonl, reports, downloads) are not
+// engagement directives even when the sentence quotes a target URL. Match only
+// when no strong network/target action verb is present.
+const LOCAL_READ_RE =
+  /\b(?:read|open|inspect|review|consult|check|look\s+at|show|display|view|cat|grep|print|dump|list)\b[^.\n]{0,80}\b(?:ledger|findings?|evidence|reports?|files?|folders?|director(?:y|ies)|downloads?|notes?|logs?|jsonl|results?|output|artifacts?|screenshots?|transcript|records?|entries)\b/i;
+const STRONG_TARGET_ACTION_RE =
+  /\b(?:scan|recon|reconnaissance|enumerate|enum|exploit|fuzz|pentest|penetration test|attack|brute|spray|dump|exfil|privesc|privilege escalation|lateral|shell|nmap|masscan|ffuf|gobuster|feroxbuster|nuclei|sqlmap|nikto|whatweb|wpscan|httpx|subfinder|amass|assetfinder|dnsx|naabu|katana|gau|waybackurls|curl|wget|invoke-webrequest|invoke-restmethod|iwr|irm|test-netconnection|tnc|nc|netcat|ncat|ssh|smbclient|smbmap|rpcclient|enum4linux|crackmapexec|nxc|impacket|kerbrute|hydra|medusa|responder|mitm6|bettercap)\b/i;
 const TASK_RESULT_RE =
   /^\s*(?:\[SYSTEM\]\s*)?<task\b[^>]*\bstate\s*=\s*["'](?:completed|error|cancelled|canceled)["'][^>]*>[\s\S]*<\/task>/i;
 const JEV_LOG_RE = /\[JEV(?::\s*SKIPPED[^\]]*)?\]|\bJEV:\s*SKIPPED\b/i;
@@ -410,10 +418,12 @@ function classifyPrompt(text, prior = null) {
   const extractedTarget = extractTarget(raw);
   const target = extractedTarget || (prior?.target || null);
   const hasFileRef = FILE_REF_RE.test(raw);
-  const actionText = raw.replace(FILE_REF_RE, " ");
+  // Actions/verbs inside a quoted URL or filename are not operator intent.
+  const actionText = raw.replace(FILE_REF_RE, " ").replace(/https?:\/\/[^\s<>"']+/gi, " ");
   const hasAction = ACTION_RE.test(actionText);
   const hasVerify = VERIFY_RE.test(raw);
   const hasMeta = META_RE.test(raw) || META_PHRASES.some((phrase) => raw.toLowerCase().includes(phrase));
+  const hasLocalRead = LOCAL_READ_RE.test(raw) && !STRONG_TARGET_ACTION_RE.test(actionText);
 
   if (hasFileRef && !extractedTarget) {
     return { class: "meta", target: null, action: null, solo: false, reason: "file reference" };
@@ -424,13 +434,18 @@ function classifyPrompt(text, prior = null) {
   ) {
     return { class: "verification", target, action: "verify", solo: false, reason: "verification verb" };
   }
+  if (hasLocalRead) {
+    return { class: "meta", target: extractedTarget || null, action: null, solo: false, reason: "local read" };
+  }
   if (hasMeta) {
     return { class: "meta", target, action: null, solo: false, reason: "meta verb/phrase" };
   }
   if (target && hasAction) {
     return { class: "engagement", target, action: "target action", solo: false, reason: "target + action" };
   }
-  if (extractedTarget) {
+  // A URL quoted in prose (e.g. "read the ledger about https://...") is not an
+  // engagement directive unless the operator labels it as the target.
+  if (extractedTarget && LABELED_TARGET_RE.test(raw)) {
     return { class: "engagement", target: extractedTarget, action: null, solo: false, reason: "target presented" };
   }
   if (hasAction && prior?.target) {
@@ -1357,6 +1372,12 @@ async function plugin(ctx) {
 
         const required = requiredQuorum(state.class);
         if (!required) return;
+
+        // Only auto-nudge while the latest operator directive is an engagement
+        // or verification request. A meta-preserved question, or an operator
+        // saying "no need to dispatch", must not synthesize a quorum prompt.
+        const directive = classifyPrompt(state.lastUserText || "", state);
+        if (directive.class !== "engagement" && directive.class !== "verification") return;
 
         const distinct = distinctModels(state).size;
         if (distinct >= required && state.jevAttempted) return;
