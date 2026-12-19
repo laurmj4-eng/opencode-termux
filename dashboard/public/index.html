@@ -487,35 +487,6 @@
       <span><strong>Could not load the key pool.</strong> <span id="loadErrorText"></span></span>
     </div>
 
-    <section class="panel" aria-labelledby="recoveryTitle">
-      <div class="panel-head">
-        <div class="panel-title">
-          <span class="status-dot" id="recoveryDot" aria-hidden="true"></span>
-          <h2 id="recoveryTitle">Auto-recovery</h2>
-        </div>
-        <button class="btn btn-sm" id="recoveryToggle" type="button">Enable</button>
-      </div>
-      <dl class="defs">
-        <div>
-          <dt>State</dt>
-          <dd id="recoveryState" data-tone="ok">idle</dd>
-        </div>
-        <div>
-          <dt>Key switch</dt>
-          <dd id="recoveryKey">-</dd>
-        </div>
-        <div>
-          <dt>Gate</dt>
-          <dd id="recoveryGate">-</dd>
-        </div>
-        <div>
-          <dt>Last error</dt>
-          <dd id="recoveryError">-</dd>
-        </div>
-      </dl>
-      <p class="defs-foot">Last request: <span id="recoveryLastRequest">-</span></p>
-    </section>
-
     <section aria-labelledby="poolTitle">
       <div class="pool-head">
         <div class="pool-title">
@@ -714,58 +685,6 @@
         $('keyCount').textContent = '-';
       }
       toast(`Failed to load keys: ${e.message}`, 'error');
-    }
-  }
-
-  let recoveryCfg = null;
-  async function fetchRecoveryStatus() {
-    try {
-      const data = await api('GET', '/api/recovery/status');
-      recoveryCfg = data.config;
-      const boss = data.lastBoss || data;
-      const state = boss.state || 'idle';
-      const stateLabel = state === 'router-restarting' ? 'restarting router'
-        : state === 'waiting-network' ? 'waiting for network'
-        : state;
-      const stateEl = $('recoveryState');
-      stateEl.textContent = stateLabel + (boss.attempt ? ` (attempt ${boss.attempt})` : '');
-      stateEl.dataset.tone = state === 'idle' ? 'ok' : state === 'exhausted' ? 'bad' : 'warn';
-      $('recoveryDot').className = 'status-dot ' + (state === 'idle' ? 'ok' : state === 'exhausted' ? 'bad' : 'warn');
-      $('recoveryKey').textContent = boss.fromEmail ? `${boss.fromEmail} -> ${boss.toEmail || '?'}` : '-';
-      const role = boss.role || (boss.boss === null ? null : boss.boss ? 'boss' : 'subagent');
-      $('recoveryGate').textContent = role === null ? '-' : role + (boss.gate ? ` (${boss.gate})` : '') + (boss.agent ? ` · ${boss.agent}` : '') + (boss.persona ? ` · ${boss.persona}` : '');
-      const errEl = $('recoveryError');
-      errEl.textContent = boss.lastError || '-';
-      errEl.dataset.tone = boss.lastError ? 'bad' : '';
-      const req = data.lastRequest || data;
-      const reqState = req.state || 'unknown';
-      let reqLabel = `${req.role || '-'} (${req.gate || '-'}) · ${req.agent || '-'} · ${reqState}`;
-      if (req.role !== 'boss' && (reqState === 'exhausted' || reqState === 'idle')) {
-        reqLabel += ' · pass-through';
-      }
-      $('recoveryLastRequest').textContent = reqLabel;
-      const toggle = $('recoveryToggle');
-      toggle.textContent = data.config?.enabled ? 'Disable' : 'Enable';
-      toggle.classList.toggle('btn-active', !!data.config?.enabled);
-    } catch (e) {
-      const stateEl = $('recoveryState');
-      stateEl.textContent = 'error';
-      stateEl.dataset.tone = 'bad';
-      $('recoveryDot').className = 'status-dot bad';
-    }
-  }
-
-  async function toggleRecovery() {
-    if (!recoveryCfg) return;
-    try {
-      const data = await api('POST', '/api/recovery/config', { enabled: !recoveryCfg.enabled });
-      if (data.ok) {
-        recoveryCfg = data.config;
-        toast(`Auto-recovery ${data.config.enabled ? 'enabled' : 'disabled'}`, 'success');
-        fetchRecoveryStatus();
-      }
-    } catch (e) {
-      toast(`Toggle failed: ${e.message}`, 'error');
     }
   }
 
@@ -1043,7 +962,6 @@
   $('searchInput').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.target.value = ''; searchQuery = ''; render(); }
   });
-  $('recoveryToggle').addEventListener('click', toggleRecovery);
   $('modalCancel').addEventListener('click', closeModal);
   $('modalSubmit').addEventListener('click', addKey);
   $('modalOverlay').addEventListener('click', e => { if (e.target === $('modalOverlay')) closeModal(); });
@@ -1060,8 +978,6 @@
   });
 
   fetchAccounts();
-  fetchRecoveryStatus();
-  setInterval(fetchRecoveryStatus, 10000);
 </script>
 </body>
 </html>

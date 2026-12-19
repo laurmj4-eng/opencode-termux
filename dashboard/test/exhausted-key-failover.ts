@@ -98,6 +98,7 @@ const mock = Bun.serve({
 
 process.env.DASHBOARD_PORT = String(DASH_PORT)
 process.env.OPENCODE_UPSTREAM = `http://127.0.0.1:${MOCK_PORT}`
+process.env.QUOTA_KEY_HOLD_MS = "0"
 process.env.RECOVERY_DEBUG = "1"
 process.env.ACCOUNTS_FILE = accountsFile
 process.env.ACTIVE_ACCOUNT_FILE = activeFile

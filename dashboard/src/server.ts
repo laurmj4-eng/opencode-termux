@@ -113,6 +113,31 @@ const UPSTREAM_CONNECT_TIMEOUT_MS = Math.max(1_000, Number(process.env.UPSTREAM_
 const UPSTREAM_OFFLINE_COOLDOWN_MS = Math.max(1_000, Number(process.env.UPSTREAM_OFFLINE_COOLDOWN_MS) || 15_000)
 const RECONNECT_MAX_HOLD_MS = 240_000
 
+// In-memory steering for keys that just answered a free-usage limit. Used only
+// to pick the next key for quota failover; never persisted to
+// opencode-accounts.json, so no status badge, cooldown or rejected key is written.
+// Set QUOTA_KEY_HOLD_MS=0 to disable (tests use this so rotation is deterministic).
+const QUOTA_KEY_HOLD_RAW = Number(process.env.QUOTA_KEY_HOLD_MS)
+const QUOTA_KEY_HOLD_MS = Number.isFinite(QUOTA_KEY_HOLD_RAW) && process.env.QUOTA_KEY_HOLD_MS !== undefined
+  ? Math.max(0, QUOTA_KEY_HOLD_RAW)
+  : 30_000
+const quotaKeyHoldUntil = new Map<number, number>()
+function holdQuotaKey(index: number): void {
+  if (QUOTA_KEY_HOLD_MS <= 0) return
+  quotaKeyHoldUntil.set(index, Date.now() + QUOTA_KEY_HOLD_MS)
+}
+function releaseQuotaKey(index: number): void {
+  quotaKeyHoldUntil.delete(index)
+}
+function heldQuotaKeys(now = Date.now()): Set<number> {
+  const held = new Set<number>()
+  for (const [index, until] of quotaKeyHoldUntil) {
+    if (until <= now) quotaKeyHoldUntil.delete(index)
+    else held.add(index)
+  }
+  return held
+}
+
 interface RecoveryConfig {
   enabled: boolean
   bossOnly: boolean
@@ -853,11 +878,22 @@ async function recoverBossLimit(
     const data = await loadAccounts()
     const fromEmail = data.accounts[fromIndex]?.email ?? null
     // Quota: switch straight to the next enabled key. No key is ever recorded
-    // as exhausted. Dead/server failover still prefers keys with no cooldown.
-    const next =
-      reason === "quota"
-        ? await selectNextQuotaKey(fromIndex, tried)
-        : await selectNextHealthy(fromIndex, cooldown, status)
+    // as exhausted. Keys that just answered a free-usage limit are held in
+    // memory (never persisted) so concurrent workers don't all land on the
+    // same drained key. Dead/server failover still prefers keys with no cooldown.
+    const quotaSkip = new Set<number>(tried)
+    for (const idx of heldQuotaKeys()) quotaSkip.add(idx)
+    let next: Awaited<ReturnType<typeof selectNextQuotaKey>> | null = null
+    if (reason === "quota") {
+      next = await selectNextQuotaKey(fromIndex, quotaSkip)
+      // Every pending key is held: ignore holds but never retry a key this
+      // request already saw limit, so one pass over the pool still happens.
+      if (!next && quotaSkip.size > tried.size) {
+        next = await selectNextQuotaKey(fromIndex, tried)
+      }
+    } else {
+      next = await selectNextHealthy(fromIndex, cooldown, status)
+    }
     if (next) {
       const sync = await syncActiveToCli(next.index)
       if (!sync.ok) console.error(`[RECOVERY] CLI sync failed: ${sync.error}`)
@@ -1169,6 +1205,7 @@ async function proxyWithRecovery(req: Request, subPath: string, upstreamBase = O
 
     if (upstreamRes.ok) {
       await touchAccount(currentIdx)
+      releaseQuotaKey(currentIdx)
       const fresh = await loadAccounts()
       await writeActiveAccount(fresh)
       setRecoveryState({ state: "idle", attempt: 0, lastError: null })
@@ -1208,11 +1245,15 @@ async function proxyWithRecovery(req: Request, subPath: string, upstreamBase = O
     if (gate.role === "aux" || !cfg.enabled) {
       return cleanProxyResponse(upstreamRes)
     }
-    if (!boss) {
-      // Hard invariant: a subagent hitting its free-usage limit must never
-      // switch the shared API key. Only the boss (hacker/web-lead)
-      // triggers limit recovery. There is deliberately no config to opt in.
-      console.log(`[RECOVERY] ${gate.role} limit on key ${currentIdx} (${account.email}) — pass-through`)
+    // Quota-only failover: only a free-usage 429 rotates keys. Plain rate limits
+    // and server errors keep passing through (their failover flags stay off).
+    if (!quota) {
+      return cleanProxyResponse(upstreamRes)
+    }
+    // Operator-approved policy: the boss and fleet workers share the key pool on
+    // free-usage limits. Aux endpoints and unclassified callers never move the key.
+    if (gate.role !== "boss" && gate.role !== "worker") {
+      console.log(`[RECOVERY] ${gate.role} quota limit on key ${currentIdx} (${account.email}) — pass-through`)
       return cleanProxyResponse(upstreamRes)
     }
 
@@ -1220,9 +1261,10 @@ async function proxyWithRecovery(req: Request, subPath: string, upstreamBase = O
       lastError = `recovery budget exceeded after ${attempt + 1} upstream attempt(s)`
       break
     }
-    console.log(`[RECOVERY] boss ${quota ? "quota" : "rate"} limit on key ${currentIdx} (${account.email})`)
+    console.log(`[RECOVERY] ${gate.role} quota limit on key ${currentIdx} (${account.email})`)
     tried.add(currentIdx)
-    const recovery = await recoverBossLimit(cfg, currentIdx, quota ? "quota" : "rate", gate.role, tried)
+    holdQuotaKey(currentIdx)
+    const recovery = await recoverBossLimit(cfg, currentIdx, "quota", gate.role, tried)
     if (recovery.lastError) lastError = recovery.lastError
     if (recovery.nextIndex === null) break
     currentIdx = recovery.nextIndex
@@ -2172,6 +2214,12 @@ const server = Bun.serve({
             lastChecked: Date.now(),
 
           }
+
+          // A healthy probe clears any stale dead/cooldown marker from an
+          // earlier failover so the tag matches the Test result.
+          account.status = "active"
+
+          account.cooldownUntil = 0
 
           await saveAccounts(data)
 

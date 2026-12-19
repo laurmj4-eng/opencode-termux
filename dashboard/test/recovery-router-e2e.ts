@@ -1,5 +1,6 @@
 // End-to-end boss auto-recovery: a boss free-usage limit switches the key and
-// triggers the PLDT router restart, while worker/aux limits never do. A mock
+// triggers the PLDT router restart. Worker quota limits rotate keys but never
+// restart the router; aux limits never move the key. A mock
 // router speaks the real HG8145X6 token/login/reset/set.cgi sequence, so the
 // real router is never rebooted. Wi-Fi reconnect is disabled for the test.
 import { mkdtemp, readFile, writeFile } from "fs/promises"
@@ -158,6 +159,7 @@ const routerMock = Bun.serve({
 
 process.env.DASHBOARD_PORT = String(DASH_PORT)
 process.env.OPENCODE_UPSTREAM = `http://127.0.0.1:${MOCK_PORT}`
+process.env.QUOTA_KEY_HOLD_MS = "0"
 process.env.RECOVERY_DEBUG = "1"
 process.env.ACCOUNTS_FILE = accountsFile
 process.env.ACTIVE_ACCOUNT_FILE = activeFile
@@ -262,10 +264,11 @@ const recorded = afterRouter.accounts.filter(
 )
 check(recorded.length === 0, "router restart cleared every recorded key limit", recorded.map((a: any) => a.email))
 
-// 2. Worker limit: pass-through, no key move, no router restart.
+// 2. Worker quota limit: rotates to the next key, never triggers the router.
 await setMode("limit-b")
 const w1 = await call(workerHeaders, WORKER_MODEL)
-check(w1.res.status === 429, "worker limit passes through", w1.res.status)
+check(w1.res.status === 200, "worker quota limit recovered on next key", `${w1.res.status} ${w1.text}`)
+check(w1.json?.servedBy === KEYS[2], "worker retried on key c", w1.json)
 check((await restartCount()) === 1, "worker did not trigger a router restart", await restartCount())
 check((await status()).routerAttempts === 1, "worker did not increment routerAttempts")
 

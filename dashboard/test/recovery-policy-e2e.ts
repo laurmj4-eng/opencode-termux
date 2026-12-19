@@ -1,7 +1,7 @@
-// End-to-end policy matrix for boss-only recovery. Fresh ports, fresh temp
+// End-to-end policy matrix for boss + worker quota recovery. Fresh ports, fresh
 // store, mock upstream. Proves:
 //   - jev/systemone is auxiliary: 429/401 pass through, no key change
-//   - worker/unknown 429 and worker 5xx pass through
+//   - worker quota 429 rotates keys; unknown 429 and worker 5xx pass through
 //   - boss 429/5xx still recover
 //   - dead-key switching honours deadKeyFailover
 //   - explicit role headers win
@@ -135,6 +135,8 @@ const mock = Bun.serve({
 
 process.env.DASHBOARD_PORT = String(DASH_PORT)
 process.env.OPENCODE_UPSTREAM = `http://127.0.0.1:${MODE_PORT}`
+process.env.JEV_UPSTREAM = `http://127.0.0.1:${MODE_PORT}`
+process.env.QUOTA_KEY_HOLD_MS = "0"
 process.env.RECOVERY_DEBUG = "1"
 process.env.ACCOUNTS_FILE = accountsFile
 process.env.ACTIVE_ACCOUNT_FILE = activeFile
@@ -221,15 +223,17 @@ const j2 = await jevCall({ "x-opencode-session-id": "ses_should_not_matter" })
 check(j2.res.status === 429, "aux with session header still 429", j2.res.status)
 check((await readJson(accountsFile)).activeIndex === 0, "aux with session header did not move the key")
 
-// 3. worker 429 passes through.
+// 3. worker 429 rotates to the next key (quota failover).
 const w1 = await workerCall()
-check(w1.res.status === 429, "worker 429 returned as 429", w1.res.status)
-check((await readJson(accountsFile)).activeIndex === 0, "worker 429 did not move the key")
-check((await readJson(authFile)).opencode?.key === KEYS[0], "worker 429 did not rewrite CLI auth")
+check(w1.res.status === 200, "worker 429 recovered on next key", w1.text)
+check(w1.json?.servedBy === KEYS[1], "worker retried on key b", w1.json)
+check((await readJson(accountsFile)).activeIndex === 1, "worker 429 moved a -> b", await readJson(accountsFile))
+check((await readJson(authFile)).opencode?.key === KEYS[1], "worker 429 synced CLI auth to key b")
 const st3 = await status()
 check(st3.role === "worker" && st3.boss === false, "status role=worker", st3)
 
 // 4. unknown 429 passes through.
+await resetPool(0)
 const u1 = await unknownCall()
 check(u1.res.status === 429, "unknown 429 returned as 429", u1.res.status)
 check((await readJson(accountsFile)).activeIndex === 0, "unknown 429 did not move the key")
@@ -274,15 +278,16 @@ check(j3.res.status === 401, "aux 401 returned as 401", j3.res.status)
 check((await readJson(accountsFile)).activeIndex === 3, "aux 401 did not move the key")
 check((await status()).role === "aux", "status role=aux after 401")
 
-// 10. explicit worker role wins over the boss model allowlist.
+// 10. explicit worker role wins over the boss model allowlist and rotates on quota.
 await setMode("limit-d")
 const explicitWorker = await call(
   "chat/completions",
   { "x-cyberstrike-role": "worker", "x-cyberstrike-persona": "hacker" },
   { model: BOSS_MODEL, messages: [] },
 )
-check(explicitWorker.res.status === 429, "explicit worker role passes 429", explicitWorker.res.status)
-check((await readJson(accountsFile)).activeIndex === 3, "explicit worker role did not move the key")
+check(explicitWorker.res.status === 200, "explicit worker role recovered on next key", explicitWorker.text)
+check(explicitWorker.json?.servedBy === KEYS[0], "explicit worker retried on key a", explicitWorker.json)
+check((await readJson(accountsFile)).activeIndex === 0, "explicit worker role moved d -> a")
 check((await status()).persona === "hacker", "persona header recorded", await status())
 
 // 11. explicit boss role recovers even without a session header.
@@ -312,13 +317,14 @@ const j4 = await jevCall()
 check(j4.res.status === 429, "aux 429 still passes through with bossOnly=false", j4.res.status)
 check((await readJson(accountsFile)).activeIndex === 0, "aux did not move the key with bossOnly=false")
 
-// 14. Subagent limit recovery is not configurable: only the boss triggers it.
+// 14. Worker quota failover is active under the default policy (bossOnly=true).
 const c4 = await config({ bossOnly: true, subagentKeyFailover: true })
 check(c4.json.config?.subagentKeyFailover === undefined, "subagent limit failover is not a config knob", c4.json?.config)
 await setMode("limit-a")
 const w4 = await workerCall()
-check(w4.res.status === 429, "worker 429 passes through with bossOnly=true", w4.res.status)
-check((await readJson(accountsFile)).activeIndex === 0, "worker 429 never moves the key")
+check(w4.res.status === 200, "worker 429 recovered with bossOnly=true", w4.text)
+check(w4.json?.servedBy === KEYS[1], "worker retried on key b with bossOnly=true", w4.json)
+check((await readJson(accountsFile)).activeIndex === 1, "worker 429 moved a -> b with bossOnly=true")
 
 mock.stop(true)
 console.log(failures === 0 ? "POLICY E2E PASS" : `POLICY E2E FAIL (${failures})`)

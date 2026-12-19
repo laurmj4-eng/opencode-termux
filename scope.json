@@ -1,6 +1,6 @@
 {
-  "allowed_hosts": ["kccmanagement.azurewebsites.net"],
+  "allowed_hosts": ["kccmanagement.azurewebsites.net", "spectrumapi-h8gebkd6ekbxfugs.eastasia-01.azurewebsites.net"],
   "allowed_cidrs": [],
-  "allowed_domains": ["kccmanagement.azurewebsites.net"],
-  "notes": "Engagement declared by operator: https://kccmanagement.azurewebsites.net (Azure Web App) - admin surface. Single host only, no out-of-scope Azure endpoints."
+  "allowed_domains": ["kccmanagement.azurewebsites.net", "spectrumapi-h8gebkd6ekbxfugs.eastasia-01.azurewebsites.net"],
+  "notes": "Engagement declared by operator: https://kccmanagement.azurewebsites.net (Azure Web App) admin surface + API host https://spectrumapi-h8gebkd6ekbxfugs.eastasia-01.azurewebsites.net (added 2026-12-17 by operator confirmation; single API host, no other Azure endpoints)."
 }

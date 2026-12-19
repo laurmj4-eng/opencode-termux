@@ -1,6 +1,7 @@
-// Isolated smoke test for boss-only auto-recovery. Starts a mock upstream and
-// the dashboard on throwaway ports, with every file path redirected to a temp
-// directory so the real pool/auth/config are never touched.
+// Isolated smoke test for quota auto-recovery. Starts a mock upstream and the
+// dashboard on throwaway ports, with every file path redirected to a temp
+// directory so the real pool/auth/config are never touched. Both boss and
+// worker free-usage limits rotate to the next key.
 import { mkdtemp, readFile, writeFile } from "fs/promises"
 import { tmpdir } from "os"
 import { join } from "path"
@@ -64,7 +65,7 @@ await writeFile(
   }),
 )
 
-let mode: "limit-a" | "limit-b" | "all" | "ok" = "limit-a"
+let mode: "limit-a" | "limit-b" | "limit-c" | "all" | "ok" = "limit-a"
 const mock = Bun.serve({
   port: MODE_PORT,
   async fetch(req) {
@@ -79,7 +80,8 @@ const mock = Bun.serve({
     const limited =
       mode === "all" ||
       (mode === "limit-a" && key === KEYS[0]) ||
-      (mode === "limit-b" && key === KEYS[1])
+      (mode === "limit-b" && key === KEYS[1]) ||
+      (mode === "limit-c" && key === KEYS[2])
     if (limited) {
       return new Response(
         JSON.stringify({
@@ -95,6 +97,7 @@ const mock = Bun.serve({
 
 process.env.DASHBOARD_PORT = String(DASH_PORT)
 process.env.OPENCODE_UPSTREAM = `http://127.0.0.1:${MODE_PORT}`
+process.env.QUOTA_KEY_HOLD_MS = "0"
 process.env.RECOVERY_DEBUG = "1"
 process.env.ACCOUNTS_FILE = accountsFile
 process.env.ACTIVE_ACCOUNT_FILE = activeFile
@@ -148,24 +151,28 @@ check(status1.state === "idle", "recovery state idle after success", status1.sta
 check(status1.fromIndex === 0 && status1.toIndex === 1, "recovery recorded a -> b", status1)
 check(status1.boss === true && status1.gate === "session-header", "boss gate identified by session header", status1)
 
-// 2. Subagent 429 must not trigger pool switching.
+// 2. Subagent (parent session header, worker role) 429 rotates to next key.
 await fetch(`http://127.0.0.1:${MODE_PORT}/__mode?mode=limit-b`)
 const sub = await call({
   "x-opencode-session-id": "ses_child_test",
   "x-opencode-parent-session-id": "ses_parent_test",
 })
-check(sub.res.status === 429, "subagent 429 is returned without switching", sub.res.status)
+check(sub.res.status === 200, "subagent 429 recovered on next key", sub.text)
+check(sub.json?.servedBy === KEYS[2], "subagent retried on key c", sub.json)
 const acc2 = await readJson(accountsFile)
-check(acc2.activeIndex === 1, "subagent did not move the active key", acc2.activeIndex)
+check(acc2.activeIndex === 2, "subagent moved activeIndex to key c", acc2.activeIndex)
 const auth2 = await readJson(authFile)
-check(auth2.opencode?.key === KEYS[1], "subagent did not rewrite CLI auth", auth2.opencode)
+check(auth2.opencode?.key === KEYS[2], "subagent synced CLI auth to key c", auth2.opencode)
+const status2 = (await (await fetch(`${base}/api/recovery/status`)).json()) as any
+check(status2.role === "worker" && status2.boss === false, "status role=worker boss=false", status2)
 
-// 3. Boss then hits the same limit and recovers onto key c.
+// 3. Boss hits a free-usage limit on key c and recovers onto key a.
+await fetch(`http://127.0.0.1:${MODE_PORT}/__mode?mode=limit-c`)
 const r2 = await call(bossHeaders)
-check(r2.res.status === 200, "boss recovers after subagent 429", r2.text)
-check(r2.json?.servedBy === KEYS[2], "boss retried on key c", r2.json)
+check(r2.res.status === 200, "boss recovers after worker rotation", r2.text)
+check(r2.json?.servedBy === KEYS[0], "boss retried on key a", r2.json)
 const acc3 = await readJson(accountsFile)
-check(acc3.activeIndex === 2, "activeIndex moved to key c", acc3.activeIndex)
+check(acc3.activeIndex === 0, "activeIndex wrapped to key a", acc3.activeIndex)
 
 // 4. All keys limited -> bounded 429 with retry-after, state exhausted.
 await fetch(`http://127.0.0.1:${MODE_PORT}/__mode?mode=all`)

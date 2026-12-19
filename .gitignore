@@ -212,3 +212,7 @@ tools/warp-minimal/
 # generated engagement reports (live IP / masked keys)
 report.md
 cyberstrike/oc*-live-*-report.md
+
+# VPN engagement artifacts (large APK/so blobs + PKI private keys - local only)
+vpn-evidence/
+REPORT_ONESHIELD

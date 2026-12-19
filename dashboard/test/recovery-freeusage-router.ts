@@ -1,7 +1,8 @@
 // Exact TUI free-usage 429: the upstream returns the same body the TUI shows
 // ("Free usage exceeded, subscribe to Go"). A boss hit must switch the key and
-// restart the PLDT router once; a worker hit must pass through and leave the
-// recorded last boss owner untouched while lastRequest reflects the worker.
+// restart the PLDT router once; a worker hit rotates to the next key without
+// restarting the router and leaves the recorded last boss owner untouched
+// while lastRequest reflects the worker.
 // Mock router speaks the real HG8145X6 token/login/reset/set.cgi sequence, so
 // the real router is never rebooted. Wi-Fi reconnect is disabled for the test.
 import { mkdtemp, readFile, writeFile } from "fs/promises"
@@ -162,6 +163,7 @@ const routerMock = Bun.serve({
 
 process.env.DASHBOARD_PORT = String(DASH_PORT)
 process.env.OPENCODE_UPSTREAM = `http://127.0.0.1:${MOCK_PORT}`
+process.env.QUOTA_KEY_HOLD_MS = "0"
 process.env.RECOVERY_DEBUG = "1"
 process.env.ACCOUNTS_FILE = accountsFile
 process.env.ACTIVE_ACCOUNT_FILE = activeFile
@@ -234,18 +236,19 @@ check(
   JSON.stringify(st1),
 )
 
-// 2. Status separation: a worker hitting the now-limited key b must pass the
-// 429 through without moving the key or restarting the router, and the status
-// must keep lastBoss on the boss while lastRequest shows the worker.
+// 2. Status separation: a worker quota limit on key b rotates to key c without
+// restarting the router; the status must keep lastBoss on the boss while
+// lastRequest shows the worker.
 await setMode("limit-b")
 const w1 = await call(workerHeaders, WORKER_MODEL)
-check(w1.res.status === 429, "worker limit passes through", `${w1.res.status} ${w1.text}`)
+check(w1.res.status === 200, "worker quota limit recovered on next key", `${w1.res.status} ${w1.text}`)
+check(w1.json?.servedBy === KEYS[2], "worker retried on key c", w1.json)
 check((await restartCount()) === 1, "worker did not trigger a router restart", await restartCount())
 const st2 = await status()
 check(st2.routerAttempts === 1, "worker did not increment routerAttempts", JSON.stringify(st2))
 check(
   st2.lastBoss?.role === "boss" || st2.lastBoss?.boss === true,
-  "lastBoss stays boss after worker pass-through",
+  "lastBoss stays boss after worker quota failover",
   JSON.stringify(st2),
 )
 check(st2.lastRequest?.role === "worker", "lastRequest records the worker", JSON.stringify(st2))

@@ -376,7 +376,13 @@ export const selectNextQuotaKey = (fromIndex: number, tried: ReadonlySet<number>
 export const touchAccount = (index: number) =>
   mutate((d) => {
     const acc = d.accounts[index]
-    if (acc) acc.lastUsed = Date.now()
+    if (acc) {
+      acc.lastUsed = Date.now()
+      // A 2xx from upstream proves the key serves again; clear any stale
+      // dead/cooldown marker so the dashboard reflects live health.
+      acc.status = "active"
+      acc.cooldownUntil = 0
+    }
     return acc
   })
 
