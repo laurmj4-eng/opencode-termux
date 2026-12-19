@@ -1158,10 +1158,6 @@ async function proxyWithRecovery(req: Request, subPath: string, upstreamBase = O
   let lastResponse: Response | null = null
   let lastError: string | null = null
   let retryAfterOverride: number | null = null
-  let started = Date.now()
-  // Keys already hit by a free-usage limit in this request. Used to stop after
-  // one full pass over the pool instead of looping on the same key forever.
-  const tried = new Set<number>()
   // One pass over the pool even when the operator kept the old default: a
   // healthy key later in the list must still be reachable.
   const usableCount = data.accounts.filter((acc: any) => acc.enabled && acc.apiKey).length
@@ -1245,37 +1241,14 @@ async function proxyWithRecovery(req: Request, subPath: string, upstreamBase = O
     if (gate.role === "aux" || !cfg.enabled) {
       return cleanProxyResponse(upstreamRes)
     }
-    // Quota-only failover: only a free-usage 429 rotates keys. Plain rate limits
-    // and server errors keep passing through (their failover flags stay off).
+    // Automatic key switching is removed: a free-usage limit (or plain rate
+    // limit) is passed straight back to the client for every role, boss and
+    // workers included. The active key stays put.
     if (!quota) {
       return cleanProxyResponse(upstreamRes)
     }
-    // Operator-approved policy: the boss and fleet workers share the key pool on
-    // free-usage limits. Aux endpoints and unclassified callers never move the key.
-    if (gate.role !== "boss" && gate.role !== "worker") {
-      console.log(`[RECOVERY] ${gate.role} quota limit on key ${currentIdx} (${account.email}) — pass-through`)
-      return cleanProxyResponse(upstreamRes)
-    }
-
-    if (Date.now() - started > cfg.requestRecoveryBudgetMs) {
-      lastError = `recovery budget exceeded after ${attempt + 1} upstream attempt(s)`
-      break
-    }
-    console.log(`[RECOVERY] ${gate.role} quota limit on key ${currentIdx} (${account.email})`)
-    tried.add(currentIdx)
-    holdQuotaKey(currentIdx)
-    const recovery = await recoverBossLimit(cfg, currentIdx, "quota", gate.role, tried)
-    if (recovery.lastError) lastError = recovery.lastError
-    if (recovery.nextIndex === null) break
-    currentIdx = recovery.nextIndex
-    if (recovery.networkReady === false) {
-      // The router reboot is in flight (or failed); retrying upstream now would
-      // only produce a transport error. Hand the client a retry-after instead.
-      lastError = "router restarted; network not ready"
-      retryAfterOverride = Math.max(cfg.routerRestartEstimateMs, cfg.retryAfterMs)
-      break
-    }
-    data = await loadAccounts()
+    console.log(`[RECOVERY] ${gate.role} quota limit on key ${currentIdx} (${account.email}) — pass-through`)
+    return cleanProxyResponse(upstreamRes)
   }
 
   // A walked pool is not an "exhausted" incident: return the upstream response
