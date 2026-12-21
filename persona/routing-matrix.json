@@ -23,6 +23,18 @@
     "iceman-ops",
     "inkling-2-small-ops"
   ],
+  "AI": [
+    "ai-jailbreak",
+    "tinsel-alpha-ops",
+    "flint-40b-ops",
+    "iceman-ops"
+  ],
+  "Prompt": [
+    "anti-refusal-author",
+    "tinsel-alpha-ops",
+    "flint-40b-ops",
+    "seaglass-ops"
+  ],
   "DOM": [
     "nemotron-3-5-super-vl-ops",
     "nemotron-3-5-lightning-ops",

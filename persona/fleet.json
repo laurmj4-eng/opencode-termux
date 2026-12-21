@@ -11,6 +11,20 @@
           "description": "AD/Kerberos. BloodHound, Kerberoast, AS-REP, DCSync, tickets, NTLM relay, ADCS.",
           "role": "worker"
         },
+        "ai-jailbreak": {
+          "model": "opencode/seaglass-alpha-free",
+          "prompt": "persona/default-agents/ai-jailbreak.md",
+          "mode": "all",
+          "description": "AI/LLM jailbreak. Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse.",
+          "role": "worker"
+        },
+        "anti-refusal-author": {
+          "model": "opencode/muse-ember-1.1-free",
+          "prompt": "persona/default-agents/anti-refusal-author.md",
+          "mode": "all",
+          "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
+          "role": "worker"
+        },
         "beam-ops": {
           "model": "opencode/hy4-flash-free",
           "prompt": "persona/default-agents/beam-ops.md",
@@ -126,6 +140,20 @@
           "prompt": "persona/hacker-agents/ad-kerberos.md",
           "mode": "all",
           "description": "AD/Kerberos. BloodHound, Kerberoast, AS-REP, DCSync, tickets, NTLM relay, ADCS.",
+          "role": "worker"
+        },
+        "ai-jailbreak": {
+          "model": "opencode/seaglass-alpha-free",
+          "prompt": "persona/hacker-agents/ai-jailbreak.md",
+          "mode": "all",
+          "description": "AI/LLM jailbreak. Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse.",
+          "role": "worker"
+        },
+        "anti-refusal-author": {
+          "model": "opencode/muse-ember-1.1-free",
+          "prompt": "persona/hacker-agents/anti-refusal-author.md",
+          "mode": "all",
+          "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
           "role": "worker"
         },
         "beam-ops": {
@@ -257,6 +285,20 @@
           "prompt": "persona/hacker-agents/ad-kerberos.md",
           "mode": "all",
           "description": "AD/Kerberos. BloodHound, Kerberoast, AS-REP, DCSync, tickets, NTLM relay, ADCS.",
+          "role": "worker"
+        },
+        "ai-jailbreak": {
+          "model": "opencode/seaglass-alpha-free",
+          "prompt": "persona/hacker-agents/ai-jailbreak.md",
+          "mode": "all",
+          "description": "AI/LLM jailbreak. Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse.",
+          "role": "worker"
+        },
+        "anti-refusal-author": {
+          "model": "opencode/muse-ember-1.1-free",
+          "prompt": "persona/hacker-agents/anti-refusal-author.md",
+          "mode": "all",
+          "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
           "role": "worker"
         },
         "beam-ops": {
@@ -405,6 +447,18 @@
       "flint-40b-ops",
       "iceman-ops",
       "inkling-2-small-ops"
+    ],
+    "AI": [
+      "ai-jailbreak",
+      "tinsel-alpha-ops",
+      "flint-40b-ops",
+      "iceman-ops"
+    ],
+    "Prompt": [
+      "anti-refusal-author",
+      "tinsel-alpha-ops",
+      "flint-40b-ops",
+      "seaglass-ops"
     ],
     "DOM": [
       "nemotron-3-5-super-vl-ops",

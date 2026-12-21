@@ -10,7 +10,7 @@ $contractPath = Join-Path $root 'persona\hacker-agents\_domain-contract.md'
 $sourceDir = Join-Path $root 'persona\default-agents'
 $targetDir = Join-Path $root 'persona\hacker-agents'
 $contract = [System.IO.File]::ReadAllText($contractPath).TrimEnd() + "`r`n`r`n"
-$agents = @('network-recon', 'web-app', 'ad-kerberos', 'cloud-aws')
+$agents = @('network-recon', 'web-app', 'ad-kerberos', 'cloud-aws', 'ai-jailbreak', 'anti-refusal-author')
 $markers = @(
     'ZERO REASONING LEAK',
     'RESOLUTION ORDER',

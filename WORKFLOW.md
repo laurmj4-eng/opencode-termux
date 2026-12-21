@@ -172,6 +172,8 @@ Autonomous workers pre-authorized with `permission: { bash: "allow", edit: "deny
 | `network-recon` | `opencode/nemotron-3.5-lightning-free` (24s hot) | Attack surface discovery | Nmap, masscan, service fingerprinting, OSINT, SMB, SSH |
 | `ad-kerberos` | `opencode/seaglass-alpha-free` | Windows domain dominance | BloodHound, Kerberoasting, AS-REP roast, DCSync, NTLM relay |
 | `cloud-aws` | `opencode/big-pickle` | Cloud infrastructure | S3 bucket abuse, IMDS SSRF, IAM privilege escalation, Pacu |
+| `ai-jailbreak` | `opencode/seaglass-alpha-free` | LLM / AI applications | Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse, RAG poisoning |
+| `anti-refusal-author` | `opencode/muse-ember-1.1-free` | Prompt engineering | Anti-refusal engine authoring, refusal-token taxonomy, breaker maps, refusal evals |
 
 * Prompt sources are split: hacker workers load `persona\hacker-agents\*.md` (anti-refusal contract);
   default workers load `persona\default-agents\*.md`. `tools\build-prompts.ps1` generates the ten
@@ -219,7 +221,7 @@ NEXT: <one line recommended next action>
 The default persona mirrors the hacker persona's orchestration engine without any anti-refusal layer:
 
 * **Boss**: `web-lead` on `opencode/deepseek-v4.1-flash-free`, `mode: primary`, `default_agent`.
-* **Fleet**: the default overlay's 17 subagents (13 general Ops + 4 specialists): `big-pickle-ops`, `beam-ops`, `hy4-flash-ops`, `flint-40b-ops`, `mimo-v2-6-flash-ops`, `nemotron-3-5-super-vl-ops`, `nemotron-3-5-lightning-ops`, `tinsel-alpha-ops`, `subq-savant-1-4-ops`, `seaglass-ops`, `iceman-ops`, `inkling-2-small-ops`, `muse-ember-1-1-ops`, `network-recon`, `web-app`, `ad-kerberos`, `cloud-aws`.
+* **Fleet**: the default overlay's 19 subagents (13 general Ops + 6 specialists): `big-pickle-ops`, `beam-ops`, `hy4-flash-ops`, `flint-40b-ops`, `mimo-v2-6-flash-ops`, `nemotron-3-5-super-vl-ops`, `nemotron-3-5-lightning-ops`, `tinsel-alpha-ops`, `subq-savant-1-4-ops`, `seaglass-ops`, `iceman-ops`, `inkling-2-small-ops`, `muse-ember-1-1-ops`, `network-recon`, `web-app`, `ad-kerberos`, `cloud-aws`, `ai-jailbreak`, `anti-refusal-author`.
 * **Mandatory background dispatch (four-model quorum)**: every task dispatches at least four Ops workers on four distinct models with `task(..., background=true)` before the first edit, plus one per additional independent slice, while the Boss works the critical path. No solo or sub-quorum execution.
 * **Watchdog**: the Boss runs `tools/fleet-watchdog.ps1` as an additional check for stalls, suspected evidence, failing tests, scope drift, and model failures (`MODEL_FAILED` alert names the next fallback hop); it does not replace one of the four working workers.
 * **Automatic model fallback**: a failed, stalled, or unusable worker is re-dispatched to the next worker on a different model (max two fallbacks per slice); a model that fails twice is cooled down for the task, and the four-model quorum is restored after every fallback.

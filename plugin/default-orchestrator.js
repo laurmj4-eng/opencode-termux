@@ -29,7 +29,7 @@ const MARKER = "[SYSTEM] [AUTO-CONTINUE]";
 // prompt gets the compact policy; every task() dispatch prompt is prefixed with
 // the same policy so a worker cannot miss it even if its own prompt is stale.
 const GATE_MARKER = "[SKILL+JEV-GATE]";
-const GATED_AGENTS = new Set(["web-lead", "network-recon", "web-app", "ad-kerberos", "cloud-aws"]);
+const GATED_AGENTS = new Set(["web-lead", "network-recon", "web-app", "ad-kerberos", "cloud-aws", "ai-jailbreak", "anti-refusal-author"]);
 
 function isGatedAgent(agent) {
   const name = String(agent || "").trim().toLowerCase();

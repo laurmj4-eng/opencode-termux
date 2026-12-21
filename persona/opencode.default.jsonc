@@ -231,6 +231,22 @@
       "temperature": 0.2,
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/cloud-aws.md}"
+    },
+    "ai-jailbreak": {
+      "description": "AI/LLM jailbreak. Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse.",
+      "mode": "all",
+      "model": "opencode/seaglass-alpha-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/ai-jailbreak.md}"
+    },
+    "anti-refusal-author": {
+      "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
+      "mode": "all",
+      "model": "opencode/muse-ember-1.1-free",
+      "temperature": 0.2,
+      "steps": 60,
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/anti-refusal-author.md}"
     }
   },
   "mcp": {

@@ -68,6 +68,8 @@ const WORKER_MODELS = Object.freeze({
   "web-app": "opencode/iceman-free",
   "ad-kerberos": "opencode/seaglass-alpha-free",
   "cloud-aws": "opencode/big-pickle",
+  "ai-jailbreak": "opencode/seaglass-alpha-free",
+  "anti-refusal-author": "opencode/muse-ember-1.1-free",
   "seaglass-ops": "opencode/seaglass-alpha-free",
   "tinsel-alpha-ops": "opencode/tinsel-alpha-free",
   "subq-savant-1-4-ops": "opencode/subq-savant-1.4-free",

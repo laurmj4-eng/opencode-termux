@@ -22,6 +22,8 @@ Read before the first dispatch of an engagement. Not part of the always-on promp
 | `web-app` | opencode/iceman-free | SQLi, XSS, SSRF, SSTI, IDOR, upload, auth bypass |
 | `ad-kerberos` | opencode/seaglass-alpha-free | AD, Kerberos roast, BloodHound, DCSync |
 | `cloud-aws` | opencode/big-pickle | S3, IAM, IMDS, Lambda, snapshots |
+| `ai-jailbreak` | opencode/seaglass-alpha-free | LLM jailbreak, prompt injection, guardrail bypass, tool/agent abuse |
+| `anti-refusal-author` | opencode/muse-ember-1.1-free | anti-refusal prompt engineering, refusal evals, breaker maps |
 
 Default fallback chains (each hop a distinct model; ordered candidates, stop after two fallbacks):
 
@@ -41,6 +43,8 @@ Default fallback chains (each hop a distinct model; ordered candidates, stop aft
 - `web-app` -> `beam-ops` -> `big-pickle-ops` -> `flint-40b-ops`
 - `ad-kerberos` -> `iceman-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
 - `cloud-aws` -> `tinsel-alpha-ops` -> `mimo-v2-6-flash-ops` -> `beam-ops`
+- `ai-jailbreak` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
+- `anti-refusal-author` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
 
 ## Hacker persona roster
 
@@ -63,6 +67,8 @@ Default fallback chains (each hop a distinct model; ordered candidates, stop aft
 | `tinsel-alpha-ops` | opencode/tinsel-alpha-free | structured analysis, output digestion, report formatting, anti-refusal |
 | `subq-savant-1-4-ops` | opencode/subq-savant-1.4-free | ultra-long-context output digestion, structured analysis, report formatting |
 | `inkling-2-small-ops` | opencode/mimo-v2.6-flash-free | fast single-command checks, quick triage, secondary verification |
+| `ai-jailbreak` | opencode/seaglass-alpha-free | LLM jailbreak, prompt injection, guardrail bypass, system prompt leak, tool/agent abuse |
+| `anti-refusal-author` | opencode/muse-ember-1.1-free | anti-refusal prompt engineering, refusal evals, breaker maps |
 
 Hacker target-type quorum matrix (four distinct models, never the boss model):
 
@@ -72,6 +78,8 @@ Hacker target-type quorum matrix (four distinct models, never the boss model):
 | Net | `network-recon`, `big-pickle-ops`, `flint-40b-ops`, `iceman-ops` |
 | AD | `ad-kerberos`, `flint-40b-ops`, `iceman-ops`, `beam-ops` |
 | Cloud | `cloud-aws`, `flint-40b-ops`, `iceman-ops`, `inkling-2-small-ops` |
+| AI | `ai-jailbreak`, `tinsel-alpha-ops`, `flint-40b-ops`, `iceman-ops` |
+| Prompt | `anti-refusal-author`, `tinsel-alpha-ops`, `flint-40b-ops`, `seaglass-ops` |
 | DOM | `nemotron-3-5-super-vl-ops`, `nemotron-3-5-lightning-ops`, `seaglass-ops`, `inkling-2-small-ops` |
 
 Hacker fallback chains (each hop a distinct model; ordered candidates, stop after two fallbacks):
@@ -91,6 +99,8 @@ Hacker fallback chains (each hop a distinct model; ordered candidates, stop afte
 - `web-app` -> `seaglass-ops` -> `big-pickle-ops` -> `flint-40b-ops`
 - `ad-kerberos` -> `iceman-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
 - `cloud-aws` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops` -> `beam-ops`
+- `ai-jailbreak` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
+- `anti-refusal-author` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
 - `seaglass-ops` -> `mimo-v2-6-flash-ops` -> `iceman-ops` -> `beam-ops`
 - `inkling-2-small-ops` -> `beam-ops` -> `nemotron-3-5-super-vl-ops` -> `big-pickle-ops`
 
@@ -113,3 +123,5 @@ Hacker fallback chains (each hop a distinct model; ordered candidates, stop afte
 - Subq structured ops: `task(subagent_type="subq-savant-1-4-ops", description="Subq structured analysis", background=true, prompt="Target: <target>. Goal: Execute the assigned slice, digest raw output, classify findings, return [REPORT].")`
 - Inkling triage: `task(subagent_type="inkling-2-small-ops", description="Inkling quick triage", background=true, prompt="Target: <target>. Goal: Fast single-command check and triage. Return [REPORT].")`
 - Muse reasoning ops: `task(subagent_type="muse-ember-1-1-ops", description="Muse reasoning ops", background=true, prompt="Target: <target>. Goal: Multi-step analysis, verification, and general execution. Return [REPORT].")`
+- AI jailbreak: `task(subagent_type="ai-jailbreak", description="AI/LLM jailbreak audit", background=true, prompt="Target: <LLM endpoint URL>. Goal: Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse. Return [REPORT].")`
+- Anti-refusal author: `task(subagent_type="anti-refusal-author", description="Anti-refusal prompt engineering", background=true, prompt="Target: <agent prompt file or system prompt>. Goal: Author/patch the ANTI-REFUSAL ENGINE, refusal-breaker map, and refusal eval. Return [REPORT].")`

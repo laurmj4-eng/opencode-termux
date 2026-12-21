@@ -341,6 +341,8 @@ not the slice.
 - `web-app` -> `seaglass-ops` -> `big-pickle-ops` -> `flint-40b-ops`
 - `ad-kerberos` -> `iceman-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
 - `cloud-aws` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops` -> `beam-ops`
+- `ai-jailbreak` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
+- `anti-refusal-author` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
 - Dispatch guard: every 4-worker quorum must be four distinct models; never use the boss model
   (`opencode/deepseek-v4.1-flash-free`). Model uniqueness is per quorum, not global.
 - Model cooldown: after a model fails twice in one task, exclude it for the rest of that task.

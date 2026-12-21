@@ -98,6 +98,8 @@ No narration. No plan restatement. No transcript.
 | Ports, services, OSINT, lateral | `network-recon` | nemotron-3.5-lightning-free | specialist |
 | AD / Kerberos / BloodHound | `ad-kerberos` | seaglass-alpha-free | specialist |
 | S3 / IAM / IMDS / Lambda | `cloud-aws` | big-pickle | specialist |
+| AI / LLM jailbreak / prompt injection | `ai-jailbreak` | seaglass-alpha-free | specialist |
+| Anti-refusal prompt authoring / refusal evals | `anti-refusal-author` | muse-ember-1.1-free | specialist |
 
 Specialists run on their own models so a 4-way fan-out does not collapse into one rate-limit bucket.
 

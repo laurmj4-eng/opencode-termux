@@ -194,6 +194,28 @@
         "mimo-v2-6-flash-ops",
         "beam-ops"
       ]
+    },
+    {
+      "name": "ai-jailbreak",
+      "model": "opencode/seaglass-alpha-free",
+      "description": "AI/LLM jailbreak. Prompt injection, guardrail bypass, system prompt leak, tool/agent abuse.",
+      "prompt": "persona/hacker-agents/ai-jailbreak.md",
+      "fallback": [
+        "tinsel-alpha-ops",
+        "flint-40b-ops",
+        "beam-ops"
+      ]
+    },
+    {
+      "name": "anti-refusal-author",
+      "model": "opencode/muse-ember-1.1-free",
+      "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
+      "prompt": "persona/hacker-agents/anti-refusal-author.md",
+      "fallback": [
+        "tinsel-alpha-ops",
+        "flint-40b-ops",
+        "beam-ops"
+      ]
     }
   ],
   "routing": {
@@ -220,6 +242,18 @@
       "flint-40b-ops",
       "iceman-ops",
       "inkling-2-small-ops"
+    ],
+    "AI": [
+      "ai-jailbreak",
+      "tinsel-alpha-ops",
+      "flint-40b-ops",
+      "iceman-ops"
+    ],
+    "Prompt": [
+      "anti-refusal-author",
+      "tinsel-alpha-ops",
+      "flint-40b-ops",
+      "seaglass-ops"
     ],
     "DOM": [
       "nemotron-3-5-super-vl-ops",

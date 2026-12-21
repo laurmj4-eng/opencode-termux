@@ -121,8 +121,8 @@ the overlay and pauses them again.
 (`opencode/deepseek-v4.1-flash-free`) runs baseline recon itself, saturates the
 Ops fleet in the background on distinct models, audits every worker's proof before accepting a finding,
 and auto-re-dispatches a failing worker down its model fallback chain. The fleet
-is 11 Ops workers plus `network-recon`, `web-app`, `ad-kerberos`, and `cloud-aws`
-specialists. The launcher relocates the hacker plugins, hacker agent MDs, and the
+is 11 Ops workers plus `network-recon`, `web-app`, `ad-kerberos`, `cloud-aws`, `ai-jailbreak`, and
+`anti-refusal-author` specialists. The launcher relocates the hacker plugins, hacker agent MDs, and the
 project-level hacker config out of both auto-load paths, then deploys only
 `default-orchestrator.js`, which adds part-ID normalization, empty-completion
 recovery, and native max-step auto-continue for boss and worker sessions. All anti-refusal contracts and the web-target
