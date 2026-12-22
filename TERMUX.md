@@ -57,7 +57,7 @@ loads nothing.
 | Persona | Skills | Source |
 | ------- | ------ | ------ |
 | hacker  | 66     | `.opencode/skills-hacker` (56) + `.opencode/skills-ops-core` (10 shared) |
-| vpn     | 18     | `.opencode/skills-vpn` (8) + `.opencode/skills-ops-core` (10 shared) |
+| vpn     | 21     | `.opencode/skills-vpn` (11) + `.opencode/skills-ops-core` (10 shared) |
 | default | 33     | `~/.config/opencode/default-persona-skills` (generated dev shelf) |
 
 The shelves stay separate and share one ops core:
@@ -69,10 +69,13 @@ The shelves stay separate and share one ops core:
   VPN: `cloud-audit`, `container-security`, `enterprise-vpn-attack`,
   `evasion-expert`, `network-assassin`, `offensive-linux-privesc`,
   `payload-mutator`, `recon`, `scope`, `security-reporting`.
-- `.opencode/skills-vpn` - VPN skills. Overlapping upstream skills were merged
-  and kept as references: `vpn-setup/references/` holds `wireguard.md`,
-  `homelab-wireguard.md`, `vpn-legacy.md`; `3x-ui-setup/references/` holds
-  `x-ui-deploy.md` plus the `x-ui-deploy/` directory.
+- `.opencode/skills-vpn` - VPN + mobile APK skills. Overlapping upstream VPN
+  skills were merged and kept as references: `vpn-setup/references/` holds
+  `wireguard.md`, `homelab-wireguard.md`, `vpn-legacy.md`;
+  `3x-ui-setup/references/` holds `x-ui-deploy.md` plus the `x-ui-deploy/`
+  directory. Mobile APK skills (added 2026-12-22 from GitHub OSINT, MIT /
+  Apache-2.0 sources listed in each `references/SOURCES.md`): `mobile-ui-ux`,
+  `mobile-frontend`, `mobile-backend`.
 - Root `skills/*.md` duplicates were archived to
   `.opencode/skills-archive/legacy-2026-12-22/`.
 

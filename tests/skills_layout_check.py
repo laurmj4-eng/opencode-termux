@@ -158,6 +158,33 @@ def main() -> int:
         if not (OPENCODE / "skills-vpn" / rel).is_file():
             err(f"vpn merge reference missing: {rel}")
 
+    # 4b. Mobile APK skills registered in the VPN shelf (GitHub OSINT 2026-12-22).
+    for sid in ("mobile-ui-ux", "mobile-frontend", "mobile-backend"):
+        if sid not in vpn:
+            err(f"vpn shelf missing mobile skill: {sid}")
+    for rel in (
+        "mobile-ui-ux/SKILL.md",
+        "mobile-ui-ux/references/mobile-design-laws.md",
+        "mobile-ui-ux/references/m3-expressive.md",
+        "mobile-ui-ux/references/stacks/jetpack-compose.csv",
+        "mobile-ui-ux/references/stacks/react-native.csv",
+        "mobile-ui-ux/references/stacks/flutter.csv",
+        "mobile-ui-ux/references/SOURCES.md",
+        "mobile-frontend/SKILL.md",
+        "mobile-frontend/references/android-compose-playbook.md",
+        "mobile-frontend/references/termux-apk-build.md",
+        "mobile-frontend/references/cross-platform.md",
+        "mobile-frontend/references/SOURCES.md",
+        "mobile-backend/SKILL.md",
+        "mobile-backend/references/mobile-api-contract.md",
+        "mobile-backend/references/firebase.md",
+        "mobile-backend/references/supabase.md",
+        "mobile-backend/references/android-networking-data.md",
+        "mobile-backend/references/SOURCES.md",
+    ):
+        if not (OPENCODE / "skills-vpn" / rel).is_file():
+            err(f"vpn mobile skill file missing: {rel}")
+
     # 5. Default shelf aliases removed (generated shelf, check only if present).
     aliases = [
         "code-review-playbook", "debugging-playbook", "refactoring-legacy-code",
