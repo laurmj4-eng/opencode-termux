@@ -143,7 +143,7 @@ test("fallback model and agent apply only on the final rung", () => {
   const prevAgent = process.env.CYBERSTRIKE_FALLBACK_AGENT;
   try {
     process.env.CYBERSTRIKE_FALLBACK_MODEL = "opencode/beam-free";
-    process.env.CYBERSTRIKE_FALLBACK_AGENT = "beam-ops";
+    process.env.CYBERSTRIKE_FALLBACK_AGENT = "hy4-flash-ops";
 
     const first = buildRetryBody(0, { info: { agent: "hacker" } }, RETRY_LADDER[0]);
     assert.equal(first.agent, "hacker");
@@ -154,7 +154,7 @@ test("fallback model and agent apply only on the final rung", () => {
       { info: { agent: "hacker" } },
       RETRY_LADDER[2],
     );
-    assert.equal(final.agent, "beam-ops");
+    assert.equal(final.agent, "hy4-flash-ops");
     assert.deepEqual(final.model, { providerID: "opencode", modelID: "beam-free" });
   } finally {
     if (prevModel === undefined) delete process.env.CYBERSTRIKE_FALLBACK_MODEL;

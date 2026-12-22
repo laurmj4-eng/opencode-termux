@@ -103,21 +103,21 @@
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/big-pickle-ops.md}"
     },
-    "beam-ops": {
+    "hy4-flash-ops": {
       "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
       "mode": "all",
       "model": "opencode/hy4-flash-free",
       "temperature": 0.2,
       "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/beam-ops.md}"
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/hy4-flash-ops.md}"
     },
-    "flint-40b-ops": {
-      "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+    "flint-v1-1-ops": {
+      "description": "Deep ops subagent (Flint 1.1). Multi-step exploit reasoning, root-cause analysis.",
       "mode": "all",
-      "model": "opencode/flint-40b-free",
+      "model": "opencode/flint-v1.1-free",
       "temperature": 0.2,
       "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/flint-40b-ops.md}"
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/flint-v1-1-ops.md}"
     },
     "mimo-v2-6-flash-ops": {
       "description": "High-volume ops subagent (MiMo Flash). Heavy fuzzing, bulk calls, parallel fan-out.",
@@ -143,14 +143,6 @@
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/nemotron-3-5-lightning-ops.md}"
     },
-    "tinsel-alpha-ops": {
-      "description": "Long-context ops (Tinsel Alpha). Large-output digestion, report formatting.",
-      "mode": "all",
-      "model": "opencode/tinsel-alpha-free",
-      "temperature": 0.2,
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/tinsel-alpha-ops.md}"
-    },
     "subq-savant-1-4-ops": {
       "description": "Long-context ops (Subq Savant). Large-output digestion, structured analysis.",
       "mode": "all",
@@ -158,13 +150,6 @@
       "temperature": 0.2,
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/subq-savant-1-4-ops.md}"
-    },
-    "seaglass-ops": {
-      "description": "Long-context ops (Seaglass Alpha, 1M). Repo-wide analysis, multi-file work.",
-      "mode": "all",
-      "model": "opencode/seaglass-alpha-free",
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/default-agents/seaglass-ops.md}"
     },
     "iceman-ops": {
       "description": "General ops subagent (Iceman). Secondary verification and general execution.",

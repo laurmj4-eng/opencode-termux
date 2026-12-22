@@ -18,7 +18,7 @@ export const ROOT = path.resolve(MODULE_DIR, '..');
 export const ROSTER_PATH = path.join(ROOT, 'persona', 'roster.json');
 export const OVERLAY_PATH = path.join(ROOT, 'persona', 'opencode.hacker.jsonc');
 export const ROUTING_PATH = path.join(ROOT, 'persona', 'routing-matrix.json');
-export const REQUIRED_ROUTING = ['Web', 'Net', 'AD', 'Cloud', 'DOM'];
+export const REQUIRED_ROUTING = ['Web', 'Net', 'AD', 'Cloud', 'AI', 'Prompt', 'DOM'];
 
 export function stripComments(text) {
   let out = '';

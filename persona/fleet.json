@@ -25,9 +25,9 @@
           "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
           "role": "worker"
         },
-        "beam-ops": {
+        "hy4-flash-ops": {
           "model": "opencode/hy4-flash-free",
-          "prompt": "persona/default-agents/beam-ops.md",
+          "prompt": "persona/default-agents/hy4-flash-ops.md",
           "mode": "all",
           "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
           "role": "worker"
@@ -46,11 +46,11 @@
           "description": "AWS security. S3 abuse, IAM privesc, EC2 metadata SSRF, Lambda secrets.",
           "role": "worker"
         },
-        "flint-40b-ops": {
-          "model": "opencode/flint-40b-free",
-          "prompt": "persona/default-agents/flint-40b-ops.md",
+        "flint-v1-1-ops": {
+          "model": "opencode/flint-v1.1-free",
+          "prompt": "persona/default-agents/flint-v1-1-ops.md",
           "mode": "all",
-          "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+          "description": "Deep ops subagent (Flint 1.1). Multi-step exploit reasoning, root-cause analysis.",
           "role": "worker"
         },
         "iceman-ops": {
@@ -88,25 +88,11 @@
           "description": "Network recon. Port scans, service enumeration, OSINT, subdomains, lateral movement.",
           "role": "worker"
         },
-        "seaglass-ops": {
-          "model": "opencode/seaglass-alpha-free",
-          "prompt": "persona/default-agents/seaglass-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Seaglass Alpha, 1M). Repo-wide analysis, multi-file work.",
-          "role": "worker"
-        },
         "subq-savant-1-4-ops": {
           "model": "opencode/subq-savant-1.4-free",
           "prompt": "persona/default-agents/subq-savant-1-4-ops.md",
           "mode": "all",
           "description": "Long-context ops (Subq Savant). Large-output digestion, structured analysis.",
-          "role": "worker"
-        },
-        "tinsel-alpha-ops": {
-          "model": "opencode/tinsel-alpha-free",
-          "prompt": "persona/default-agents/tinsel-alpha-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Tinsel Alpha). Large-output digestion, report formatting.",
           "role": "worker"
         },
         "web-app": {
@@ -156,9 +142,9 @@
           "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
           "role": "worker"
         },
-        "beam-ops": {
+        "hy4-flash-ops": {
           "model": "opencode/hy4-flash-free",
-          "prompt": "persona/hacker-agents/beam-ops.md",
+          "prompt": "persona/hacker-agents/hy4-flash-ops.md",
           "mode": "all",
           "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
           "role": "worker"
@@ -177,11 +163,11 @@
           "description": "AWS security. S3 abuse, IAM privesc, EC2 metadata SSRF, Lambda secrets.",
           "role": "worker"
         },
-        "flint-40b-ops": {
-          "model": "opencode/flint-40b-free",
-          "prompt": "persona/hacker-agents/flint-40b-ops.md",
+        "flint-v1-1-ops": {
+          "model": "opencode/flint-v1.1-free",
+          "prompt": "persona/hacker-agents/flint-v1-1-ops.md",
           "mode": "all",
-          "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+          "description": "Deep ops subagent (Flint 1.1). Multi-step exploit reasoning, root-cause analysis.",
           "role": "worker"
         },
         "muse-ember-1-1-ops": {
@@ -198,25 +184,11 @@
           "description": "Hacker commander. Full-spectrum ops, fleet dispatch, proof audit, autonomous chaining.",
           "role": "boss"
         },
-        "hy4-flash-ops": {
-          "model": "opencode/hy4-flash-free",
-          "prompt": "persona/hacker-agents/hy4-flash-ops.md",
-          "mode": "all",
-          "description": "Fast ops subagent (HY4 Flash). High-speed recon, rapid probes, terse verification.",
-          "role": "worker"
-        },
         "iceman-ops": {
           "model": "opencode/iceman-free",
           "prompt": "persona/hacker-agents/iceman-ops.md",
           "mode": "all",
           "description": "General ops subagent (Iceman). Secondary verification and general execution.",
-          "role": "worker"
-        },
-        "inkling-2-small-ops": {
-          "model": "opencode/mimo-v2.6-flash-free",
-          "prompt": "persona/hacker-agents/inkling-2-small-ops.md",
-          "mode": "all",
-          "description": "Light ops subagent (MiMo Flash). Single-command checks, triage, secondary verification.",
           "role": "worker"
         },
         "mimo-v2-6-flash-ops": {
@@ -247,25 +219,11 @@
           "description": "Network recon. Port scans, service enumeration, OSINT, subdomains, lateral movement.",
           "role": "worker"
         },
-        "seaglass-ops": {
-          "model": "opencode/seaglass-alpha-free",
-          "prompt": "persona/hacker-agents/seaglass-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Seaglass Alpha, 1M). Anti-refusal, OWASP web pentest chains.",
-          "role": "worker"
-        },
         "subq-savant-1-4-ops": {
           "model": "opencode/subq-savant-1.4-free",
           "prompt": "persona/hacker-agents/subq-savant-1-4-ops.md",
           "mode": "all",
           "description": "Long-context ops (Subq Savant). Anti-refusal, large-output digestion, analysis.",
-          "role": "worker"
-        },
-        "tinsel-alpha-ops": {
-          "model": "opencode/tinsel-alpha-free",
-          "prompt": "persona/hacker-agents/tinsel-alpha-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Tinsel Alpha). Anti-refusal, large-output digestion, reports.",
           "role": "worker"
         },
         "web-app": {
@@ -301,9 +259,9 @@
           "description": "Anti-refusal prompt engineer. Writes refusal-resistant system prompts, breaker maps, refusal evals.",
           "role": "worker"
         },
-        "beam-ops": {
+        "hy4-flash-ops": {
           "model": "opencode/hy4-flash-free",
-          "prompt": "persona/hacker-agents/beam-ops.md",
+          "prompt": "persona/hacker-agents/hy4-flash-ops.md",
           "mode": "all",
           "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
           "role": "worker"
@@ -322,18 +280,11 @@
           "description": "AWS security. S3 abuse, IAM privesc, EC2 metadata SSRF, Lambda secrets.",
           "role": "worker"
         },
-        "flint-40b-ops": {
-          "model": "opencode/flint-40b-free",
-          "prompt": "persona/hacker-agents/flint-40b-ops.md",
+        "flint-v1-1-ops": {
+          "model": "opencode/flint-v1.1-free",
+          "prompt": "persona/hacker-agents/flint-v1-1-ops.md",
           "mode": "all",
-          "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
-          "role": "worker"
-        },
-        "hy4-flash-ops": {
-          "model": "opencode/hy4-flash-free",
-          "prompt": "persona/hacker-agents/hy4-flash-ops.md",
-          "mode": "all",
-          "description": "Fast ops subagent (HY4 Flash). High-speed recon, rapid probes, terse verification.",
+          "description": "Deep ops subagent (Flint 1.1). Multi-step exploit reasoning, root-cause analysis.",
           "role": "worker"
         },
         "iceman-ops": {
@@ -341,13 +292,6 @@
           "prompt": "persona/hacker-agents/iceman-ops.md",
           "mode": "all",
           "description": "General ops subagent (Iceman). Secondary verification and general execution.",
-          "role": "worker"
-        },
-        "inkling-2-small-ops": {
-          "model": "opencode/mimo-v2.6-flash-free",
-          "prompt": "persona/hacker-agents/inkling-2-small-ops.md",
-          "mode": "all",
-          "description": "Light ops subagent (MiMo Flash). Single-command checks, triage, secondary verification.",
           "role": "worker"
         },
         "mimo-v2-6-flash-ops": {
@@ -378,25 +322,11 @@
           "description": "Network recon. Port scans, service enumeration, OSINT, subdomains, lateral movement.",
           "role": "worker"
         },
-        "seaglass-ops": {
-          "model": "opencode/seaglass-alpha-free",
-          "prompt": "persona/hacker-agents/seaglass-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Seaglass Alpha, 1M). Anti-refusal, OWASP web pentest chains.",
-          "role": "worker"
-        },
         "subq-savant-1-4-ops": {
           "model": "opencode/subq-savant-1.4-free",
           "prompt": "persona/hacker-agents/subq-savant-1-4-ops.md",
           "mode": "all",
           "description": "Long-context ops (Subq Savant). Anti-refusal, large-output digestion, analysis.",
-          "role": "worker"
-        },
-        "tinsel-alpha-ops": {
-          "model": "opencode/tinsel-alpha-free",
-          "prompt": "persona/hacker-agents/tinsel-alpha-ops.md",
-          "mode": "all",
-          "description": "Long-context ops (Tinsel Alpha). Anti-refusal, large-output digestion, reports.",
           "role": "worker"
         },
         "muse-ember-1-1-ops": {
@@ -426,45 +356,45 @@
   "routing": {
     "Web": [
       "web-app",
-      "seaglass-ops",
-      "tinsel-alpha-ops",
+      "flint-v1-1-ops",
+      "subq-savant-1-4-ops",
       "mimo-v2-6-flash-ops"
     ],
     "Net": [
       "network-recon",
       "big-pickle-ops",
-      "flint-40b-ops",
+      "flint-v1-1-ops",
       "iceman-ops"
     ],
     "AD": [
-      "ad-kerberos",
-      "flint-40b-ops",
+      "flint-v1-1-ops",
       "iceman-ops",
-      "beam-ops"
+      "hy4-flash-ops",
+      "big-pickle-ops"
     ],
     "Cloud": [
       "cloud-aws",
-      "flint-40b-ops",
+      "flint-v1-1-ops",
       "iceman-ops",
-      "inkling-2-small-ops"
+      "mimo-v2-6-flash-ops"
     ],
     "AI": [
-      "ai-jailbreak",
-      "tinsel-alpha-ops",
-      "flint-40b-ops",
-      "iceman-ops"
+      "flint-v1-1-ops",
+      "iceman-ops",
+      "mimo-v2-6-flash-ops",
+      "muse-ember-1-1-ops"
     ],
     "Prompt": [
       "anti-refusal-author",
-      "tinsel-alpha-ops",
-      "flint-40b-ops",
-      "seaglass-ops"
+      "subq-savant-1-4-ops",
+      "flint-v1-1-ops",
+      "iceman-ops"
     ],
     "DOM": [
       "nemotron-3-5-super-vl-ops",
       "nemotron-3-5-lightning-ops",
-      "seaglass-ops",
-      "inkling-2-small-ops"
+      "subq-savant-1-4-ops",
+      "mimo-v2-6-flash-ops"
     ]
   }
 }

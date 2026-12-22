@@ -142,12 +142,12 @@ try {
 
     # 9. fleet-job merges a lease into meta and renews on bound updates
     $dj = New-Dir 'job'
-    $jobArgs = @('-TaskId', 'lease-job', '-Target', '127.0.0.1', '-Slice', 'lease slice', '-TaskSessionId', 'ses-lease', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-PlanId', 'p1-structural-v0', '-Dir', $dj)
+    $jobArgs = @('-TaskId', 'lease-job', '-Target', '127.0.0.1', '-Slice', 'lease slice', '-TaskSessionId', 'ses-lease', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-PlanId', 'p1-structural-v0', '-Dir', $dj)
     $r = Invoke-Child $jobScript $jobArgs
     Assert-True ($r.Exit -eq 0) 'J1 fleet-job exits 0'
     $metaPath = Join-Path $dj 'lease-job.meta.json'
     $meta = Get-Content -LiteralPath $metaPath -Raw | ConvertFrom-Json
-    Assert-True ($meta.lease.owner -eq 'beam-ops') 'J2 meta lease owner recorded'
+    Assert-True ($meta.lease.owner -eq 'hy4-flash-ops') 'J2 meta lease owner recorded'
     Assert-True ([int]$meta.lease.epoch -eq 1) 'J3 meta lease epoch recorded'
     Assert-True ($null -ne (Get-Lease $dj 'lease-job')) 'J4 lease file created by fleet-job'
     Start-Sleep -Milliseconds 50
@@ -159,7 +159,7 @@ try {
     $r = Invoke-Child $jobScript @('-TaskId', 'lease-job', '-Target', '127.0.0.2', '-Slice', 'lease slice', '-Worker', 'other', '-Force', '-Dir', $dj)
     Assert-True ($r.Exit -ne 0 -and $r.Output -match 'lease renew failed') 'J8 wrong-owner forced update fails closed'
     $meta3 = Get-Content -LiteralPath $metaPath -Raw | ConvertFrom-Json
-    Assert-True ($meta3.lease.owner -eq 'beam-ops') 'J9 failed update does not overwrite lease owner'
+    Assert-True ($meta3.lease.owner -eq 'hy4-flash-ops') 'J9 failed update does not overwrite lease owner'
     Start-Sleep -Milliseconds 50
     $r = Invoke-Child $heartbeat @('-TaskId', 'lease-job', '-Event', 'STEP', '-Command', 'renew lease', '-Dir', $dj)
     Assert-True ($r.Exit -eq 0) 'J10 heartbeat exits 0'
@@ -199,17 +199,17 @@ try {
     $dscope = New-Dir 'scope'
     $since = [DateTime]::UtcNow.AddMinutes(-10).ToString('o', $invariant)
 
-    $null = Invoke-Child $jobScript @('-TaskId', 'old-job', '-Target', '127.0.0.1', '-Slice', 'old', '-Worker', 'beam-ops', '-PlanId', 'p1-structural-v0', '-Dir', $dscope)
+    $null = Invoke-Child $jobScript @('-TaskId', 'old-job', '-Target', '127.0.0.1', '-Slice', 'old', '-Worker', 'hy4-flash-ops', '-PlanId', 'p1-structural-v0', '-Dir', $dscope)
     $null = Invoke-Child $heartbeat @('-TaskId', 'old-job', '-Event', 'START', '-Dir', $dscope)
     Set-Age (Join-Path $dscope 'old-job.meta.json') 120
     Set-Age (Join-Path $dscope 'old-job.progress') 120
 
-    $null = Invoke-Child $jobScript @('-TaskId', 'other-plan', '-Target', '127.0.0.1', '-Slice', 'other', '-Worker', 'beam-ops', '-PlanId', 'other-plan', '-Dir', $dscope)
+    $null = Invoke-Child $jobScript @('-TaskId', 'other-plan', '-Target', '127.0.0.1', '-Slice', 'other', '-Worker', 'hy4-flash-ops', '-PlanId', 'other-plan', '-Dir', $dscope)
     $null = Invoke-Child $heartbeat @('-TaskId', 'other-plan', '-Event', 'START', '-Dir', $dscope)
     Set-Age (Join-Path $dscope 'other-plan.meta.json') 8
     Set-Age (Join-Path $dscope 'other-plan.progress') 8
 
-    $null = Invoke-Child $jobScript @('-TaskId', 'in-scope', '-Target', '127.0.0.1', '-Slice', 'current', '-Worker', 'beam-ops', '-PlanId', 'p1-structural-v0', '-Dir', $dscope)
+    $null = Invoke-Child $jobScript @('-TaskId', 'in-scope', '-Target', '127.0.0.1', '-Slice', 'current', '-Worker', 'hy4-flash-ops', '-PlanId', 'p1-structural-v0', '-Dir', $dscope)
     $null = Invoke-Child $heartbeat @('-TaskId', 'in-scope', '-Event', 'START', '-Dir', $dscope)
     Set-Age (Join-Path $dscope 'in-scope.meta.json') 8
     Set-Age (Join-Path $dscope 'in-scope.progress') 8

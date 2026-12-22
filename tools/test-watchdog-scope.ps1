@@ -39,7 +39,7 @@ try {
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
 
     # job meta + progress file for the scoped job
-    Invoke-Child $jobTool @('-TaskId', 'job-scope', '-Target', '127.0.0.1', '-Slice', 'slice 1', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-FallbackChain', 'iceman-ops/opencode/iceman-free', '-Dir', $dir) | Out-Null
+    Invoke-Child $jobTool @('-TaskId', 'job-scope', '-Target', '127.0.0.1', '-Slice', 'slice 1', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-FallbackChain', 'iceman-ops/opencode/iceman-free', '-Dir', $dir) | Out-Null
     Invoke-Child $heartbeat @('-TaskId', 'job-scope', '-Event', 'START', '-Dir', $dir) | Out-Null
     $progress = Join-Path $dir 'job-scope.progress'
     Assert-True (Test-Path -LiteralPath (Join-Path $dir 'job-scope.meta.json')) 'S1 job meta created'

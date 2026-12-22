@@ -200,7 +200,7 @@ try {
 
     # F. dispatch meta and resume prompt
     $dirF = New-FleetDir 'f'
-    $jobMeta = Invoke-Child $jobTool @('-TaskId', 'job-f', '-Target', '127.0.0.1', '-Slice', 'check /admin auth', '-TaskSessionId', 'ses_test_f', '-Worker', 'web-app', '-Model', 'opencode/beam-free', '-FallbackChain', 'beam-ops/opencode/beam-free,iceman-ops/opencode/iceman-free', '-Dir', $dirF)
+    $jobMeta = Invoke-Child $jobTool @('-TaskId', 'job-f', '-Target', '127.0.0.1', '-Slice', 'check /admin auth', '-TaskSessionId', 'ses_test_f', '-Worker', 'web-app', '-Model', 'opencode/beam-free', '-FallbackChain', 'hy4-flash-ops/opencode/beam-free,iceman-ops/opencode/iceman-free', '-Dir', $dirF)
     $metaF = Join-Path $dirF 'job-f.meta.json'
     Assert-True ($jobMeta.Exit -eq 0) 'F1 fleet-job exits 0'
     Assert-True (Test-Path -LiteralPath $metaF) 'F2 meta created'
@@ -211,7 +211,7 @@ try {
     $progressF = Join-Path $dirF 'job-f.progress'
     $dry1 = Invoke-Child $fallbackTool @('-TaskId', 'job-f', '-Progress', $progressF, '-Meta', $metaF, '-Dir', $dirF, '-Attempt', '1', '-DryRun')
     Assert-True ($dry1.Exit -eq 0) 'F5 dry-run exits 0'
-    Assert-True ($dry1.Output -match 'worker=beam-ops') 'F6 first hop is beam-ops'
+    Assert-True ($dry1.Output -match 'worker=hy4-flash-ops') 'F6 first hop is hy4-flash-ops'
     Assert-True ($dry1.Output -match 'lastStep=0') 'F7 dry-run reports no steps'
     $dry2 = Invoke-Child $fallbackTool @('-TaskId', 'job-f', '-Progress', $progressF, '-Meta', $metaF, '-Dir', $dirF, '-Attempt', '2', '-DryRun')
     Assert-True ($dry2.Output -match 'worker=iceman-ops') 'F8 second hop is iceman-ops'
@@ -221,19 +221,19 @@ try {
 
     # R. job registration rejects duplicates, trailing dots, and orphan progress
     $dirR = New-FleetDir 'r'
-    $r1 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
+    $r1 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
     Assert-True ($r1.Exit -eq 0) 'R1 initial job registration exits 0'
     $metaR = Join-Path $dirR 'job-r.meta.json'
-    $r2 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-Target', '127.0.0.2', '-Slice', 'slice r', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
+    $r2 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-Target', '127.0.0.2', '-Slice', 'slice r', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
     $metaAfterR2 = Get-Content -LiteralPath $metaR -Raw | ConvertFrom-Json
     Assert-True ($r2.Exit -ne 0) 'R2 duplicate registration rejected'
     Assert-True ($r2.Output -match 'duplicate task') 'R3 duplicate reason is explicit'
     Assert-True ([string]$metaAfterR2.target -eq '127.0.0.1') 'R4 rejected duplicate does not overwrite meta'
-    $r5 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_1', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
+    $r5 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_1', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
     $metaAfterR5 = Get-Content -LiteralPath $metaR -Raw | ConvertFrom-Json
     Assert-True ($r5.Exit -eq 0) 'R5 session binding update exits 0'
     Assert-True ([string]$metaAfterR5.task_id -eq 'ses_r_1') 'R6 session binding recorded'
-    $r7 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_2', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
+    $r7 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_2', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
     Assert-True ($r7.Exit -ne 0) 'R7 conflicting session binding rejected'
     $r8 = Invoke-Child $jobTool @('-TaskId', 'job-r.', '-Target', '127.0.0.1', '-Slice', 'slice r', '-Dir', $dirR)
     Assert-True ($r8.Exit -ne 0) 'R8 trailing-dot job id rejected'
@@ -251,7 +251,7 @@ try {
     Assert-True ($r12.Exit -eq 0) 'R12 force replacement exits 0'
     Assert-True ([string]$metaAfterR12.target -eq '127.0.0.3') 'R13 force replacement updates meta'
     Assert-True (-not ($metaAfterR12.PSObject.Properties.Name -contains 'task_id')) 'R14 force replacement without session clears stale task_id'
-    $r15 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_1', '-Target', '127.0.0.4', '-Slice', 'slice r', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
+    $r15 = Invoke-Child $jobTool @('-TaskId', 'job-r', '-TaskSessionId', 'ses_r_1', '-Target', '127.0.0.4', '-Slice', 'slice r', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-Dir', $dirR)
     Assert-True ($r15.Exit -ne 0) 'R15 identity mismatch rejected'
     Assert-True ($r15.Output -match 'identity mismatch') 'R16 identity mismatch reason is explicit'
 
@@ -373,7 +373,7 @@ try {
         job_id = 'job-j1'
         target = '127.0.0.1'
         slice = 'never started'
-        worker = 'beam-ops'
+        worker = 'hy4-flash-ops'
         model = 'opencode/beam-free'
         fallback_chain = @('iceman-ops/opencode/iceman-free')
     } | ConvertTo-Json -Depth 5)
@@ -418,8 +418,8 @@ try {
     # M. repeated model failures produce a model-suspect alert
     $dirM = New-FleetDir 'm'
     $chainM = 'iceman-ops/opencode/iceman-free'
-    Invoke-Child $jobTool @('-TaskId', 'job-m1', '-Target', '127.0.0.1', '-Slice', 'slice 1', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-FallbackChain', $chainM, '-Dir', $dirM) | Out-Null
-    Invoke-Child $jobTool @('-TaskId', 'job-m2', '-Target', '127.0.0.1', '-Slice', 'slice 2', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-FallbackChain', $chainM, '-Dir', $dirM) | Out-Null
+    Invoke-Child $jobTool @('-TaskId', 'job-m1', '-Target', '127.0.0.1', '-Slice', 'slice 1', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-FallbackChain', $chainM, '-Dir', $dirM) | Out-Null
+    Invoke-Child $jobTool @('-TaskId', 'job-m2', '-Target', '127.0.0.1', '-Slice', 'slice 2', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-FallbackChain', $chainM, '-Dir', $dirM) | Out-Null
     Invoke-Child $heartbeat @('-TaskId', 'job-m1', '-Event', 'START', '-Dir', $dirM) | Out-Null
     Invoke-Child $heartbeat @('-TaskId', 'job-m2', '-Event', 'START', '-Dir', $dirM) | Out-Null
     Set-Age (Join-Path $dirM 'job-m1.progress') 10
@@ -463,7 +463,7 @@ try {
 
     # P. fallback receives persona and runs from repo root
     $dirP = New-FleetDir 'p'
-    Invoke-Child $jobTool @('-TaskId', 'job-p', '-Target', '127.0.0.1', '-Slice', 'slice p', '-Worker', 'beam-ops', '-Model', 'opencode/beam-free', '-FallbackChain', 'iceman-ops/opencode/iceman-free', '-Dir', $dirP) | Out-Null
+    Invoke-Child $jobTool @('-TaskId', 'job-p', '-Target', '127.0.0.1', '-Slice', 'slice p', '-Worker', 'hy4-flash-ops', '-Model', 'opencode/beam-free', '-FallbackChain', 'iceman-ops/opencode/iceman-free', '-Dir', $dirP) | Out-Null
     Invoke-Child $heartbeat @('-TaskId', 'job-p', '-Event', 'START', '-Dir', $dirP) | Out-Null
     $stubPath = Join-Path $tmp 'launcher-stub.ps1'
     Set-Content -LiteralPath $stubPath -Encoding ASCII -Value @'

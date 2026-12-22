@@ -457,18 +457,21 @@ not the slice.
   verification command, same report contract - to the next distinct worker.
 - Fallback chains: `.opencode/references/fleet-roster.md` (each hop a distinct model; ordered
   candidates, stop after two fallbacks):
-- `big-pickle-ops` -> `beam-ops` -> `flint-40b-ops` -> `inkling-2-small-ops`
-- `beam-ops` -> `big-pickle-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
-- `flint-40b-ops` -> `big-pickle-ops` -> `nemotron-3-5-super-vl-ops` -> `seaglass-ops`
-- `mimo-v2-6-flash-ops` -> `beam-ops` -> `big-pickle-ops` -> `nemotron-3-5-super-vl-ops`
-- `iceman-ops` -> `beam-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
-- `muse-ember-1-1-ops` -> `iceman-ops` -> `flint-40b-ops` -> `beam-ops`
-- `network-recon` -> `big-pickle-ops` -> `mimo-v2-6-flash-ops` -> `beam-ops`
-- `web-app` -> `seaglass-ops` -> `big-pickle-ops` -> `flint-40b-ops`
-- `ad-kerberos` -> `iceman-ops` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops`
-- `cloud-aws` -> `flint-40b-ops` -> `mimo-v2-6-flash-ops` -> `beam-ops`
-- `ai-jailbreak` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
-- `anti-refusal-author` -> `tinsel-alpha-ops` -> `flint-40b-ops` -> `beam-ops`
+- `big-pickle-ops` -> `hy4-flash-ops` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops`
+- `hy4-flash-ops` -> `big-pickle-ops` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops`
+- `flint-v1-1-ops` -> `big-pickle-ops` -> `nemotron-3-5-super-vl-ops` -> `subq-savant-1-4-ops`
+- `mimo-v2-6-flash-ops` -> `hy4-flash-ops` -> `big-pickle-ops` -> `nemotron-3-5-super-vl-ops`
+- `nemotron-3-5-super-vl-ops` -> `nemotron-3-5-lightning-ops` -> `mimo-v2-6-flash-ops` -> `iceman-ops`
+- `nemotron-3-5-lightning-ops` -> `nemotron-3-5-super-vl-ops` -> `mimo-v2-6-flash-ops` -> `flint-v1-1-ops`
+- `subq-savant-1-4-ops` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops` -> `hy4-flash-ops`
+- `iceman-ops` -> `hy4-flash-ops` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops`
+- `muse-ember-1-1-ops` -> `iceman-ops` -> `flint-v1-1-ops` -> `hy4-flash-ops`
+- `network-recon` -> `big-pickle-ops` -> `mimo-v2-6-flash-ops` -> `hy4-flash-ops`
+- `web-app` -> `subq-savant-1-4-ops` -> `big-pickle-ops` -> `flint-v1-1-ops`
+- `ad-kerberos` -> `iceman-ops` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops`
+- `cloud-aws` -> `flint-v1-1-ops` -> `mimo-v2-6-flash-ops` -> `hy4-flash-ops`
+- `ai-jailbreak` -> `subq-savant-1-4-ops` -> `flint-v1-1-ops` -> `hy4-flash-ops`
+- `anti-refusal-author` -> `subq-savant-1-4-ops` -> `flint-v1-1-ops` -> `hy4-flash-ops`
 - Dispatch guard: every 4-worker quorum must be four distinct models; never use the boss model.
   Model uniqueness is per quorum, not global.
 - Model cooldown: after a model fails twice in one task, exclude it for the rest of that task.

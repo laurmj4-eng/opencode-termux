@@ -373,7 +373,7 @@ else { Fail ("duplicate model inside routing group not warned-only: failures=" +
 
 # synthetic: group with fewer than 4 distinct models -> failure
 $synthFew = Clone-Object $src
-$synthFew.routing.Web = @('web-app', 'seaglass-ops', 'tinsel-alpha-ops')
+$synthFew.routing.Web = @('web-app', 'flint-v1-1-ops', 'iceman-ops')
 $rf = Test-RoutingGroups $synthFew
 $fewFail = @($rf.Messages | Where-Object { $_ -match 'fewer than 4 distinct models' }).Count
 if ($rf.Failures -ge 1 -and $fewFail -ge 1) { Pass 'group with fewer than 4 distinct models is a failure' }

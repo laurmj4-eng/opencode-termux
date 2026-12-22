@@ -201,13 +201,13 @@ try {
         (New-EventLine @{ts='2026-01-01T00:00:01Z'; event='job.started'; event_id='a'; job_id='j14'})
     )
     Write-Events $d14 $lines
-    $lease14 = [ordered]@{job_id='j14'; owner='beam-ops'; epoch=3; acquired_at='2026-01-01T00:00:00Z'; renewed_at='2026-01-01T00:00:01Z'; expires_at='2026-01-01T00:15:01Z'}
+    $lease14 = [ordered]@{job_id='j14'; owner='hy4-flash-ops'; epoch=3; acquired_at='2026-01-01T00:00:00Z'; renewed_at='2026-01-01T00:00:01Z'; expires_at='2026-01-01T00:15:01Z'}
     [System.IO.File]::WriteAllText((Join-Path $leases14 'j14.json'), ($lease14 | ConvertTo-Json -Compress), (New-Object System.Text.UTF8Encoding($false)))
     $r = Run-State $d14 @('-Json')
     $json = $r.text | ConvertFrom-Json
-    Assert ($json.jobs.j14.lease.owner -eq 'beam-ops') 'C14 lease owner exposed'
+    Assert ($json.jobs.j14.lease.owner -eq 'hy4-flash-ops') 'C14 lease owner exposed'
     Assert ([int]$json.jobs.j14.lease.epoch -eq 3) 'C14 lease epoch exposed'
-    Assert ($json.jobs.j14.lease_owner -eq 'beam-ops') 'C14 flat lease_owner exposed'
+    Assert ($json.jobs.j14.lease_owner -eq 'hy4-flash-ops') 'C14 flat lease_owner exposed'
     Assert ([int]$json.jobs.j14.lease_epoch -eq 3) 'C14 flat lease_epoch exposed'
 
     # Default output format

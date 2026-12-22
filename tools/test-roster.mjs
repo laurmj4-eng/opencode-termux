@@ -61,7 +61,7 @@ if (!noBossPromptResult.ok && noBossPromptResult.errors.includes('boss.prompt is
 }
 
 const tooManyFallbacks = JSON.parse(JSON.stringify(roster));
-tooManyFallbacks.workers[0].fallback = ['beam-ops', 'flint-40b-ops', 'mimo-v2-6-flash-ops', 'iceman-ops'];
+tooManyFallbacks.workers[0].fallback = ['hy4-flash-ops', 'flint-v1-1-ops', 'mimo-v2-6-flash-ops', 'iceman-ops'];
 const tooManyFallbacksResult = validateRoster(tooManyFallbacks, { root: ROOT, checkFiles: false });
 if (!tooManyFallbacksResult.ok && tooManyFallbacksResult.errors.some((error) => error.includes('more than 3 candidates'))) {
   pass('fallback candidate bound is enforced');

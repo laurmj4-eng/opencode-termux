@@ -157,7 +157,7 @@ await assert.rejects(
   /quorum 0\/4/,
 );
 
-const quorumWorkers = ["web-app", "seaglass-ops", "tinsel-alpha-ops", "mimo-v2-6-flash-ops"];
+const quorumWorkers = ["web-app", "flint-v1-1-ops", "subq-savant-1-4-ops", "mimo-v2-6-flash-ops"];
 for (const worker of quorumWorkers) {
   const out = await before(s1, "task", {
     subagent_type: worker,
@@ -432,7 +432,7 @@ await assert.rejects(
   /quorum 1\/2/,
 );
 await before(s6, "task", {
-  subagent_type: "seaglass-ops",
+  subagent_type: "flint-v1-1-ops",
   prompt: "Verify finding",
   background: true,
 });

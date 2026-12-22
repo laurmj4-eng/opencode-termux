@@ -185,17 +185,17 @@ try {
         status = 'running'
         target = 'target.example'
         slice = 'slice'
-        fallback_chain = @('beam-ops/openflow/beam-free')
+        fallback_chain = @('hy4-flash-ops/openflow/beam-free')
     }
     [System.IO.File]::WriteAllText((Join-Path $dirC 'job-fb.meta.json'), ($metaC | ConvertTo-Json -Compress), (New-Object System.Text.UTF8Encoding($false)))
     $null = Invoke-Child $quotaScript @('-Dir', $dirC, '-Set', '-Source', 'test', '-Detail', 'hold', '-Models', 'beam-free', '-TtlMinutes', '30', '-HoldFallback', '-Quiet')
 
-    $r = Invoke-Child $fallbackScript @('-TaskId', 'job-fb', '-Progress', $progressC, '-Dir', $dirC, '-Agent', 'beam-ops', '-Model', 'test-model-a', '-DryRun')
+    $r = Invoke-Child $fallbackScript @('-TaskId', 'job-fb', '-Progress', $progressC, '-Dir', $dirC, '-Agent', 'hy4-flash-ops', '-Model', 'test-model-a', '-DryRun')
     Assert-True ($r.Exit -eq 3) 'C1 fallback exits 3 on active quota'
     Assert-True ($r.Text -match '\[BLOCKED\] provider quota active') 'C2 fallback prints BLOCKED quota'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $dirC 'job-fb-fb1.progress'))) 'C3 no fallback job created'
 
-    $r = Invoke-Child $fallbackScript @('-TaskId', 'job-fb', '-Progress', $progressC, '-Dir', $dirC, '-Agent', 'beam-ops', '-Model', 'test-model-a', '-DryRun', '-SkipQuotaCheck')
+    $r = Invoke-Child $fallbackScript @('-TaskId', 'job-fb', '-Progress', $progressC, '-Dir', $dirC, '-Agent', 'hy4-flash-ops', '-Model', 'test-model-a', '-DryRun', '-SkipQuotaCheck')
     Assert-True ($r.Exit -eq 0 -and $r.Text -match '\[DRY-RUN\]') 'C4 SkipQuotaCheck bypasses hold'
 
     # ---------- D. dispatch gate ----------
@@ -203,12 +203,12 @@ try {
     New-Item -ItemType Directory -Path $dirD -Force | Out-Null
     $null = Invoke-Child $quotaScript @('-Dir', $dirD, '-Set', '-Source', 'test', '-Detail', 'hold', '-TtlMinutes', '30', '-HoldFallback', '-Quiet')
 
-    $r = Invoke-Child $jobScript @('-TaskId', 'job-d1', '-Target', 'target.example', '-Slice', 'slice', '-Worker', 'beam-ops', '-Model', 'beam-free', '-Dir', $dirD)
+    $r = Invoke-Child $jobScript @('-TaskId', 'job-d1', '-Target', 'target.example', '-Slice', 'slice', '-Worker', 'hy4-flash-ops', '-Model', 'beam-free', '-Dir', $dirD)
     Assert-True ($r.Exit -eq 4) 'D1 fleet-job exits 4 on active quota'
     Assert-True ($r.Text -match 'PROVIDER_QUOTA_ACTIVE') 'D2 fleet-job prints quota state'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $dirD 'job-d1.meta.json'))) 'D3 no meta written while held'
 
-    $r = Invoke-Child $jobScript @('-TaskId', 'job-d2', '-Target', 'target.example', '-Slice', 'slice', '-Worker', 'beam-ops', '-Model', 'beam-free', '-Dir', $dirD, '-SkipQuotaCheck', '-Quiet')
+    $r = Invoke-Child $jobScript @('-TaskId', 'job-d2', '-Target', 'target.example', '-Slice', 'slice', '-Worker', 'hy4-flash-ops', '-Model', 'beam-free', '-Dir', $dirD, '-SkipQuotaCheck', '-Quiet')
     Assert-True ($r.Exit -eq 0) 'D4 SkipQuotaCheck allows dispatch'
     Assert-True (Test-Path -LiteralPath (Join-Path $dirD 'job-d2.meta.json')) 'D5 meta written after bypass'
 

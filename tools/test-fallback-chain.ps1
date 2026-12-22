@@ -41,7 +41,7 @@ function Invoke-DryRun([string]$task, $job) {
 
 try {
     # 1. Worker-only hop: model omitted, agent's pinned model applies.
-    $job = New-Job 't1' @('iceman-ops', 'beam-ops')
+    $job = New-Job 't1' @('iceman-ops', 'hy4-flash-ops')
     $run = Invoke-DryRun 't1' $job
     $code = $run.Code
     $text = $run.Text

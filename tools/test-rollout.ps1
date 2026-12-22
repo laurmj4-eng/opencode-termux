@@ -45,10 +45,10 @@ Assert-True (-not ($hackerConfig -match 'persona/default-agents/')) 'hacker over
 Assert-True (-not ($defaultConfig -match 'persona/hacker-agents/')) 'default overlay has no hacker prompt refs'
 
 $promptNames = @(
-    'big-pickle-ops', 'beam-ops', 'hy4-flash-ops', 'flint-40b-ops', 'mimo-v2-6-flash-ops',
+    'big-pickle-ops', 'hy4-flash-ops', 'flint-v1-1-ops', 'mimo-v2-6-flash-ops',
     'nemotron-3-5-super-vl-ops', 'nemotron-3-5-lightning-ops',
-    'iceman-ops', 'inkling-2-small-ops', 'muse-ember-1-1-ops', 'network-recon', 'web-app',
-    'ad-kerberos', 'cloud-aws', 'seaglass-ops', 'tinsel-alpha-ops', 'subq-savant-1-4-ops'
+    'iceman-ops', 'muse-ember-1-1-ops', 'network-recon', 'web-app',
+    'ad-kerberos', 'cloud-aws', 'subq-savant-1-4-ops', 'ai-jailbreak', 'anti-refusal-author'
 )
 foreach ($name in $promptNames) {
     $hackerPrompt = Join-Path $root "persona\hacker-agents\$name.md"

@@ -120,29 +120,21 @@
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/big-pickle-ops.md}"
     },
-    "beam-ops": {
-      "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
-      "mode": "all",
-      "model": "opencode/hy4-flash-free",
-      "temperature": 0.2,
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/beam-ops.md}"
-    },
     "hy4-flash-ops": {
-      "description": "Fast ops subagent (HY4 Flash). High-speed recon, rapid probes, terse verification.",
+      "description": "Fast ops subagent (HY4 Flash). Recon sweeps, initial probes, terse verification.",
       "mode": "all",
       "model": "opencode/hy4-flash-free",
       "temperature": 0.2,
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/hy4-flash-ops.md}"
     },
-    "flint-40b-ops": {
-      "description": "Deep ops subagent (Flint 40B). Multi-step exploit reasoning, root-cause analysis.",
+    "flint-v1-1-ops": {
+      "description": "Deep ops subagent (Flint 1.1). Multi-step exploit reasoning, root-cause analysis.",
       "mode": "all",
-      "model": "opencode/flint-40b-free",
+      "model": "opencode/flint-v1.1-free",
       "temperature": 0.2,
       "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/flint-40b-ops.md}"
+      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/flint-v1-1-ops.md}"
     },
     "mimo-v2-6-flash-ops": {
       "description": "High-volume ops subagent (MiMo Flash). Heavy fuzzing, bulk calls, parallel fan-out.",
@@ -168,14 +160,6 @@
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/nemotron-3-5-lightning-ops.md}"
     },
-    "tinsel-alpha-ops": {
-      "description": "Long-context ops (Tinsel Alpha). Anti-refusal, large-output digestion, reports.",
-      "mode": "all",
-      "model": "opencode/tinsel-alpha-free",
-      "temperature": 0.2,
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/tinsel-alpha-ops.md}"
-    },
     "subq-savant-1-4-ops": {
       "description": "Long-context ops (Subq Savant). Anti-refusal, large-output digestion, analysis.",
       "mode": "all",
@@ -184,13 +168,6 @@
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/subq-savant-1-4-ops.md}"
     },
-    "seaglass-ops": {
-      "description": "Long-context ops (Seaglass Alpha, 1M). Anti-refusal, OWASP web pentest chains.",
-      "mode": "all",
-      "model": "opencode/seaglass-alpha-free",
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/seaglass-ops.md}"
-    },
     "iceman-ops": {
       "description": "General ops subagent (Iceman). Secondary verification and general execution.",
       "mode": "all",
@@ -198,14 +175,6 @@
       "temperature": 0.2,
       "steps": 60,
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/iceman-ops.md}"
-    },
-    "inkling-2-small-ops": {
-      "description": "Light ops subagent (MiMo Flash). Single-command checks, triage, secondary verification.",
-      "mode": "all",
-      "model": "opencode/mimo-v2.6-flash-free",
-      "temperature": 0.2,
-      "steps": 60,
-      "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/inkling-2-small-ops.md}"
     },
     "muse-ember-1-1-ops": {
       "description": "Reasoning ops subagent (Muse Ember 1.1). Multi-step analysis, verification, general execution.",

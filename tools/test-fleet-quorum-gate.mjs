@@ -38,7 +38,7 @@ function newSession(prefix) {
 
 const workers = [
   "big-pickle-ops",
-  "flint-40b-ops",
+  "flint-v1-1-ops",
   "mimo-v2-6-flash-ops",
   "nemotron-3-5-lightning-ops",
 ];

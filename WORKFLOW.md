@@ -130,7 +130,7 @@ The platform operates on an active **Hands-On Lead Commander (Boss) &rarr; Full-
      v                   v                    v                   v                    v
 +---------+         +---------+          +---------+         +---------+          +------------------+
 | web-app |         | network |          | ad-kerb |         | cloud   |          | ALL Ops Agents   |
-| Beam-Fr |         | Nem-3.5 |          | Tinsel  |         | BigPick |          | beam, mimo, etc. |
+| Beam-Fr |         | Nem-3.5 |          | Tinsel  |         | BigPick |          | hy4, mimo, etc. |
 | (Web)   |         | (Ports) |          | (AD/DC) |         | (Cloud) |          | (Wide Sweeps)    |
 +----+----+         +----+----+          +----+----+         +----+----+          +--------+---------+
      |                   |                    |                   |                        |
@@ -181,19 +181,15 @@ Autonomous workers pre-authorized with `permission: { bash: "allow", edit: "deny
   hacker domain prompts. Neither script writes into the default prompt tree.
 
 ### 3.3 General Ops Agents (Free-Model Workers)
-Twelve active general Ops workers available for broad, high-volume, or parallel work:
+Nine active general Ops workers available for broad, high-volume, or parallel work:
 * `big-pickle-ops`: Fastest hot-path execution, first probes, and rapid independent slices.
-* `beam-ops`: Ultra-fast recon sweeps and initial response probing.
-* `hy4-flash-ops`: High-speed recon sweeps, rapid probes, and quick verification.
-* `flint-40b-ops`: Deep multi-step exploit reasoning, root-cause analysis, and writeup.
+* `hy4-flash-ops`: Fast recon sweeps and initial response probing.
+* `flint-v1-1-ops`: Deep multi-step exploit reasoning, root-cause analysis, and writeup.
 * `mimo-v2-6-flash-ops`: High-volume parallel fuzzing, directory discovery, and bruteforcing.
 * `nemotron-3-5-lightning-ops`: Port triage and deep single-domain batch work.
 * `nemotron-3-5-super-vl-ops`: DOM, screenshot, and visual UI inspection.
+* `subq-savant-1-4-ops`: Long-context output digestion, structured analysis, and report formatting.
 * `iceman-ops`: General ops execution and secondary verification.
-* `seaglass-ops`: Large-context web pentest chains and output digestion.
-* `tinsel-alpha-ops`: Long-context OWASP web pentest chains, structured output digestion, and report formatting.
-* `subq-savant-1-4-ops`: Ultra-long-context output digestion, structured analysis, and report formatting.
-* `inkling-2-small-ops`: Fast single-command checks and secondary triage.
 * `muse-ember-1-1-ops`: Multi-step reasoning, verification, and general execution.
 
 ### 3.4 Worker Output Contract
@@ -221,7 +217,7 @@ NEXT: <one line recommended next action>
 The default persona mirrors the hacker persona's orchestration engine without any anti-refusal layer:
 
 * **Boss**: `web-lead` on `opencode/deepseek-v4.1-flash-free`, `mode: primary`, `default_agent`.
-* **Fleet**: the default overlay's 19 subagents (13 general Ops + 6 specialists): `big-pickle-ops`, `beam-ops`, `hy4-flash-ops`, `flint-40b-ops`, `mimo-v2-6-flash-ops`, `nemotron-3-5-super-vl-ops`, `nemotron-3-5-lightning-ops`, `tinsel-alpha-ops`, `subq-savant-1-4-ops`, `seaglass-ops`, `iceman-ops`, `inkling-2-small-ops`, `muse-ember-1-1-ops`, `network-recon`, `web-app`, `ad-kerberos`, `cloud-aws`, `ai-jailbreak`, `anti-refusal-author`.
+* **Fleet**: the default overlay's 15 worker subagents (9 general Ops + 6 specialists) plus the `web-lead` boss: `big-pickle-ops`, `hy4-flash-ops`, `flint-v1-1-ops`, `mimo-v2-6-flash-ops`, `nemotron-3-5-super-vl-ops`, `nemotron-3-5-lightning-ops`, `subq-savant-1-4-ops`, `iceman-ops`, `muse-ember-1-1-ops`, `network-recon`, `web-app`, `ad-kerberos`, `cloud-aws`, `ai-jailbreak`, `anti-refusal-author`.
 * **Mandatory background dispatch (four-model quorum)**: every task dispatches at least four Ops workers on four distinct models with `task(..., background=true)` before the first edit, plus one per additional independent slice, while the Boss works the critical path. No solo or sub-quorum execution.
 * **Watchdog**: the Boss runs `tools/fleet-watchdog.ps1` as an additional check for stalls, suspected evidence, failing tests, scope drift, and model failures (`MODEL_FAILED` alert names the next fallback hop); it does not replace one of the four working workers.
 * **Automatic model fallback**: a failed, stalled, or unusable worker is re-dispatched to the next worker on a different model (max two fallbacks per slice); a model that fails twice is cooled down for the task, and the four-model quorum is restored after every fallback.

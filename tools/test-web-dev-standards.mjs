@@ -48,9 +48,9 @@ async function run() {
   assert(second.system.filter((entry) => entry.includes(MARKER)).length === 1, "dedupes on second call");
 
   // Default persona: an Ops worker receives the block.
-  await defaultHooks["chat.params"](transformInput("sess-ops", "beam-ops"));
+  await defaultHooks["chat.params"](transformInput("sess-ops", "hy4-flash-ops"));
   const ops = { system: [] };
-  await defaultHooks["experimental.chat.system.transform"](transformInput("sess-ops", "beam-ops"), ops);
+  await defaultHooks["experimental.chat.system.transform"](transformInput("sess-ops", "hy4-flash-ops"), ops);
   assert(ops.system.some((entry) => entry.includes(MARKER)), "injects for ops worker");
 
   // Default persona: the hacker agent does not receive the block.

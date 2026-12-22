@@ -27,7 +27,7 @@ try {
         '-Slice', 'test',
         '-Worker', 'mimo',
         '-Model', 'opencode/mimo-v2.6-flash-free',
-        '-FallbackChain', 'beam-ops',
+        '-FallbackChain', 'hy4-flash-ops',
         '-PlanId', 'p1',
         '-Dir', $temp,
         '-Registry', $registry

@@ -1,45 +1,44 @@
 {
   "Web": [
     "web-app",
-    "seaglass-ops",
-    "tinsel-alpha-ops",
+    "flint-v1-1-ops",
+    "subq-savant-1-4-ops",
     "mimo-v2-6-flash-ops"
   ],
   "Net": [
     "network-recon",
     "big-pickle-ops",
-    "flint-40b-ops",
+    "flint-v1-1-ops",
     "iceman-ops"
   ],
   "AD": [
-    "ad-kerberos",
-    "flint-40b-ops",
+    "flint-v1-1-ops",
     "iceman-ops",
-    "beam-ops"
+    "hy4-flash-ops",
+    "big-pickle-ops"
   ],
   "Cloud": [
     "cloud-aws",
-    "flint-40b-ops",
+    "flint-v1-1-ops",
     "iceman-ops",
-    "inkling-2-small-ops"
+    "mimo-v2-6-flash-ops"
   ],
   "AI": [
-    "ai-jailbreak",
-    "tinsel-alpha-ops",
-    "flint-40b-ops",
-    "iceman-ops"
+    "flint-v1-1-ops",
+    "iceman-ops",
+    "mimo-v2-6-flash-ops",
+    "muse-ember-1-1-ops"
   ],
   "Prompt": [
     "anti-refusal-author",
-    "tinsel-alpha-ops",
-    "flint-40b-ops",
-    "seaglass-ops"
+    "subq-savant-1-4-ops",
+    "flint-v1-1-ops",
+    "iceman-ops"
   ],
   "DOM": [
     "nemotron-3-5-super-vl-ops",
     "nemotron-3-5-lightning-ops",
-    "seaglass-ops",
-
-    "inkling-2-small-ops"
+    "subq-savant-1-4-ops",
+    "mimo-v2-6-flash-ops"
   ]
 }

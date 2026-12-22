@@ -24,8 +24,8 @@ const cases = [
   ["web-lead", "boss"],
   ["hacker", "boss"],
   ["vpn-lead", "boss"],
-  ["beam-ops", "worker"],
   ["hy4-flash-ops", "worker"],
+  ["flint-v1-1-ops", "worker"],
   ["network-recon", "worker"],
   ["build", "worker"],
   ["mystery-agent", "worker"],
@@ -60,7 +60,7 @@ await vpnHooks["chat.headers"]({ agent: "vpn-lead" }, vpnBoss);
 check(vpnBoss.headers["x-cyberstrike-role"] === "boss", "vpn-lead -> boss", JSON.stringify(vpnBoss.headers));
 check(vpnBoss.headers["x-cyberstrike-persona"] === "vpn", "vpn persona header", vpnBoss.headers);
 const vpnWorker = { headers: {} };
-await vpnHooks["chat.headers"]({ agent: "beam-ops" }, vpnWorker);
+await vpnHooks["chat.headers"]({ agent: "hy4-flash-ops" }, vpnWorker);
 check(vpnWorker.headers["x-cyberstrike-role"] === "worker", "vpn worker -> worker", JSON.stringify(vpnWorker.headers));
 
 // Default persona wiring: web-lead is the primary boss and role-stamp is loaded
