@@ -1,12 +1,20 @@
 ---
 name: 3x-ui-setup
-description: 'From-scratch VPN server: harden a fresh VPS, install 3x-ui/Xray with VLESS+Reality (XHTTP, TCP+Vision), subscription link, Happ client.'
+description: 'From-scratch VPN server: harden a fresh VPS, install 3x-ui/Xray with VLESS+Reality (XHTTP, TCP+Vision), subscription link, Happ client. Triggers: x-ui, 3x-ui, xray, vless, reality, GFW, CDN.'
 allowed-tools: Bash,Read,Write,Edit
 ---
 
 # VPN Server Setup (3x-ui)
 
 Fresh VPS from a provider → hardened server → working VPN (two VLESS+Reality profiles in one subscription) → Happ client. Built and tuned for the RU 2026 DPI landscape.
+
+## Merged References
+
+The former `x-ui-deploy` skill is folded in here:
+
+- `references/x-ui-deploy.md` - VLESS+XHTTP+TLS+Cloudflare CDN deployment variant.
+- `references/x-ui-deploy/` - Cloudflare DNS strategy, manual deploy, maintenance, troubleshooting.
+- `references/x-ui-deploy-evals/` - Eval fixtures from the merged skill.
 
 ## What this builds
 

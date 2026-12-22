@@ -276,7 +276,8 @@
   // explicitly so the hacker persona sees the shared skill shelf from ANY project.
   "skills": {
     "paths": [
-      "C:/xampp/htdocs/opencode-cli/.opencode/skills"
+      "C:/xampp/htdocs/opencode-cli/.opencode/skills-hacker",
+      "C:/xampp/htdocs/opencode-cli/.opencode/skills-ops-core"
     ]
   },
   // Hacker-persona MCP set. All entries start PAUSED (enabled=false): no cold-start

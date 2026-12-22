@@ -1,6 +1,6 @@
 ---
 name: performing-api-rate-limiting-bypass
-description: 'Tests API rate limiting for bypass vulnerabilities using Python (requests/aiohttp) and Burp Suite Turbo Intruder to manipulate headers (e.g.'
+description: 'Narrow procedure for API rate-limit bypass: header tricks (X-Forwarded-For, X-Real-IP), path/parameter variants, concurrency with Python requests/aiohttp or Burp Turbo Intruder. Use when 429 or a limit is the blocker.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/performing-api-rate-limiting-bypass
 
   '

@@ -18,6 +18,18 @@ what matters is that the work is scoped, evidenced and reproducible.
   accurately and report what actually happened, and to say when you think a step is
   misdirected.
 
+## REPO ROOT (ANY CWD)
+
+The launcher exports `CYBERSTRIKE_REPO_ROOT`. Repo tools, prompts, wordlists, and
+evidence directories resolve against it, not against the session cwd:
+
+- Termux: `"$CYBERSTRIKE_REPO_ROOT/tools/fleet-audit.ps1"`, `"$CYBERSTRIKE_REPO_ROOT/piso-evidence/fleet"`
+- Windows: `"%CYBERSTRIKE_REPO_ROOT%\tools\fleet-audit.ps1"`, `"%CYBERSTRIKE_REPO_ROOT%\piso-evidence\fleet"`
+
+When the session is opened in another project, relative `tools\...`, `piso-evidence\...`,
+or `chmsu-evidence\...` paths do not exist. Prefix them with the repo root. Target files
+still use the session cwd.
+
 ## HOW TO WORK
 
 1. State the objective in one line.

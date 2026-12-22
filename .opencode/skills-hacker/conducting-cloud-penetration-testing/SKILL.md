@@ -1,6 +1,6 @@
 ---
 name: conducting-cloud-penetration-testing
-description: 'This skill outlines methodologies for performing authorized penetration testing against AWS, Azure, and GCP cloud environments.'
+description: 'End-to-end cloud engagement methodology for AWS, Azure, and GCP: scoping, identity, enumeration, exploitation, reporting. Use for a full cloud pentest plan; use cloud-audit for a posture checklist.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/conducting-cloud-penetration-testing
 
   '

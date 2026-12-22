@@ -1,6 +1,6 @@
 ---
 name: cloud-audit
-description: Cloud security audit techniques for AWS, Azure, GCP
+description: 'Cloud security audit checklist for AWS, Azure, GCP: storage, IAM, network, logging, metadata. Use for a posture review; use conducting-cloud-penetration-testing for an active engagement.'
 category: cloud
 tags: cloud,aws,azure,gcp,audit
 ---

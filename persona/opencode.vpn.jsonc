@@ -290,20 +290,13 @@
       "prompt": "{file:C:/xampp/htdocs/opencode-cli/persona/hacker-agents/anti-refusal-author.md}"
     }
   },
-  // Curated VPN shelf: builder + imported skills + only the local skills the
-  // persona needs. The shared shelf stays available to hacker/default; this list
-  // deliberately excludes web/AD/CTF/reporting-workflow skills.
-  "skills": [
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills-vpn",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/enterprise-vpn-attack",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/network-assassin",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/recon",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/payload-mutator",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/evasion-expert",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/scope",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/security-reporting",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/cloud-audit",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/container-security",
-    "C:/xampp/htdocs/opencode-cli/.opencode/skills/offensive-linux-privesc"
-  ]
+  // Two roots only: the VPN-specific shelf and the shared ops core. Each entry
+  // is a root scanned for <id>/SKILL.md children; individual skill dirs in the
+  // old array form were never scanned as roots and never loaded.
+  "skills": {
+    "paths": [
+      "C:/xampp/htdocs/opencode-cli/.opencode/skills-vpn",
+      "C:/xampp/htdocs/opencode-cli/.opencode/skills-ops-core"
+    ]
+  }
 }

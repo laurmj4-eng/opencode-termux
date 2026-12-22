@@ -298,19 +298,19 @@
       "description": "Frontend design/UX. UI review, hierarchy, typography, motion, accessibility.",
       "agent": "build",
       "subtask": true,
-      "template": "Call skill({ name: \"impeccable\" }) and follow its `Setup` and `Commands` sections to handle $ARGUMENTS."
+      "template": "Call skill({ name: \"frontend\" }) and follow its `Setup` and `Commands` sections to handle $ARGUMENTS."
     },
     "review": {
       "description": "Code review. Correctness, security, performance, tests, API compatibility.",
       "agent": "build",
       "subtask": true,
-      "template": "Call skill({ name: \"code-review-playbook\" }) and follow it to review: $ARGUMENTS"
+      "template": "Call skill({ name: \"review-work\" }) and follow it to review: $ARGUMENTS"
     },
     "ship": {
       "description": "Pre-deploy. Tests, build, headers, migrations, rollout, rollback.",
       "agent": "build",
       "subtask": true,
-      "template": "Call skill({ name: \"devops-deployment\" }) and follow it for: $ARGUMENTS"
+      "template": "Call skill({ name: \"pre-publish-review\" }) and follow it for: $ARGUMENTS"
     }
   }
 }

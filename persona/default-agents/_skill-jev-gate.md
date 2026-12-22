@@ -8,13 +8,13 @@ This file is loaded through `persona/opencode.default.jsonc` `instructions`. It 
 - First tool call of every task: `skill({ name: "<closest configured skill>" })`.
 - Configured skill root: `C:/Users/emili/.config/opencode/default-persona-skills`.
 - Default for security, recon, and pentest work: `web-security-hardening`.
-- Mapping: `backend-api-design` (APIs), `database-design` (schemas/migrations), `testing-strategy`
-  (tests), `debugging-playbook` (root cause), `code-review-playbook` (diffs/reviews),
-  `web-performance` (Core Web Vitals), `web-accessibility` (WCAG), `typescript-senior` (TypeScript),
-  `react-nextjs-patterns` (Next.js/React), `devops-deployment` (CI/Docker/deploy),
-  `refactoring-legacy-code` (legacy), `impeccable` / `ui-ux-pro-max` / `ui-styling` / `design` /
-  `design-system` (UI), `banner-design` (banners), `brand` (brand voice), `slides`
-  (presentations), `customize-opencode` (opencode config).
+- Mapping: `programming` (APIs, schemas/migrations, TypeScript, tests, CI/deploy),
+  `debugging` (root cause), `review-work` (diffs/reviews), `refactor` (legacy code),
+  `frontend` (UI/UX, Core Web Vitals, WCAG, React/Next.js, banners, brand, slides),
+  `ui-ux-pro-max` (UI reference), `visual-qa` (UI verification), `git-master` (git history),
+  `ast-grep` (structural search), `lsp-setup` (language servers), `ulw-plan` (planning),
+  `ultraresearch` (research), `remove-ai-slops` (cleanup), `pre-publish-review` (release gate),
+  `github-triage` (issues/PRs), `termux` (Android env), `hyperplan` (adversarial planning).
 - Use the loaded skill's checklist for the task. Log `[SKILL] <name>`.
 
 ## 2. Jev decision (hard attempt, advisory result)

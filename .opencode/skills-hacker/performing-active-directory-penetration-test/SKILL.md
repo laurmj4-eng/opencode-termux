@@ -1,6 +1,6 @@
 ---
 name: performing-active-directory-penetration-test
-description: 'Active Directory pentest with BloodHound, Impacket, Certipy, Rubeus, NetExec: domain enumeration, attack paths, Kerberos, ADCS/DCSync, domain compromise.'
+description: 'Active Directory pentest with BloodHound, Impacket, Rubeus, NetExec: domain enumeration, attack paths, Kerberos, DCSync, domain compromise. Use for the full AD chain; ADCS ESC1-ESC16 deep-dive is exploiting-adcs-with-certipy.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/performing-active-directory-penetration-test
 domain: cybersecurity
 subdomain: penetration-testing

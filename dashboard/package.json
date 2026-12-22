@@ -10,7 +10,7 @@
     "build": "bun build src/server.ts --outdir dist --target bun",
     "start": "bun run dist/server.js",
     "oc": "bun run src/wrapper.ts",
-    "test": "bun run test/offline-hold-deadline.ts && bun run test/offline-hold-reconnect.ts && bun run test/connect-timeout-not-offline.ts && bun run test/recovery-resilience.ts && bun run test/recovery-router-e2e.ts && bun run test/recovery-freeusage-router.ts && bun run test/exhausted-key-failover.ts && bun run test/fleet-state.test.ts && bun run test/quota-key-hold.ts && bun run test/recovery-policy-e2e.ts && bun run test/recovery-smoke.ts"
+    "test": "bun run test/offline-hold-deadline.ts && bun run test/offline-hold-reconnect.ts && bun run test/connect-timeout-not-offline.ts && bun run test/recovery-resilience.ts && bun run test/recovery-router-e2e.ts && bun run test/recovery-freeusage-router.ts && bun run test/exhausted-key-failover.ts && bun run test/fleet-state.test.ts && bun run test/quota-key-hold.ts && bun run test/key-rotation-sync.ts && bun run test/recovery-policy-e2e.ts && bun run test/recovery-smoke.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

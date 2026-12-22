@@ -1,6 +1,6 @@
 ---
 name: enumerating-cloud-with-cloudfox
-description: 'CloudFox read-only AWS/Azure enumeration: all-checks, role-trusts, secrets, endpoints, permissions to map attack paths and misconfigurations.'
+description: 'CloudFox read-only AWS/Azure enumeration: all-checks, role-trusts, secrets, endpoints, permissions to map attack paths and misconfigurations. Use when CloudFox is available.'
 source: mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57/skills/enumerating-cloud-with-cloudfox
 domain: cybersecurity
 subdomain: cloud-security

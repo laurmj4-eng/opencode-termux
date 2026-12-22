@@ -852,8 +852,14 @@
     const trimmed = next.trim();
     if (!trimmed) { toast('API key cannot be empty', 'error'); return; }
     try {
-      await api('PATCH', `/api/keys/${encodeURIComponent(acc.id)}`, { apiKey: trimmed });
-      toast(`API key rotated for entry ${i + 1}`);
+      const res = await api('PATCH', `/api/keys/${encodeURIComponent(acc.id)}`, { apiKey: trimmed });
+      if (res && res.syncError) {
+        toast(`API key rotated for entry ${i + 1}, but live sync failed: ${res.syncError}`, 'error');
+      } else if (res && res.v2 && res.v2.activated === false) {
+        toast(`API key rotated for entry ${i + 1}, but the running service did not switch: ${res.v2.error || 'unknown error'}`, 'error');
+      } else {
+        toast(`API key rotated for entry ${i + 1}`, 'success');
+      }
       fetchAccounts();
     } catch (e) { toast(`Key rotation failed: ${e.message}`, 'error'); }
   }

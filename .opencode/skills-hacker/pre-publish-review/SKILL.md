@@ -1,5 +1,5 @@
 ---
-name: pre-submission-review
+name: pre-publish-review
 description: 'Pre-submission gate before publishing: unpublished-changes diff, deep per-change analysis, review-work (5 agents), release synthesis. Triggers: pre-submission, release review.'
 ---
 

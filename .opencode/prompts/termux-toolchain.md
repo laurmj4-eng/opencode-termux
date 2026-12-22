@@ -15,8 +15,22 @@ never emit `wsl ...` or `cmd /c ...`. A Kali rootfs IS available via
 - Go: toolchain 1.27.5; `GOBIN=$PREFIX/bin go install ...@latest` lands binaries
   in `$PREFIX/bin` (subfinder, httpx installed this way)
 - Nuclei templates: `$HOME/nuclei-templates` (pinned v9.3.4, nuclei 2.8.9)
-- ffuf wordlist: `cyberstrike/.cyberstrike/wordlists/common-paths.txt`
-- Repo: `/data/data/com.termux/files/home/opencode-CLI-attacker-main`
+- ffuf wordlist: `"$CYBERSTRIKE_REPO_ROOT/cyberstrike/.cyberstrike/wordlists/common-paths.txt"`
+- Repo: `$CYBERSTRIKE_REPO_ROOT` (exported by the launcher; the path above is
+  `/data/data/com.termux/files/home/opencode-CLI-attacker-main`)
+
+## REPO ROOT
+
+The launcher exports `CYBERSTRIKE_REPO_ROOT`. When the session is opened in
+another project or folder, prefix every repo-relative path with it:
+
+```bash
+pwsh -NoProfile -ExecutionPolicy Bypass -File "$CYBERSTRIKE_REPO_ROOT/tools/fleet-audit.ps1" ...
+"$CYBERSTRIKE_REPO_ROOT/tools/fleet-heartbeat.ps1" ...
+```
+
+Relative `tools/...`, `piso-evidence/...`, and `chmsu-evidence/...` paths only
+work when cwd is the repo. Target files keep using the session cwd.
 
 ## FIRST PASS
 

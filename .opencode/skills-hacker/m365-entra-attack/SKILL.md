@@ -1,6 +1,6 @@
 ---
 name: m365-entra-attack
-description: 'Microsoft 365 / Entra ID red-team attack chain — current 2026 reality.'
+description: 'Microsoft 365 / Entra ID red-team attack chain: tenant recon, token theft, MFA bypass, mail/files pivot. Use for an M365/Entra engagement; device-code phishing detail is attacking-oauth-with-device-code-phishing.'
 source: elementalsouls/Claude-BugHunter@5b9820231003654d05ea353e8781660a72a7a478/skills/m365-entra-attack/SKILL.md
 license: CC-BY-4.0
 author: Sachin Sharma

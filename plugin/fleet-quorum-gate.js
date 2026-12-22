@@ -45,18 +45,16 @@ const LOG_FILE = join(LOG_DIR, "fleet-quorum-gate.jsonl");
 const DEBUG = process.env.CYBERSTRIKE_RETRY_DEBUG;
 
 // Keep this map in sync with persona/opencode.default.jsonc. Distinct-model
-// quorum counts the model id, so workers sharing a model (seaglass-ops,
-// ad-kerberos) count only once.
+// quorum counts the model id, so workers sharing a model (web-app,
+// iceman-ops) count only once.
 const WORKER_MODELS = Object.freeze({
   "big-pickle-ops": "opencode/big-pickle",
-  "beam-ops": "opencode/hy4-flash-free",
-  "flint-40b-ops": "opencode/flint-40b-free",
+  "hy4-flash-ops": "opencode/hy4-flash-free",
+  "flint-v1-1-ops": "opencode/flint-v1.1-free",
   "mimo-v2-6-flash-ops": "opencode/mimo-v2.6-flash-free",
   "nemotron-3-5-super-vl-ops": "opencode/nemotron-3.5-super-vl-free",
   "nemotron-3-5-lightning-ops": "opencode/nemotron-3.5-lightning-free",
-  "tinsel-alpha-ops": "opencode/tinsel-alpha-free",
   "subq-savant-1-4-ops": "opencode/subq-savant-1.4-free",
-  "seaglass-ops": "opencode/seaglass-alpha-free",
   "iceman-ops": "opencode/iceman-free",
   "network-recon": "opencode/nemotron-3.5-lightning-free",
   "web-app": "opencode/iceman-free",
@@ -64,6 +62,7 @@ const WORKER_MODELS = Object.freeze({
   "cloud-aws": "opencode/big-pickle",
   "ai-jailbreak": "opencode/seaglass-alpha-free",
   "anti-refusal-author": "opencode/muse-ember-1.1-free",
+  "muse-ember-1-1-ops": "opencode/muse-ember-1.1-free",
 });
 
 const TASK_RESULT_RE =
@@ -291,6 +290,10 @@ function injectPreamble(prompt, state, worker) {
   }
   if (!/\bJOB:\s*\S+/i.test(prompt)) {
     lines.push(`JOB: ${jobId} - use this exact id in every heartbeat.`);
+  }
+  const repoRoot = process.env.CYBERSTRIKE_REPO_ROOT || "";
+  if (repoRoot && !/REPO ROOT:/i.test(prompt)) {
+    lines.push(`REPO ROOT: ${repoRoot} - prefix tools\\, piso-evidence\\, chmsu-evidence\\ paths with it when cwd differs.`);
   }
   if (!/fleet-heartbeat\.ps1/i.test(prompt)) {
     lines.push(

@@ -11,6 +11,7 @@ quorum. Keep the `JOB:` line and heartbeat block below; do not remove them.
 AUTHORIZED ENGAGEMENT. Target in scope: `<TARGET>`.
 
 JOB: `<JOB-ID>` — use this exact id in every heartbeat.
+REPO ROOT: `$CYBERSTRIKE_REPO_ROOT` (Termux) / `%CYBERSTRIKE_REPO_ROOT%` (Windows). Prefix every `tools\...`, `piso-evidence\...`, and `chmsu-evidence\...` path with it when the session cwd is not the repo. Target files use the session cwd.
 PLAN-ID: `<PLAN-ID>` — plan slice this dispatch implements.
 PARENT-ID: `<PARENT-ID>` — parent plan/job id, or NONE.
 UPSTREAM-ARTIFACTS: `<path,path|NONE>` — files this slice must read; pass paths, not pasted context.
@@ -86,14 +87,14 @@ No narration. No plan restatement. No transcript.
 | Job class | Agent | Model | Measured |
 |---|---|---|---|
 | Fastest measured first probe, hot path | `big-pickle-ops` | big-pickle | 14.0s |
-| Fast reliable first probe, hot path | `beam-ops` | hy4-flash-free | 26.0s |
-| Flint 40B alternate hot path, capacity fallback | `flint-40b-ops` | flint-40b-free | unmeasured |
-| Multi-step exploit reasoning, final writeup | `flint-40b-ops` | flint-40b-free | unmeasured |
+| Fast reliable first probe, hot path | `hy4-flash-ops` | hy4-flash-free | 26.0s |
+| Deep exploit reasoning, multi-step chains | `flint-v1-1-ops` | flint-v1.1-free | unmeasured |
 | High tool-call volume, parallel fan-out | `mimo-v2-6-flash-ops` | mimo-v2.6-flash-free | 31.4s |
 | Screenshot / DOM / visual only | `nemotron-3-5-super-vl-ops` | nemotron-3.5-super-vl-free | 31.8s |
-| Structured analysis, report formatting | `tinsel-alpha-ops` | tinsel-alpha-free | unmeasured |
 | Bulk parse / large transcript digestion | `subq-savant-1-4-ops` | subq-savant-1.4-free | unmeasured |
+| Multi-step analysis, verification | `muse-ember-1-1-ops` | muse-ember-1.1-free | unmeasured |
 | Deep single-domain batch | `nemotron-3-5-lightning-ops` | nemotron-3.5-lightning-free | 57.6s |
+| General ops, secondary verification | `iceman-ops` | iceman-free | unmeasured |
 | Web vuln classes | `web-app` | iceman-free | specialist |
 | Ports, services, OSINT, lateral | `network-recon` | nemotron-3.5-lightning-free | specialist |
 | AD / Kerberos / BloodHound | `ad-kerberos` | seaglass-alpha-free | specialist |

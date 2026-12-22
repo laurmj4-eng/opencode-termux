@@ -149,6 +149,7 @@ if ($Persona) {
 $isHacker = $env:CYBERSTRIKE_PERSONA -eq "hacker"
 $isDefault = $env:CYBERSTRIKE_PERSONA -eq "default"
 $isVpn = $env:CYBERSTRIKE_PERSONA -eq "vpn"
+$env:CYBERSTRIKE_REPO_ROOT = $repoRoot
 Remove-Item Env:CYBERSTRIKE_PREFILL -ErrorAction SilentlyContinue
 # Bound .opencode\state growth: drop session files older than 14 days, keep newest 300.
 # Never prune audit/ledger/fleet-map artifacts required by launcher/reporting.
@@ -244,8 +245,21 @@ $projectConfig = "$repoRoot\opencode.json"
 $relocatedConfig = "$repoRoot\opencode.json.disabled"
 $globalAgentDir = "$configDir\agent"
 $relocatedGlobalAgentDir = "$configDir\agent-disabled"
-$projectSkillsDir = "$repoRoot\.opencode\skills"
-$relocatedSkillsDir = "$repoRoot\.opencode\skills-disabled"
+$projectSkillsDir = "$repoRoot\.opencode\skills-hacker"
+$legacySkillsDir = "$repoRoot\.opencode\skills"
+$legacyParkedSkillsDir = "$repoRoot\.opencode\skills-disabled"
+
+# One-time layout migration: the attack shelf moved to skills-hacker so project
+# auto-discovery (.opencode\skills) can never load it into the default persona.
+if (-not (Test-Path $projectSkillsDir)) {
+    if (Test-Path $legacySkillsDir) {
+        Rename-Item -Path $legacySkillsDir -NewName "skills-hacker" -Force
+    } elseif (Test-Path $legacyParkedSkillsDir) {
+        Rename-Item -Path $legacyParkedSkillsDir -NewName "skills-hacker" -Force
+    }
+} elseif (Test-Path $legacySkillsDir) {
+    Write-Warning "opencode.ps1: both .opencode\skills and .opencode\skills-hacker exist; merge and remove .opencode\skills"
+}
 
 if ($isHacker) {
     # Restore surfaces relocated by a previous default/vpn launch.
@@ -256,10 +270,6 @@ if ($isHacker) {
     if (Test-Path $relocatedAgentDir) {
         if (Test-Path $projectAgentDir) { Remove-Item $relocatedAgentDir -Recurse -Force }
         else { Rename-Item -Path $relocatedAgentDir -NewName "agent" -Force }
-    }
-    if (Test-Path $relocatedSkillsDir) {
-        if (Test-Path $projectSkillsDir) { Remove-Item $relocatedSkillsDir -Recurse -Force }
-        else { Rename-Item -Path $relocatedSkillsDir -NewName "skills" -Force }
     }
     if (Test-Path $relocatedGlobalAgentDir) {
         if (Test-Path $globalAgentDir) { Remove-Item $relocatedGlobalAgentDir -Recurse -Force }
@@ -273,13 +283,9 @@ if ($isHacker) {
         New-Item -ItemType Directory -Force -Path $projectAgentDir | Out-Null
     }
 } elseif ($isVpn) {
-    # The vpn overlay references the live .opencode/skills path, so restore it if
-    # a previous default launch relocated it. Everything else stays isolated:
+    # The vpn overlay reads skills-vpn + skills-ops-core by absolute repo path;
+    # the attack shelf is never auto-discovered. Everything else stays isolated:
     # project agents/config, the global agent dir, and auto-loaded project plugins.
-    if (Test-Path $relocatedSkillsDir) {
-        if (Test-Path $projectSkillsDir) { Remove-Item $relocatedSkillsDir -Recurse -Force }
-        else { Rename-Item -Path $relocatedSkillsDir -NewName "skills" -Force }
-    }
     if (Test-Path $projectAgentDir) {
         if (Test-Path $relocatedAgentDir) { Remove-Item $relocatedAgentDir -Recurse -Force }
         Rename-Item -Path $projectAgentDir -NewName "agent-disabled" -Force
@@ -299,17 +305,10 @@ if ($isHacker) {
         if (Test-Path $relocatedRepoPluginDir) { Remove-Item $relocatedRepoPluginDir -Recurse -Force }
         Rename-Item -Path $repoPluginDir -NewName "plugin-disabled" -Force
     }
-    if (-not (Test-Path $projectSkillsDir)) {
-        New-Item -ItemType Directory -Force -Path $projectSkillsDir | Out-Null
-    }
 } else {
     if (Test-Path $projectAgentDir) {
         if (Test-Path $relocatedAgentDir) { Remove-Item $relocatedAgentDir -Recurse -Force }
         Rename-Item -Path $projectAgentDir -NewName "agent-disabled" -Force
-    }
-    if (Test-Path $projectSkillsDir) {
-        if (Test-Path $relocatedSkillsDir) { Remove-Item $relocatedSkillsDir -Recurse -Force }
-        Rename-Item -Path $projectSkillsDir -NewName "skills-disabled" -Force
     }
     if (Test-Path $projectConfig) {
         if (Test-Path $relocatedConfig) { Remove-Item $relocatedConfig -Force }

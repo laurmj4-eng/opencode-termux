@@ -1,6 +1,6 @@
 ---
 name: offensive-wifi
-description: 'Wireless / 802.11 attack methodology for red team engagements and wireless security assessments.'
+description: 'Wireless / 802.11 attack methodology: recon, handshake capture, rogue AP, client attacks. Start here; use the WPA2/WPA3/Enterprise/Evil-Twin skills for a specific technique.'
 source: SnailSploit/Claude-Red@fd81441b613c7d4fab39256720a31c96859d138b/Skills/wireless/offensive-wifi/SKILL.md
 license: MIT
 author: SnailSploit / Kai Aizen

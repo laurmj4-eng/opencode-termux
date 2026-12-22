@@ -39,9 +39,10 @@ The launcher rewrites the persona overlay on every launch:
   `.opencode/prompts/termux-toolchain.md`, so the always-on instruction matches
   Android instead of the Windows/WSL host (the Windows launcher keeps the WSL
   doc)
-- points `skills` at `.opencode/skills-disabled` when `.opencode/skills` is
-  absent, so the shared shelf still loads without enabling project-level
-  auto-discovery
+- points `skills.paths` at the active persona shelves (`.opencode/skills-hacker`
+  + `.opencode/skills-ops-core`, or `.opencode/skills-vpn` +
+  `.opencode/skills-ops-core` for VPN); `.opencode/skills` is never used, so
+  project-level auto-discovery cannot leak attack skills into another persona
 
 It writes `~/.config/opencode/opencode.jsonc`, deploys the persona agent and
 plugins, then calls `opencode reload` so the background service picks up the
@@ -55,34 +56,51 @@ loads nothing.
 
 | Persona | Skills | Source |
 | ------- | ------ | ------ |
-| hacker  | 66     | `.opencode/skills-disabled` |
-| vpn     | 22     | `.opencode/skills-vpn` (12) + `~/.config/opencode/vpn-persona-skills` (10 shared) |
-| default | 24     | `~/.config/opencode/default-persona-skills` (12 dev skills + 12 aliases) |
+| hacker  | 66     | `.opencode/skills-hacker` (56) + `.opencode/skills-ops-core` (10 shared) |
+| vpn     | 18     | `.opencode/skills-vpn` (8) + `.opencode/skills-ops-core` (10 shared) |
+| default | 33     | `~/.config/opencode/default-persona-skills` (generated dev shelf) |
 
-The VPN overlay lists the 10 shared skills as individual directories in a
-legacy array, which never loads. The launcher converts that array into a single
-curated root. The skill directories inside that root must be real directories -
-opencode skips symlinked directories while scanning - so the launcher creates
-each directory and symlinks its contents (`SKILL.md`, `references/`, `scripts/`)
-instead of the directory itself.
+The shelves stay separate and share one ops core:
+
+- `.opencode/skills-hacker` - hacker/specialist skills. It is deliberately not
+  `.opencode/skills`, because project auto-discovery would otherwise load the
+  attack shelf into every persona.
+- `.opencode/skills-ops-core` - the 10 shared ops skills used by both hacker and
+  VPN: `cloud-audit`, `container-security`, `enterprise-vpn-attack`,
+  `evasion-expert`, `network-assassin`, `offensive-linux-privesc`,
+  `payload-mutator`, `recon`, `scope`, `security-reporting`.
+- `.opencode/skills-vpn` - VPN skills. Overlapping upstream skills were merged
+  and kept as references: `vpn-setup/references/` holds `wireguard.md`,
+  `homelab-wireguard.md`, `vpn-legacy.md`; `3x-ui-setup/references/` holds
+  `x-ui-deploy.md` plus the `x-ui-deploy/` directory.
+- Root `skills/*.md` duplicates were archived to
+  `.opencode/skills-archive/legacy-2026-12-22/`.
 
 The default persona expects a web-dev shelf at
 `~/.config/opencode/default-persona-skills`. That Windows shelf is not part of
 this checkout, so the launcher populates the root from the shared dev shelf in
 `tools/oh-my-open-pentest/packages/shared-skills/skills`: `ast-grep`,
 `debugging`, `frontend`, `git-master`, `lsp-setup`, `programming`, `refactor`,
-`remove-ai-slops`, `review-work`, `ultraresearch`, `ulw-plan`, `visual-qa`.
+`remove-ai-slops`, `review-work`, `ultraresearch`, `ulw-plan`, `visual-qa`,
+`ui-ux-pro-max`, plus `termux`, `hyperplan`, `github-triage`,
+`pre-publish-review`, `web-security-hardening`, and the 15 vendored Godot skills
+(33 entries). The old alias IDs (`code-review-playbook`, `debugging-playbook`,
+`refactoring-legacy-code`, `impeccable`, `ui-styling`, `design`,
+`design-system`, `react-nextjs-patterns`, `typescript-senior`,
+`backend-api-design`) were removed; the default overlay and its agents now use
+the real skill names.
 
-The gate and commands in `persona/default-agents/` ask for IDs that only exist
-on the Windows shelf. Aliases point those IDs at the closest real body:
-`code-review-playbook` -> `review-work`, `debugging-playbook` -> `debugging`,
-`refactoring-legacy-code` -> `refactor`, `typescript-senior` /
-`backend-api-design` -> `programming`, `web-security-hardening` -> `web-sec`,
-and `impeccable`, `ui-ux-pro-max`, `ui-styling`, `design`, `design-system`,
-`react-nextjs-patterns` -> `frontend`. There is no local body for
-`devops-deployment`, `testing-strategy`, `database-design`, `web-performance`,
-`web-accessibility`, `banner-design`, `brand`, or `slides`, so the `/ship`
-command will not resolve its skill until one is supplied.
+Validate the layout from any directory:
+
+```bash
+python3 "$CYBERSTRIKE_REPO_ROOT/tests/skills_layout_check.py"
+```
+
+Dashboard key changes: rotating the active key (Key button / PATCH
+`/api/keys/:id`) rewrites `~/.local/share/opencode/auth.json` and activates the
+same key on the running OpenCode v2 service (`POST /api/credential` +
+`/activate`). The username is only written to `opencode.jsonc` when it actually
+changes, so a key change no longer forces a config/plugin reload.
 
 Verify a persona's skill list by switching to it and reloading:
 

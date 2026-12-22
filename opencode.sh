@@ -18,6 +18,21 @@ set -u
 
 SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
 REPO_ROOT="$(cd "$(dirname "$SELF")" && pwd)"
+
+# Layout migration: the attack shelf moved from .opencode/skills to
+# .opencode/skills-hacker. Project auto-discovery only scans .opencode/skills,
+# so the rename is what keeps attack skills out of the default persona.
+if [ -d "$REPO_ROOT/.opencode/skills" ]; then
+    if [ -d "$REPO_ROOT/.opencode/skills-hacker" ]; then
+        echo "opencode.sh: both .opencode/skills and .opencode/skills-hacker exist; merge and remove the old dir" >&2
+        exit 1
+    fi
+    mv "$REPO_ROOT/.opencode/skills" "$REPO_ROOT/.opencode/skills-hacker"
+fi
+if [ -d "$REPO_ROOT/.opencode/skills-disabled" ] && [ ! -d "$REPO_ROOT/.opencode/skills-hacker" ]; then
+    mv "$REPO_ROOT/.opencode/skills-disabled" "$REPO_ROOT/.opencode/skills-hacker"
+fi
+
 CONFIG_DIR="$HOME/.config/opencode"
 LIVE_CONFIG="$CONFIG_DIR/opencode.jsonc"
 PLUGIN_DIR="$CONFIG_DIR/plugin"
@@ -202,13 +217,6 @@ export OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER=1
 export OPENCODE_DISABLE_TERMINAL_TITLE=1
 export CYBERSTRIKE_PERSONA="$PERSONA"
 
-# Default persona is web-building only. Its skills root is the curated
-# default-persona-skills shelf; the attack shelf must stay parked so project
-# auto-discovery cannot register it. Fail closed if it reappears.
-if [ "$PERSONA" = "default" ] && [ -d "$REPO_ROOT/.opencode/skills" ]; then
-    echo "opencode.sh: .opencode/skills is present; move it to .opencode/skills-disabled before launching the default persona" >&2
-    exit 1
-fi
 export CYBERSTRIKE_REPO_ROOT="$REPO_ROOT"
 unset CYBERSTRIKE_PREFILL
 if [ "$PERSONA" = "default" ] || [ "$PERSONA" = "vpn" ]; then
@@ -356,25 +364,22 @@ if [ "$PERSONA" = "default" ] && [ -d "$DEFAULT_SHELF" ]; then
     for name in ast-grep debugging frontend git-master lsp-setup programming refactor remove-ai-slops review-work ultraresearch ulw-plan visual-qa; do
         link_skill_tree "$DEFAULT_SHELF/$name" "$DEFAULT_SKILLS_ROOT/$name"
     done
-    link_skill_tree "$DEFAULT_SHELF/review-work" "$DEFAULT_SKILLS_ROOT/code-review-playbook"
-    link_skill_tree "$DEFAULT_SHELF/debugging" "$DEFAULT_SKILLS_ROOT/debugging-playbook"
-    link_skill_tree "$DEFAULT_SHELF/refactor" "$DEFAULT_SKILLS_ROOT/refactoring-legacy-code"
-    link_skill_tree "$DEFAULT_SHELF/frontend" "$DEFAULT_SKILLS_ROOT/impeccable"
     link_skill_tree "$DEFAULT_SHELF/ui-ux-pro-max" "$DEFAULT_SKILLS_ROOT/ui-ux-pro-max"
-    link_skill_tree "$DEFAULT_SHELF/frontend" "$DEFAULT_SKILLS_ROOT/ui-styling"
-    link_skill_tree "$DEFAULT_SHELF/frontend" "$DEFAULT_SKILLS_ROOT/design"
-    link_skill_tree "$DEFAULT_SHELF/frontend" "$DEFAULT_SKILLS_ROOT/design-system"
-    link_skill_tree "$DEFAULT_SHELF/frontend" "$DEFAULT_SKILLS_ROOT/react-nextjs-patterns"
-    link_skill_tree "$DEFAULT_SHELF/programming" "$DEFAULT_SKILLS_ROOT/typescript-senior"
-    link_skill_tree "$DEFAULT_SHELF/programming" "$DEFAULT_SKILLS_ROOT/backend-api-design"
+    # Alias IDs removed: the shelf uses the real skill names (frontend, programming,
+    # review-work, debugging, refactor) so no duplicate descriptions compete.
+    for alias in code-review-playbook debugging-playbook refactoring-legacy-code \
+                 impeccable ui-styling design design-system react-nextjs-patterns \
+                 typescript-senior backend-api-design; do
+        rm -rf "$DEFAULT_SKILLS_ROOT/$alias"
+    done
     # Non-attack workflow/environment skills parked on the attack shelf but
     # required for web work: register them explicitly, never the shelf itself.
     for name in termux hyperplan github-triage pre-publish-review; do
-        link_skill_tree "$REPO_ROOT/.opencode/skills-disabled/$name" "$DEFAULT_SKILLS_ROOT/$name"
+        link_skill_tree "$REPO_ROOT/.opencode/skills-hacker/$name" "$DEFAULT_SKILLS_ROOT/$name"
     done
     # The default ops agents ask for `web-security-hardening` by name; map it
     # to the curated web-sec checklist without exposing the rest of the shelf.
-    link_skill_tree "$REPO_ROOT/.opencode/skills-disabled/web-sec" \
+    link_skill_tree "$REPO_ROOT/.opencode/skills-hacker/web-sec" \
                     "$DEFAULT_SKILLS_ROOT/web-security-hardening"
     # Godot game-dev shelf: third-party engine skills vendored under
     # persona/godot-skills (sources, commits and licenses in its README).
@@ -384,19 +389,13 @@ if [ "$PERSONA" = "default" ] && [ -d "$DEFAULT_SHELF" ]; then
                 godot-project-setup godot-resources godot-signals-groups godot-ui-control; do
         link_skill_tree "$REPO_ROOT/persona/godot-skills/$name" "$DEFAULT_SKILLS_ROOT/$name"
     done
-    # Attack shelf stays parked in .opencode/skills-disabled: the default
-    # persona is web-building only and must not auto-register it.
+    # The attack shelf lives in .opencode/skills-hacker, which project
+    # auto-discovery never scans.
 fi
 
-# VPN persona: the overlay lists the 10 shared skills as individual directories
-# in a legacy array, which never loads. Rebuild them as one curated root.
-VPN_SKILLS_ROOT="$CONFIG_DIR/vpn-persona-skills"
-mkdir -p "$VPN_SKILLS_ROOT"
-if [ "$PERSONA" = "vpn" ]; then
-    for name in enterprise-vpn-attack network-assassin recon payload-mutator evasion-expert scope security-reporting cloud-audit container-security offensive-linux-privesc; do
-        link_skill_tree "$REPO_ROOT/.opencode/skills-disabled/$name" "$VPN_SKILLS_ROOT/$name"
-    done
-fi
+# VPN persona: the overlay points at two repo roots (skills-vpn + skills-ops-core).
+# Remove the old generated symlink shelf so there is one source of truth.
+rm -rf "$CONFIG_DIR/vpn-persona-skills"
 
 TMP="$LIVE_CONFIG.tmp.$$"
 trap 'rm -f "$TMP" "$TMP.awk" "$TMP.dedupe"' EXIT INT TERM
@@ -414,11 +413,6 @@ SED_ARGS=(
 # the Android one so every session starts with the correct environment rules.
 if [ -n "${PREFIX:-}" ] && [ -d "$PREFIX" ]; then
     SED_ARGS+=(-e "s#wsl-toolchain\\.md#termux-toolchain.md#g")
-fi
-# If the shared skill shelf is parked as skills-disabled, point the overlay at
-# it explicitly (and leave .opencode/skills absent so auto-discovery stays off).
-if [ ! -d "$REPO_ROOT/.opencode/skills" ] && [ -d "$REPO_ROOT/.opencode/skills-disabled" ]; then
-    SED_ARGS+=(-e "s#$REPO_ROOT/\\.opencode/skills\\([/\"]\\)#$REPO_ROOT/.opencode/skills-disabled\\1#g")
 fi
 sed "${SED_ARGS[@]}" "$PERSONA_CONFIG" > "$TMP"
 
@@ -470,29 +464,6 @@ awk '
     }
     { print }
 ' "$TMP" > "$TMP.noplugin" && mv "$TMP.noplugin" "$TMP"
-
-# Normalize the VPN skills array to the paths-object schema and point it at
-# roots: skills-vpn plus the curated symlink shelf. Individual skill dirs in the
-# original array were never scanned as roots, so 10 of the 22 skills were lost.
-if [ "$PERSONA" = "vpn" ]; then
-    awk -v repo="$REPO_ROOT" -v home="$HOME" '
-        /^[[:space:]]*"skills"[[:space:]]*:[[:space:]]*\[/ {
-            print "  \"skills\": {"
-            print "    \"paths\": ["
-            print "      \"" repo "/.opencode/skills-vpn\","
-            print "      \"" home "/.config/opencode/vpn-persona-skills\""
-            print "    ]"
-            print "  }"
-            in_skills = 1
-            next
-        }
-        in_skills {
-            if ($0 ~ /^[[:space:]]*\][[:space:]]*,?[[:space:]]*$/) { in_skills = 0 }
-            next
-        }
-        { print }
-    ' "$TMP" > "$TMP.awk" && mv "$TMP.awk" "$TMP"
-fi
 
 # --- MCP activation (hacker: 7, vpn: 2; both paused by default) ------------
 if [ "$PERSONA" = "vpn" ]; then
@@ -578,10 +549,7 @@ if [ "$PERSONA" = "vpn" ]; then
     fi
 fi
 
-mv -f "$TMP" "$LIVE_CONFIG"
-trap - EXIT INT TERM
-
-# --- Dry run ----------------------------------------------------------------
+# --- Dry run (must not touch the live config) --------------------------------
 if [ "$DRYRUN" = 1 ]; then
     echo "repo root      : $REPO_ROOT"
     echo "binary         : $OPENCODE_BIN"
@@ -617,8 +585,13 @@ if [ "$DRYRUN" = 1 ]; then
         echo "MCPs           : persona defaults"
     fi
     echo "command        : $OPENCODE_BIN ${ARGS[*]:-}"
+    rm -f "$TMP"
+    trap - EXIT INT TERM
     exit 0
 fi
+
+mv -f "$TMP" "$LIVE_CONFIG"
+trap - EXIT INT TERM
 
 # --- Launch -----------------------------------------------------------------
 # Account switching is applied live by the dashboard through the OpenCode v2

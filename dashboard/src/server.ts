@@ -388,13 +388,16 @@ async function saveCliAuth(data: Record<string, any>): Promise<void> {
 async function syncUsernameToConfig(email: string): Promise<boolean> {
   if (!email) return false
   try {
-    let text = await readFile(CONFIG_FILE, "utf-8")
+    const current = await readFile(CONFIG_FILE, "utf-8")
     const safe = email.replace(/["\\]/g, (c) => `\\${c}`)
-    text = /"username"\s*:/.test(text)
-      ? text.replace(/"username"\s*:\s*"[^"]*"/, `"username": "${safe}"`)
-      : text.replace("{", `{\n  "username": "${safe}",`)
+    const next = /"username"\s*:/.test(current)
+      ? current.replace(/"username"\s*:\s*"[^"]*"/, `"username": "${safe}"`)
+      : current.replace("{", `{\n  "username": "${safe}",`)
+    // A no-op write still bumps the mtime, which makes the running service
+    // reload the config and every plugin for nothing.
+    if (next === current) return true
     const tmp = `${CONFIG_FILE}.tmp-${process.pid}-${Date.now()}`
-    await writeFile(tmp, text, "utf-8")
+    await writeFile(tmp, next, "utf-8")
     await rename(tmp, CONFIG_FILE)
     return true
   } catch (e: any) {
@@ -405,6 +408,7 @@ async function syncUsernameToConfig(email: string): Promise<boolean> {
 
 async function syncActiveToCli(
   index: number,
+  opts: { importPrevious?: boolean } = {},
 ): Promise<{
   ok: boolean
   email?: string
@@ -414,10 +418,17 @@ async function syncActiveToCli(
 }> {
   try {
     const data = await loadAccounts()
-    const auth = await loadCliAuth()
-    if (!auth || typeof auth !== "object" || Array.isArray(auth)) {
+    const acc = data.accounts[index]
+    if (!acc) return { ok: false, error: "Invalid index" }
+    const rawAuth = await loadCliAuth()
+    if (!rawAuth || typeof rawAuth !== "object" || Array.isArray(rawAuth)) {
       return { ok: false, error: "opencode auth.json not found — run `opencode auth login` once first" }
     }
+    // A key rotation replaces the pool entry, so the outgoing key is no longer
+    // a legacy CLI-only key: do not re-import it as a new pool account.
+    const auth = opts.importPrevious === false
+      ? { ...rawAuth, opencode: { ...(rawAuth.opencode ?? {}), key: acc.apiKey } }
+      : rawAuth
     const result = applyCliSync(data.accounts, index, auth)
     if (result.imported) await saveAccounts(data)
     await saveCliAuth(result.authData)
@@ -1933,22 +1944,21 @@ const server = Bun.serve({
 
             const acc = await setActive(id)
 
+            let v2: { activated: boolean; credentialID?: string; error?: string } | null = null
+
             try {
 
               const data = await loadAccounts()
 
-              const auth = await loadCliAuth()
-
               const idx = data.accounts.findIndex((a) => a.id === id)
 
-              if (idx >= 0 && auth && typeof auth === "object" && !Array.isArray(auth)) {
+              if (idx >= 0) {
 
-                const syncResult = applyCliSync(data.accounts, idx, auth)
+                const sync = await syncActiveToCli(idx)
 
-                await saveAccounts(data)
+                v2 = sync.v2 ?? null
 
-                await saveCliAuth(syncResult.authData)
-                await syncUsernameToConfig(syncResult.email)
+                if (!sync.ok) console.error("[AUTO-SYNC-CLI]", sync.error)
 
               }
 
@@ -1958,7 +1968,7 @@ const server = Bun.serve({
 
             }
 
-            return jsonResponse(maskAccount(acc))
+            return jsonResponse({ ...maskAccount(acc), v2 })
 
           }
 
@@ -1984,7 +1994,53 @@ const server = Bun.serve({
 
         if (method === "PUT" || method === "PATCH") {
 
-          return jsonResponse(maskAccount(await update(id, await req.json())))
+          const patch = await req.json()
+
+          const acc = await update(id, patch)
+
+          // Editing the active account's key or email must reach the running
+          // CLI (auth.json + v2 service credential) at once; otherwise the
+          // next request keeps using the old key until a restart.
+
+          let sync: Awaited<ReturnType<typeof syncActiveToCli>> | null = null
+
+          if (patch && (patch.apiKey !== undefined || patch.email !== undefined)) {
+
+            const data = await loadAccounts()
+
+            const idx = data.accounts.findIndex((a) => a.id === id)
+
+            if (idx >= 0 && idx === data.activeIndex) {
+
+              try {
+
+                sync = await syncActiveToCli(idx, { importPrevious: patch.apiKey === undefined })
+
+                if (!sync.ok) console.error("[AUTO-SYNC-CLI]", sync.error)
+
+              } catch (err: any) {
+
+                console.error("[AUTO-SYNC-CLI]", err?.message)
+
+                sync = { ok: false, error: err?.message || String(err) }
+
+              }
+
+            }
+
+          }
+
+          return jsonResponse({
+
+            ...maskAccount(acc),
+
+            cliSynced: sync ? sync.ok : false,
+
+            syncError: sync && !sync.ok ? sync.error ?? "CLI sync failed" : null,
+
+            v2: sync?.v2 ?? null,
+
+          })
 
         }
 

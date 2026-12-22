@@ -1,6 +1,6 @@
 ---
 name: vpn-setup
-description: 'Configure WireGuard, OpenVPN, and cloud VPNs; secure remote access and site-to-site tunnels.'
+description: 'WireGuard, OpenVPN, and cloud VPNs: server setup, peer configs, home VPN, split vs full tunnel, site-to-site. Triggers: wireguard, openvpn, vpn server, tunnel, peer, homelab.'
 category: security
 risk: critical
 source: https://github.com/BagelHole/DevOps-Security-Agent-Skills
@@ -461,3 +461,12 @@ which <tool> && <tool> --help | head -n 20
 ```
 
 > Adapted from [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) (MIT); frontmatter, When to Use/Limitations, and safety boundaries added for upstream compliance. Docs-only import: helper scripts and templates not bundled.
+
+## Merged References
+
+The former `wireguard`, `homelab-wireguard-vpn`, and `vpn` skills are folded in here. Load the reference you need instead of selecting a separate skill:
+
+- `references/wireguard.md` - WireGuard deploy/manage: servers, peers, mesh, keys, DNS, monitoring.
+- `references/homelab-wireguard.md` - Home VPN topology, split vs full tunnel, remote access.
+- `references/vpn-legacy.md` - Legacy VPN configuration/management notes.
+- `references/wireguard.LICENSE` and `references/vpn-legacy.LICENSE` - upstream licenses.

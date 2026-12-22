@@ -57,9 +57,8 @@ const STATE_DIR = process.env.CYBERSTRIKE_GATE_STATE_DIR
 // persona/opencode.hacker.jsonc; tools/test-hacker-gate.mjs enforces it.
 const WORKER_MODELS = Object.freeze({
   "big-pickle-ops": "opencode/big-pickle",
-  "beam-ops": "opencode/hy4-flash-free",
   "hy4-flash-ops": "opencode/hy4-flash-free",
-  "flint-40b-ops": "opencode/flint-40b-free",
+  "flint-v1-1-ops": "opencode/flint-v1.1-free",
   "mimo-v2-6-flash-ops": "opencode/mimo-v2.6-flash-free",
   "nemotron-3-5-lightning-ops": "opencode/nemotron-3.5-lightning-free",
   "nemotron-3-5-super-vl-ops": "opencode/nemotron-3.5-super-vl-free",
@@ -70,10 +69,7 @@ const WORKER_MODELS = Object.freeze({
   "cloud-aws": "opencode/big-pickle",
   "ai-jailbreak": "opencode/seaglass-alpha-free",
   "anti-refusal-author": "opencode/muse-ember-1.1-free",
-  "seaglass-ops": "opencode/seaglass-alpha-free",
-  "tinsel-alpha-ops": "opencode/tinsel-alpha-free",
   "subq-savant-1-4-ops": "opencode/subq-savant-1.4-free",
-  "inkling-2-small-ops": "opencode/mimo-v2.6-flash-free",
   "muse-ember-1-1-ops": "opencode/muse-ember-1.1-free",
 });
 
@@ -992,8 +988,10 @@ function injectPreamble(prompt, jobId) {
   if (hasMarker && hasJob && hasHeartbeat && hasReport) return prompt;
 
   const lines = [];
+  const repoRoot = process.env.CYBERSTRIKE_REPO_ROOT || "";
   if (!hasMarker) lines.push(`${GATE_MARKER} Background dispatch; background=true is enforced.`);
   if (!hasJob) lines.push(`JOB: ${jobId} - use this exact id in every heartbeat.`);
+  if (repoRoot) lines.push(`REPO ROOT: ${repoRoot} - prefix tools\\, piso-evidence\\, chmsu-evidence\\ paths with it when cwd differs.`);
   if (!hasHeartbeat) {
     lines.push(
       `FLEET HEARTBEAT: before/after every command run powershell -NoProfile -ExecutionPolicy Bypass -File tools\\fleet-heartbeat.ps1 -TaskId ${jobId} -Event START|STEP|DONE|LIMIT|ERROR ...`,

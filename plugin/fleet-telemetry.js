@@ -41,7 +41,9 @@ function personaActive() {
 }
 
 function telemetryDir() {
-  return resolve(process.env.FLEET_TELEMETRY_DIR || "piso-evidence/fleet");
+  if (process.env.FLEET_TELEMETRY_DIR) return resolve(process.env.FLEET_TELEMETRY_DIR);
+  const repoRoot = process.env.CYBERSTRIKE_REPO_ROOT;
+  return resolve(repoRoot ? join(repoRoot, "piso-evidence", "fleet") : "piso-evidence/fleet");
 }
 
 function sanitize(value) {
