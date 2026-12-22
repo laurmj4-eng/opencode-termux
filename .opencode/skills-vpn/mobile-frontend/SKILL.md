@@ -62,13 +62,15 @@ Detect first; never assume a stack. Never claim a build succeeded without the to
 ## Termux / Android APK path
 
 Termux has `javac`, `aapt`/`aapt2`, `d8`, `zipalign`, `apksigner`, `keytool`, and `adb`; it has
-**no** `gradle` or `kotlinc`. Two verified local paths live in this repo (details in
+**no** `gradle` or `kotlinc`. Two verified local paths live in this repo — paths below are
+repo-root-relative, so from another cwd prefix them with `$CYBERSTRIKE_REPO_ROOT/` (details in
 `references/termux-apk-build.md`):
 
-- **Java + WebView shell**: `work/apk/build-apk.sh` + `work/apk/AndroidManifest.xml` +
-  `work/apk/src/com/cyberstrike/oneclick/MainActivity.java` (javac → d8 → aapt → zipalign →
-  apksigner).
-- **Repackaging an existing APK**: `vpn-evidence/tnt-noload-xray-20261220/scripts/build-apk-0784.sh`
+- **Java + WebView shell**: `$CYBERSTRIKE_REPO_ROOT/work/apk/build-apk.sh` +
+  `work/apk/AndroidManifest.xml` + `work/apk/src/com/cyberstrike/oneclick/MainActivity.java`
+  (javac → d8 → aapt → zipalign → apksigner).
+- **Repackaging an existing APK**:
+  `$CYBERSTRIKE_REPO_ROOT/vpn-evidence/tnt-noload-xray-20261220/scripts/build-apk-0784.sh`
   (apktool jar + asset patch + version bump + re-sign).
 
 Kotlin/Compose or Flutter builds need a host/Gradle toolchain; check for it first and report

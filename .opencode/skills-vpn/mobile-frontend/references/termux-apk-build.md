@@ -1,6 +1,8 @@
 # Building & repackaging APKs on Termux
 
 Grounded in the verified toolchain and scripts in this repo (Termux/Android, no root).
+Local paths below are repo-root-relative: from another cwd, prefix them with
+`$CYBERSTRIKE_REPO_ROOT/`.
 
 ## 1. What the Termux side actually has
 

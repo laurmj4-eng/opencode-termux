@@ -19,6 +19,9 @@
 
 ## Local reference paths (verified in this repo)
 
+Repo-root-relative: prefix with `$CYBERSTRIKE_REPO_ROOT/` when the session cwd is another
+folder.
+
 - `work/apk/build-apk.sh` — Java + WebView stub APK pipeline on Termux
   (javac → d8 → aapt → zipalign → apksigner).
 - `vpn-evidence/tnt-noload-xray-20261220/scripts/build-apk-0784.sh` — apktool repackage +

@@ -28,6 +28,8 @@ source-contract note.
 
 ## Local source of truth
 
+Prefix repo paths with `$CYBERSTRIKE_REPO_ROOT/` when the session cwd is another folder.
+
 - The operator's repo layout and skill validator: `tests/skills_layout_check.py`.
 - Existing default-persona dev skills live under `tools/oh-my-open-pentest/packages/shared-skills/skills/`
   and are **not** loaded by the VPN persona; these new skills make mobile design guidance
