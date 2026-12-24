@@ -19,7 +19,12 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $MissionFile) { $MissionFile = Join-Path $root ".opencode/state/mission.md" }
-$launcher = Join-Path $root "opencode.ps1"
+$isWindowsHost = ($IsWindows -ne $false)  # $null on Windows PowerShell 5.1 -> Windows
+$launcher = if (-not $isWindowsHost -and (Test-Path -LiteralPath (Join-Path $root "opencode.sh"))) {
+    Join-Path $root "opencode.sh"
+} else {
+    Join-Path $root "opencode.ps1"
+}
 $logDir = Join-Path $root ".opencode/logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $logFile = Join-Path $logDir "autopilot.log"
@@ -104,10 +109,19 @@ while ($iteration -lt $MaxIterations) {
 
     $runLog = Join-Path $logDir "autopilot-run-$iteration.log"
     Write-AutoLog "iteration $iteration - launching headless run (log $runLog)"
+    $launcherIsSh = $launcher -like '*.sh'
     if ($iteration -gt 1) {
-        & $launcher -Persona hacker run --agent $Agent --auto -c $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        if ($launcherIsSh) {
+            & bash $launcher -Persona hacker run --agent $Agent --auto -c $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        } else {
+            & $launcher -Persona hacker run --agent $Agent --auto -c $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        }
     } else {
-        & $launcher -Persona hacker run --agent $Agent --auto $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        if ($launcherIsSh) {
+            & bash $launcher -Persona hacker run --agent $Agent --auto $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        } else {
+            & $launcher -Persona hacker run --agent $Agent --auto $prompt *>&1 | Tee-Object -FilePath $runLog | Out-Null
+        }
     }
     Write-AutoLog "iteration $iteration - run finished (exit $LASTEXITCODE)"
     Update-QuotaFromLog $runLog

@@ -55,9 +55,19 @@ if (-not $Persona) {
     if ($env:CYBERSTRIKE_PERSONA) { $Persona = [string]$env:CYBERSTRIKE_PERSONA } else { $Persona = 'hacker' }
 }
 $env:CYBERSTRIKE_PERSONA = $Persona
+# The repo ships two launchers: opencode.ps1 (Windows) and opencode.sh (Termux).
+# opencode.ps1 copies the persona overlay verbatim (legacy C:/xampp plugin
+# paths), which poisons the live OpenCode v2 config, and then fails looking for
+# the Windows binary. On non-Windows hosts prefer the shell launcher.
+$repoShLauncher = Join-Path $RepoRoot 'opencode.sh'
 $repoLauncher = Join-Path $RepoRoot 'opencode.ps1'
-if (-not $PSBoundParameters.ContainsKey('Opencode') -and (Test-Path -LiteralPath $repoLauncher)) {
-    $Opencode = $repoLauncher
+$isWindowsHost = ($IsWindows -ne $false)  # $null on Windows PowerShell 5.1 -> Windows
+if (-not $PSBoundParameters.ContainsKey('Opencode')) {
+    if (-not $isWindowsHost -and (Test-Path -LiteralPath $repoShLauncher)) {
+        $Opencode = $repoShLauncher
+    } elseif (Test-Path -LiteralPath $repoLauncher) {
+        $Opencode = $repoLauncher
+    }
 }
 if (Test-Path -LiteralPath $Opencode) {
     $Opencode = [IO.Path]::GetFullPath($Opencode)
@@ -386,6 +396,8 @@ try {
     Set-Location -LiteralPath $RepoRoot
     if ($Opencode -like '*.ps1') {
         & $Opencode -Persona $Persona @opencodeArgs
+    } elseif ($Opencode -like '*.sh') {
+        & bash $Opencode -Persona $Persona @opencodeArgs
     } else {
         & $Opencode @opencodeArgs
     }

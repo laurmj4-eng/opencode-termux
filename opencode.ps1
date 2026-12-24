@@ -14,6 +14,22 @@ $ErrorActionPreference = "Stop"
 # Repo root resolved at runtime so the launcher survives a move or rename.
 $repoRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 
+# Termux/Linux defense: this launcher is Windows-only (it copies the raw persona
+# overlay with legacy C:/xampp plugin paths into the live config and expects
+# %APPDATA%\npm\...\opencode.exe). Hand off to opencode.sh when present so a
+# pwsh call from fleet tooling can never poison ~/.config/opencode/opencode.jsonc.
+if (($IsWindows -eq $false) -and (Test-Path -LiteralPath (Join-Path $repoRoot 'opencode.sh'))) {
+    $shArgs = @((Join-Path $repoRoot 'opencode.sh'))
+    if ($Menu) { $shArgs += '-Menu' }
+    if ($DryRun) { $shArgs += '-DryRun' }
+    if ($MCP) { $shArgs += '-MCP' }
+    if ($MCPOnly) { $shArgs += @('-MCPOnly', ($MCPOnly -join ',')) }
+    if ($Persona) { $shArgs += @('-Persona', $Persona) }
+    if ($RemainingArgs) { $shArgs += $RemainingArgs }
+    & bash @shArgs
+    exit $LASTEXITCODE
+}
+
 # Hacker MCP inventory and aliases. Keep the canonical names in sync with
 # persona/opencode.hacker.jsonc and tools/preflight-tools.ps1.
 $script:HackerMcpNames = @(
